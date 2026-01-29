@@ -1,0 +1,40 @@
+<nav>
+  <app-top-header [menus]="menus"></app-top-header>
+</nav>
+
+@if (!authToken) {
+  <nav class="navbar">
+    <ul class="nav-links">
+      <ng-container *ngTemplateOutlet="renderMenu; context: { $implicit: menus }"></ng-container>
+    </ul>
+  </nav>
+}
+
+<!-- Recursive template -->
+<ng-template #renderMenu let-items>
+  <ng-container *ngFor="let item of items">
+    <li class="menu-item">
+      @if (item.pageUrl?.includes("http")) {
+        <a href="{{ item.pageUrl }}" target="_blank" routerLinkActive="active">
+          <span>{{ item.title }}</span>
+          <span class="arrow" *ngIf="item.children?.length">&#9656;</span>
+        </a>
+      } @else {
+        <a
+          [routerLink]="item.pageUrl || '/'"
+          [queryParams]="{ id: item.menuId }"
+          routerLinkActive="active"
+        >
+          <span>{{ item.title }}</span>
+          <span class="arrow" *ngIf="item.children?.length">&#9656;</span>
+        </a>
+      }
+
+      <ul class="submenu" *ngIf="item.children?.length">
+        <ng-container
+          *ngTemplateOutlet="renderMenu; context: { $implicit: item.children }"
+        ></ng-container>
+      </ul>
+    </li>
+  </ng-container>
+</ng-template>

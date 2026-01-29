@@ -1,0 +1,245 @@
+<!-- <div class="container py-4">
+  <div class="card shadow-sm rounded-4 p-4 bg-white">
+    <h2 class="text-center text-danger border-bottom pb-3 mb-4 fw-bold">Delete About Us Content</h2>
+
+    <form
+      #deleteAboutForm="ngForm"
+      (ngSubmit)="getAboutById(deleteAboutForm)"
+      class="row g-3 align-items-end mb-5"
+    >
+      <div class="col-lg-10">
+        <label for="searchId" class="form-label fw-semibold">Select Content Title</label>
+        <select
+          class="form-select shadow-sm"
+          id="searchId"
+          [(ngModel)]="searchId"
+          name="searchId"
+          required
+          #aboutUsSectionId="ngModel"
+        >
+          <option [ngValue]="null" disabled>Select a section</option>
+          <option *ngFor="let section of aboutUsData" [ngValue]="section.aboutUsContentId">
+            {{ section.title }}
+          </option>
+        </select>
+        <div
+          *ngIf="aboutUsSectionId.invalid && aboutUsSectionId.touched"
+          class="text-danger small mt-1"
+        >
+          Content Title is required
+        </div>
+      </div>
+
+      <div class="col-lg-2 d-grid">
+        <button type="submit" class="btn btn-primary shadow-sm">Search</button>
+      </div>
+    </form>
+
+    <div *ngIf="searchedcontent">
+      <h4 class="text-secondary fw-bold mb-4">Content Details</h4>
+
+      <form
+        #updateAboutForm="ngForm"
+        (ngSubmit)="deleteAboutUsContent(updateAboutForm)"
+        class="row g-4"
+      >
+        <div class="col-md-6">
+          <label for="title" class="form-label fw-semibold">Title</label>
+          <input
+            type="text"
+            class="form-control shadow-sm"
+            id="title"
+            name="title"
+            [(ngModel)]="searchedcontent.title"
+            readonly
+          />
+        </div>
+
+        <div class="col-md-6">
+          <label for="aboutUsSectionId" class="form-label fw-semibold">Section ID</label>
+          <input
+            type="text"
+            class="form-control shadow-sm"
+            id="aboutUsSectionId"
+            [value]="searchedcontent.aboutUsSectionId ?? ''"
+            readonly
+          />
+        </div>
+
+        <div class="col-md-6">
+          <label for="languageId" class="form-label fw-semibold">Language ID</label>
+          <input
+            type="text"
+            class="form-control shadow-sm"
+            id="languageId"
+            [value]="searchedcontent.languageId ?? ''"
+            readonly
+          />
+        </div>
+
+        <div class="col-12">
+          <label for="content" class="form-label fw-semibold">Content</label>
+          <textarea
+            class="form-control shadow-sm"
+            id="content"
+            name="content"
+            rows="4"
+            [(ngModel)]="searchedcontent.content"
+            readonly
+          ></textarea>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Image</label>
+          <div class="border rounded-3 p-2 bg-light text-center">
+            <img
+              *ngIf="searchedcontent?.imagePath"
+              [src]="getImageUrl(searchedcontent.imagePath)"
+              alt="About Us Image"
+              class="img-fluid rounded-3"
+              style="max-height: 250px; object-fit: contain; width: 100%"
+            />
+            <p *ngIf="!searchedcontent?.imagePath" class="text-muted mt-2">No image available.</p>
+          </div>
+        </div>
+
+        <div class="col-12 text-center">
+          <button type="submit" class="btn btn-danger shadow-sm px-5 py-2">Delete Content</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div> -->
+
+<div class="container py-4">
+  <div class="card shadow-sm rounded-4 p-4">
+    <h2 class="mb-4 text-center fw-bold text-primary">Update About Us Content</h2>
+
+    <!-- Update Form -->
+    <div *ngIf="searchedcontent" class="mt-4">
+      <h4 class="text-secondary fw-bold mb-4">Delete Content Details</h4>
+
+      <form
+        #deleteAboutForm="ngForm"
+        (ngSubmit)="deleteAboutUsContent(deleteAboutForm)"
+        class="row g-4"
+      >
+        <!-- Title -->
+        <div class="col-12">
+          <label for="title" class="form-label fw-semibold">Title</label>
+          <input
+            type="text"
+            class="form-control"
+            id="title"
+            name="title"
+            required
+            [(ngModel)]="searchedcontent.title"
+            #titleInput="ngModel"
+            placeholder="Enter Title"
+          />
+          <span *ngIf="titleInput.invalid && titleInput.touched" class="text-danger small">
+            Title is required
+          </span>
+        </div>
+
+        <!-- Content -->
+        <div class="col-12">
+          <label for="content" class="form-label fw-semibold">Content</label>
+          <textarea
+            class="form-control"
+            id="content"
+            name="content"
+            rows="5"
+            required
+            [(ngModel)]="searchedcontent.content"
+            #contentInput="ngModel"
+            placeholder="Enter Content"
+          ></textarea>
+          <span *ngIf="contentInput.invalid && contentInput.touched" class="text-danger small">
+            Content is required
+          </span>
+        </div>
+
+        <!-- Image Upload -->
+        <div class="col-12">
+          <label class="form-label fw-semibold">Image</label>
+          <div class="text-center mb-3">
+            <!-- <img
+              *ngIf="previewImageUrl; else existingImage"
+              [src]="previewImageUrl"
+              alt="Uploaded Image Preview"
+              class="img-thumbnail"
+              style="max-height: 250px; object-fit: contain; width: 100%"
+            /> -->
+            <ng-template #existingImage>
+              <img
+                *ngIf="searchedcontent?.imagePath"
+                [src]="getImageUrl(searchedcontent.imagePath)"
+                alt="Existing About Us Image"
+                class="img-thumbnail"
+                style="max-height: 250px; object-fit: contain; width: 100%"
+              />
+              <p *ngIf="!searchedcontent?.imagePath" class="text-muted">No image available.</p>
+            </ng-template>
+          </div>
+
+          <!-- <input
+            type="file"
+            (change)="onImageSelected($event)"
+            accept="image/*"
+            class="form-control"
+          />
+
+          <div *ngIf="imageUploadError" class="text-danger small mt-2">
+            {{ imageUploadError }}
+          </div> -->
+        </div>
+
+        <!-- Section -->
+        <div class="col-md-6">
+          <label for="aboutUsSectionId" class="form-label fw-semibold">Section</label>
+          <select
+            id="aboutUsSectionId"
+            class="form-select"
+            name="aboutUsSectionId"
+            required
+            [(ngModel)]="searchedcontent.aboutUsSectionId"
+            #aboutUsSectionId="ngModel"
+          >
+            <option value="" disabled>Select a Section</option>
+            <option *ngFor="let section of sectionList" [value]="section.aboutUsSectionId">
+              {{ section.sectionName }}
+            </option>
+          </select>
+          <div
+            *ngIf="aboutUsSectionId.invalid && aboutUsSectionId.touched"
+            class="text-danger small"
+          >
+            Section is required
+          </div>
+        </div>
+
+        <!-- Language -->
+        <div class="col-md-6">
+          <label for="languageId" class="form-label fw-semibold">Language</label>
+          <input
+            id="languageId"
+            class="form-select"
+            name="id"
+            required
+            [(ngModel)]="searchedcontent.languageId"
+            #languageId="ngModel"
+          />
+          <div *ngIf="languageId.invalid && languageId.touched" class="text-danger small">
+            Language is required
+          </div>
+        </div>
+
+        <!-- Update Button -->
+        <div class="col-12 text-center mt-3">
+          <button type="submit" class="btn btn-success px-5 py-2 rounded-3">Delete Content</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

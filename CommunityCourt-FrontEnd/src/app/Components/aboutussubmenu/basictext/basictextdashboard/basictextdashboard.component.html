@@ -1,0 +1,36 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+  <div class="card shadow-sm p-4 rounded">
+    <div class="mb-4 d-flex justify-content-between">
+      <h4>Manage Basic Text</h4>
+      <div class="d-flex gap-2">
+        <div *ngIf="permission.isView" matTooltip="View">
+          <button class="btn btn-info" (click)="openInNewTab()">
+            <i class="bi bi-eye me-1"></i>
+          </button>
+        </div>
+        <div
+          *ngIf="permission.isAdd"
+          [routerLink]="[addrouteurl]"
+          [queryParams]="{ id: menusId }"
+          matTooltip="Add"
+        >
+          <button class="btn btn-success"><i class="bi bi-plus-lg"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4 mb-4">
+      <app-admin-table
+        [tableHeaders]="headers"
+        [tableData]="users"
+        editLink="admin/manage-aboutus/update-aboutus"
+        [deleteApiUrl]="deleteUrl"
+        idKey="aboutUsContentId"
+        [permissionFlags]="permission"
+        [isSearchAPI]="searchUrl"
+      >
+      </app-admin-table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,111 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+  <div class="card shadow-sm p-4 rounded">
+    <p class="text-muted small ms-1">
+      <span class="text-danger">Note - *</span> <em>(This field is required)</em>
+    </p>
+    <h4 class="mb-4">Update Banner</h4>
+
+    <div *ngIf="updateBanners" class="mt-4">
+      <form #updateBannerForm="ngForm" (ngSubmit)="updateBanner(updateBannerForm)" class="row g-4">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="bannerText" class="form-label">
+                Banner Text <span class="text-danger">*</span>
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                id="bannerText"
+                name="bannerText"
+                required
+                [(ngModel)]="updateBanners.bannerText"
+                #bannerTextInput="ngModel"
+                placeholder="Enter Banner Text"
+              />
+              <span
+                *ngIf="bannerTextInput.invalid && (formSubmitted || bannerTextInput.touched)"
+                class="text-danger small"
+              >
+                Banner text is required
+              </span>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="languageId" class="form-label">
+                Language <span class="text-danger">*</span>
+              </label>
+              <select
+                id="languageId"
+                class="form-select"
+                name="languageId"
+                required
+                [(ngModel)]="updateBanners.languageId"
+                #languageIdInput="ngModel"
+              >
+                <option value="" disabled>Select a Language</option>
+                <option *ngFor="let lang of languageList" [value]="lang.id">
+                  {{ lang.name }}
+                </option>
+              </select>
+              <div
+                *ngIf="languageIdInput.invalid && (formSubmitted || languageIdInput.touched)"
+                class="text-danger small"
+              >
+                Language is required
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label">Upload Image<span class="text-danger">*</span></label>
+              <input
+                type="file"
+                (change)="onImageSelected($event)"
+                required
+                accept="image/*"
+                class="form-control"
+              />
+
+              <div class="text- mb-3">
+                <p class="small text-muted mt-3">Attached File:</p>
+                <img
+                  *ngIf="previewImageUrl; else existingImage"
+                  [src]="previewImageUrl"
+                  alt="Uploaded Image Preview"
+                  class="img-thumbnail"
+                  style="max-height: 250px; object-fit: contain; width: 100%"
+                />
+                <ng-template #existingImage>
+                  <img
+                    *ngIf="updateBanners?.imagePath"
+                    [src]="getImageUrl(updateBanners.imagePath)"
+                    alt="Existing About Us Image"
+                    class="img-thumbnail"
+                    style="max-height: 250px; object-fit: contain; width: 100%"
+                  />
+
+                  <p *ngIf="!updateBanners?.imagePath" class="text-muted">No image available.</p>
+                </ng-template>
+
+                <div *ngIf="uploadError" class="text-danger small mt-2">
+                  {{ uploadError }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-3">
+          <div class="col-md-2">
+            <button type="submit" class="btn btn-success w-100">Submit</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

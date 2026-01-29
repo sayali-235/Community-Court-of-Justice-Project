@@ -1,0 +1,32 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+  <div class="card shadow-sm p-4 rounded">
+    <div class="mb-4 d-flex justify-content-between">
+      <h4>Manage Footer</h4>
+      <!-- <div class="d-flex gap-2">
+        <div matTooltip="View">
+          <button class="btn btn-info">
+            (click)="openInNewTab()
+            <i class="bi bi-eye me-1"></i>
+          </button>
+        </div>
+        <div [routerLink]="['addrouteurl']" matTooltip="Add">
+          <button class="btn btn-success"><i class="bi bi-plus-lg"></i></button>
+          [queryParams]="{ id: menusId }" 
+        </div>
+      </div> -->
+    </div>
+
+    <div class="mt-4 mb-4">
+      <app-admin-table
+        [tableHeaders]="headers"
+        [tableData]="FootertableData"
+        editLink="admin/manage-aboutus/update-aboutus"
+        [deleteApiUrl]="deleteUrl"
+        idKey="aboutUsContentId"
+        isActionsButton="false"
+      >
+      </app-admin-table>
+    </div>
+  </div>
+</div>

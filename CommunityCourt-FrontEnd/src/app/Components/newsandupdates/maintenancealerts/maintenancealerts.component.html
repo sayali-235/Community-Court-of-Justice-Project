@@ -1,0 +1,94 @@
+<div class="container mt-4" *ngIf="contentData.length > 0">
+  <!-- <div class="d-flex justify-content-end mb-3" *ngIf="authToken">
+    <button type="button" class="btn btn-lg btn-info">
+      <i class="bi bi-eye me-1"></i> Preview
+    </button>
+  </div> -->
+  <div class="heading-row d-flex justify-content-between align-items-center mb-4">
+    <h2 class="notice-heading m-0">{{ "System Maintenance Alerts" | translate }}</h2>
+    <button *ngIf="authToken" type="button" class="btn btn-sm" (click)="onPreview()">
+      <i class="bi bi-eye me-1"></i> Preview
+    </button>
+  </div>
+  <!-- Page Title -->
+  <div class="row mb-4 align-items-end">
+    <div class="d-flex align-items-center pb-2">
+      <div class="col-12">
+        <!-- <h2 class="notice-heading fw-bold mb-0">{{ "System Maintenance Alerts" | translate }}</h2> -->
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-12 text-center position-relative">
+      <img
+        src="/assets/Images/maintenance-alerts-banner.webp"
+        alt="System Maintenance"
+        class="img-fluid"
+        style="max-width: 100%; height: auto"
+      />
+      <!-- Buttons Overlay on Image -->
+
+      <div class="overlay-buttons">
+        <button
+          class="btn on-image btn mx-2"
+          [ngClass]="{
+            'btn-primary active-tab': selectedTab === 'current',
+            'btn-outline-primary inactive-tab': selectedTab !== 'current',
+          }"
+          (click)="loadCurrentMaintenance()"
+        >
+          {{ "Current" | translate }}
+        </button>
+        <button
+          class="btn on-image btn mx-2"
+          [ngClass]="{
+            'btn-primary active-tab': selectedTab === 'history',
+            'btn-outline-primary inactive-tab': selectedTab !== 'history',
+          }"
+          (click)="loadHistoryMaintenance()"
+        >
+          {{ "History" | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Maintenance Alert Cards -->
+  <div class="row">
+    <!-- <div class="col-md-6 mb-4" *ngFor="let item of contentData"> -->
+    <div
+      class="col-md-6 mb-4"
+      *ngFor="
+        let item of contentData
+          | paginate: { id: 'maintenanceList', itemsPerPage: itemsPerPage, currentPage: page }
+      "
+    >
+      <div class="card shadow-sm h-100 border-0 cards">
+        <div class="card-body text-center">
+          <h5 class="card-title">{{ item.title }}</h5>
+          <hr />
+          <p class="card-text mb-1">
+            <strong>{{ "On" | translate }}:</strong>
+            <!-- {{ item.maintenanceAlertStartDate | date: "dd-MM-yyyy hh:mm a" }} -->
+            {{ formatDateWithIST(item.maintenanceAlertStartDate) }}
+          </p>
+          <p class="card-text mb-1">
+            <strong>{{ "To" | translate }}:</strong>
+            <!-- {{ item.maintenanceAlertEndDate | date: "dd-MM-yyyy hh:mm a" }} -->
+            {{ formatDateWithIST(item.maintenanceAlertEndDate) }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="d-flex justify-content-end mt-3">
+    <pagination-controls id="maintenanceList" (pageChange)="page = $event"></pagination-controls>
+  </div>
+</div>
+
+<div class="container mt-5" *ngIf="contentData.length === 0">
+  <div class="alert alert-warning text-center">
+    {{ "No Maintenance Alerts available at the moment." | translate }}
+  </div>
+</div>

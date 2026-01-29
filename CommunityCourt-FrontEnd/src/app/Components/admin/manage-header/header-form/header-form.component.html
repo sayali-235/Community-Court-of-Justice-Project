@@ -1,0 +1,103 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+  <div class="card shadow-sm p-4 rounded">
+    <p class="text-muted small ms-1">
+      <span class="text-danger">Note - *</span> <em>(This field is required)</em>
+    </p>
+    <h4 class="mb-4">{{ isEdit ? "Edit" : "Add" }} Header</h4>
+    <form [formGroup]="headerForm" (ngSubmit)="onSubmit()">
+      <div class="row justify-content-center">
+        <!-- Title Field -->
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="courtInfo" class="form-label">
+              Title <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              id="courtInfo"
+              class="form-control"
+              formControlName="courtInfo"
+              placeholder="Enter courtInfo"
+            />
+            <div
+              class="text-danger"
+              *ngIf="
+                (formSubmitted || headerForm.get('courtInfo')?.touched) &&
+                headerForm.get('courtInfo')?.invalid
+              "
+            >
+              <span *ngIf="headerForm.get('courtInfo')?.errors?.['required']"
+                >Title is required.</span
+              >
+              <span *ngIf="headerForm.get('courtInfo')?.errors?.['invalidTitle']">
+                Title must not start with a space or number.
+              </span>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="language" class="form-label">
+              Language <span class="text-danger">*</span>
+            </label>
+            <select id="language" class="form-select" formControlName="language">
+              <option value="" disabled selected>Select a language</option>
+              <option *ngFor="let lang of languages" [value]="lang">{{ lang }}</option>
+            </select>
+            <div
+              class="text-danger"
+              *ngIf="
+                (formSubmitted || headerForm.get('language')?.touched) &&
+                headerForm.get('language')?.invalid
+              "
+            >
+              Language is required.
+            </div>
+          </div>
+        </div>
+
+        <!-- Logo Field -->
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="logo" class="form-label"> Logo <span class="text-danger">*</span> </label>
+            <input
+              type="file"
+              id="logo"
+              class="form-control"
+              (change)="onLogoChange($event)"
+              accept="image/*"
+            />
+            <div
+              class="text-danger"
+              *ngIf="
+                (formSubmitted || headerForm.get('logo')?.touched) &&
+                headerForm.get('logo')?.invalid
+              "
+            >
+              <span *ngIf="headerForm.get('logo')?.errors?.['required']">Logo is required.</span>
+              <span *ngIf="headerForm.get('logo')?.errors?.['invalidFileType']"
+                >Only image files are allowed.</span
+              >
+            </div>
+
+            <div class="mt-2" *ngIf="logoPreview">
+              <p>Preview:</p>
+              <img
+                [src]="logoPreview"
+                alt="Logo Preview"
+                class="img-thumbnail"
+                style="max-width: 200px"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="row mt-3">
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-success" style="width: 100%">Submit</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

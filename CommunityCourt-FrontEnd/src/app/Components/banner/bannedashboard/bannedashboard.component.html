@@ -1,0 +1,38 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+
+  <div class="card shadow-sm p-4 rounded">
+    <div class="mb-4 d-flex justify-content-between">
+      <h4>Manage Banners</h4>
+
+      <div class="d-flex gap-2">
+        <div [routerLink]="['/']" [queryParams]="{ id: menusId }" matTooltip="View">
+          <button class="btn btn-info">
+            <i class="bi bi-eye me-1"></i>
+          </button>
+        </div>
+        <div
+          [routerLink]="['/admin/manage-banner/addbanner']"
+          [queryParams]="{ id: menusId }"
+          matTooltip="Add"
+        >
+          <button class="btn btn-success">
+            <i class="bi bi-plus-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4 mb-4">
+      <app-admin-table
+        [tableHeaders]="headers"
+        [tableData]="banners"
+        editLink="/admin/manage-banner/updatebanner"
+        [deleteApiUrl]="deleteUrl"
+        idKey="bannerId"
+        [isSearchAPI]="searchurl"
+      >
+      </app-admin-table>
+    </div>
+  </div>
+</div>

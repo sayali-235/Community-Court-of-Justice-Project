@@ -1,0 +1,37 @@
+<div class="container py-4">
+  <!-- Heading and Preview Button in one line -->
+  <div class="heading-row d-flex justify-content-between align-items-center mb-3">
+    <h2 class="notice-heading m-0">{{ pageHeading | translate }}</h2>
+    <button *ngIf="authToken" type="button" class="btn btn-sm">
+      <i class="bi bi-eye me-1"></i> Preview
+    </button>
+  </div>
+
+  <!-- Judge cards -->
+  <div *ngFor="let item of judgeList; let i = index" class="card mb-4 shadow-sm">
+    <div class="row g-0">
+      <!-- Image -->
+      <div class="col-md-3 d-flex align-items-center justify-content-center p-2">
+        <img
+          [src]="getImageUrl(item.imageUrl)"
+          class="img-fluid rounded"
+          alt="Judge image"
+          style="max-height: 180px; object-fit: cover"
+        />
+      </div>
+
+      <!-- Details -->
+      <div class="col-md-9">
+        <div class="card-body">
+          <h5 class="card-title fw-bold">Honorable Judge {{ item.name }}</h5>
+          <p class="text-muted mb-1">{{ item.designation }}</p>
+          <p class="card-text" [innerHTML]="item.biography?.slice(0, 200) + '...'"></p>
+
+          <div class="text-end">
+            <a class="" [routerLink]="['/judge/judgedetailpage', item.id]"> Read More </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,109 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+  <div class="card shadow-sm p-4 rounded">
+    <p class="text-muted small ms-1">
+      <span class="text-danger">Note - *</span> <em>(This field is required)</em>
+    </p>
+    <h4 class="mb-4">Add Banner</h4>
+
+    <form #bannerForm="ngForm" (ngSubmit)="addBanner(bannerForm)">
+      <div class="row">
+        <!-- Banner Text -->
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="bannerText" class="form-label"
+              >Banner Text <span class="text-danger">*</span></label
+            >
+            <input
+              type="text"
+              id="bannerText"
+              name="bannerText"
+              class="form-control"
+              [(ngModel)]="newBanner.bannerText"
+              required
+              #bannerTextField="ngModel"
+              placeholder="Enter Banner Text"
+            />
+
+            <div
+              *ngIf="
+                (bannerTextField.invalid && bannerTextField.touched) ||
+                (submitted && bannerTextField.invalid)
+              "
+              class="text-danger small"
+            >
+              Banner text is required
+            </div>
+          </div>
+        </div>
+
+        <!-- Language Selection -->
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="languageId" class="form-label"
+              >Language <span class="text-danger">*</span></label
+            >
+            <select
+              id="languageId"
+              name="languageId"
+              class="form-select"
+              required
+              [(ngModel)]="newBanner.languageId"
+              #languageIdField="ngModel"
+            >
+              <option value="" disabled>Select a language</option>
+              <option *ngFor="let language of languageList" [value]="language.id">
+                {{ language.name }}
+              </option>
+            </select>
+            <div
+              *ngIf="
+                (languageIdField.invalid && languageIdField.touched) ||
+                (submitted && languageIdField.invalid)
+              "
+              class="text-danger small"
+            >
+              Language is required
+            </div>
+          </div>
+        </div>
+
+        <!-- Image Upload -->
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="bannerImage" class="form-label"
+              >Upload Image <span class="text-danger">*</span></label
+            >
+            <input
+              type="file"
+              id="bannerImage"
+              (change)="onFileSelected($event)"
+              class="form-control"
+              required
+            />
+            <!-- Image Preview -->
+            <div class="text- mt-3" *ngIf="previewImageUrl">
+              <p class="small text-muted">Attached File:</p>
+              <img
+                [src]="previewImageUrl"
+                alt="Preview"
+                class="img-fluid rounded shadow-sm"
+                style="max-height: 250px"
+              />
+            </div>
+            <div *ngIf="imageError" class="text-danger small">
+              {{ imageError }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="row mt-3">
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-success w-100">Submit</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

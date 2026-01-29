@@ -1,0 +1,75 @@
+<div class="notice-wrapper container py-4">
+  <div class="row">
+    <div class="col-12">
+      <div class="heading-row d-flex justify-content-between align-items-center mb-3">
+        <h2 class="notice-heading m-0">{{ "Annual Reports" | translate }}</h2>
+        <button *ngIf="authToken" type="button" class="btn btn-sm">
+          <i class="bi bi-eye me-1"></i> Preview
+        </button>
+      </div>
+    </div>
+
+    <!-- 🔍 Search Bar -->
+    <div class="d-flex justify-content-end mb-3">
+      <div class="d-flex">
+        <input
+          type="text"
+          class="form-control me-2 shadow-sm"
+          placeholder="Search PDF"
+          [(ngModel)]="searchText"
+          (ngModelChange)="onSearchChange($event)"
+          style="width: 400px"
+        />
+        <button
+          type="button"
+          class="btn btn-sm text-white"
+          (click)="getAllPublication()"
+          style="background-color: #945547"
+        >
+          <i class="bi bi-search me-1"></i> Search
+        </button>
+      </div>
+    </div>
+
+    <!-- Left column: Text + Image -->
+    <div class="col-md-8 col-lg-9 notice-content">
+      <ng-container *ngFor="let data of publicationdata">
+        <div *ngIf="data.languageId === language && (data.description || isImage(data.filePath))">
+          <h6 class="mt-3 font-weight-bold text-dark">{{ data.title }}</h6>
+
+          <p *ngIf="data.description" class="mt-2 text-muted" [innerHTML]="data.description"></p>
+
+          <div class="image" *ngIf="isImage(data.filePath)">
+            <img [src]="getImageUrl(data.filePath)" [alt]="data.title" width="500px" />
+          </div>
+        </div>
+      </ng-container>
+    </div>
+
+    <!-- Right column: PDF Documents -->
+    <div class="col-md-4 col-lg-3 notice-documents pl-4 border-left">
+      <div class="docs-section">
+        <ng-container *ngIf="filteredPublicationData.length > 0; else noResults">
+          <div
+            *ngFor="let data of filteredPublicationData"
+            class="doc-item d-flex align-items-center mb-3"
+          >
+            <a
+              [href]="getImageUrl(data.filePath)"
+              target="_blank"
+              class="flex-grow-1 text-primary text-decoration-none hover-effect"
+            >
+              {{ data.title }}
+            </a>
+            <i class="bi bi-file-earmark-pdf-fill text-danger ml-2" style="font-size: 1.5rem"></i>
+          </div>
+        </ng-container>
+
+        <!-- No results message -->
+        <ng-template #noResults>
+          <div class="text-muted mt-3">No PDF documents found.</div>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</div>

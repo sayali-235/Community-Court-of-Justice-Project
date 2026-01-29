@@ -1,0 +1,160 @@
+<div class="container mt-4" *ngIf="contentData.length > 0">
+  <!-- <div class="d-flex justify-content-end mb-3" *ngIf="authToken">
+    <button type="button" class="btn btn-lg btn-info">
+      <i class="bi bi-eye me-1"></i> Preview
+    </button>
+  </div> -->
+  <div class="heading-row d-flex justify-content-between align-items-center mb-4">
+    <h2 class="notice-heading m-0">{{ "Announcement" | translate }}</h2>
+    <button *ngIf="authToken" type="button" class="btn btn-sm" (click)="onPreview()">
+      <i class="bi bi-eye me-1"></i> Preview
+    </button>
+  </div>
+
+  <!-- Page Title & Filter Form Row -->
+  <div class="row mb-4 align-items-end">
+    <div class="col-md-6">
+      <div class="d-flex align-items-center pb-2">
+        <div class="col-12">
+          <!-- <h2 class="notice-heading fw-bold mb-0">{{ "Announcement" | translate }}</h2> -->
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 text-end">
+      <form
+        class="row g-2 justify-content-end align-items-center"
+        (ngSubmit)="filterByDateRange()"
+        #dateForm="ngForm"
+      >
+        <!-- From Date -->
+        <div class="col-4">
+          <div class="input-group">
+            <input
+              id="fromDate"
+              class="form-control form-control-sm"
+              name="fromDate"
+              ngbDatepicker
+              [(ngModel)]="fromDateStruct"
+              #fromDateInput="ngModel"
+              #fromDp="ngbDatepicker"
+              placeholder="dd/mm/yyyy"
+            />
+            <button
+              class="btn btn-outline-secondary btn-sm"
+              (click)="fromDp.toggle()"
+              type="button"
+            >
+              <i class="bi bi-calendar"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- To Date -->
+        <div class="col-4">
+          <div class="input-group">
+            <input
+              class="form-control form-control-sm"
+              id="toDate"
+              name="toDate"
+              ngbDatepicker
+              [(ngModel)]="toDateStruct"
+              #toDateInput="ngModel"
+              #toDp="ngbDatepicker"
+              placeholder="dd/mm/yyyy"
+            />
+            <button class="btn btn-outline-secondary btn-sm" (click)="toDp.toggle()" type="button">
+              <i class="bi bi-calendar"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter Button -->
+        <div class="col-3">
+          <button
+            type="submit"
+            class="btn btn-sm text-white w-100"
+            style="background-color: rgb(148, 85, 71); border-color: rgb(148, 85, 71)"
+          >
+            {{ "Filter" | translate }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dynamic Content Loop -->
+  <!-- <div *ngFor="let item of contentData; let i = index" class="mb-5"> -->
+  <div
+    *ngFor="
+      let item of contentData
+        | paginate: { id: 'newsList', itemsPerPage: itemsPerPage, currentPage: page };
+      let i = index
+    "
+    class="mb-5"
+  >
+    <div class="row mb-2">
+      <div class="col-12">
+        <div class="position-relative border-bottom mb-3 pb-2">
+          <!-- <h6 class="fw-bold mb-0">{{ getSectionLetter(i) }}. {{ item.title }}</h6> -->
+          <h6 class="fw-bold mb-0">
+            {{ getSectionLetter((page - 1) * itemsPerPage + i) }}. {{ item.title }}
+          </h6>
+          <p class="text-muted mb-0 ms-3" style="font-size: 0.875rem">
+            Published on: {{ item.createdAt | date: "dd MMMM, yyyy" }}
+          </p>
+          <div
+            style="
+              height: 4px;
+              width: 60px;
+              background-color: #8a6d3b;
+              position: absolute;
+              bottom: 0;
+              left: 0;
+            "
+          ></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div [ngClass]="item.filePath ? 'col-md-8 col-12' : 'col-12'">
+        <p
+          class="text-justify custom-content"
+          style="line-height: 1.8; text-align: justify; margin: 0; padding: 0 15px"
+        >
+          {{ stripHtmlAndTruncate(item.content) }}
+        </p>
+
+        <a [routerLink]="['/newsandupdatesbyid', item.id]" class="btn btn-link p-0 ms-3"
+          >Read More</a
+        >
+      </div>
+
+      <div *ngIf="item.filePath" class="col-md-4 col-12 text-center">
+        <img
+          [src]="getImageUrl(item.filePath)"
+          class="img-fluid rounded border shadow-sm mt-3 mt-md-0"
+          alt="Announcement Image"
+          style="max-height: 1000px; max-width: 100%; object-fit: contain"
+        />
+      </div>
+    </div>
+  </div>
+  <div class="d-flex justify-content-end mt-3">
+    <pagination-controls id="newsList" (pageChange)="page = $event"></pagination-controls>
+  </div>
+</div>
+
+<!-- When filter is applied and no results found -->
+<div class="container mt-5" *ngIf="isFilterApplied && contentData.length === 0">
+  <div class="alert alert-warning text-center">
+    {{ "No press releases found for applied filter." | translate }}
+  </div>
+</div>
+
+<div class="container mt-5" *ngIf="!isFilterApplied && contentData.length === 0">
+  <div class="alert alert-warning text-center">
+    {{ "No press releases available at the moment." | translate }}
+  </div>
+</div>

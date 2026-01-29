@@ -1,0 +1,111 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+  <div class="card shadow-sm p-4 rounded">
+    <p class="text-muted small ms-1">
+      <span class="text-danger">Note - *</span> <em>(This field is required)</em>
+    </p>
+    <h4 class="mb-4">Add {{ englishMenuTitle }}</h4>
+
+    <form #addForm="ngForm" (ngSubmit)="addAboutUs(addForm)">
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label for="title" class="form-label">
+            Section Title <span class="text-danger">*</span>
+          </label>
+          <input
+            type="text"
+            class="form-control"
+            id="title"
+            name="title"
+            required
+            [(ngModel)]="newcontent.title"
+            #title="ngModel"
+            placeholder="Enter Title"
+          />
+          <div
+            *ngIf="(title.invalid && title.touched) || (submitted && title.invalid)"
+            class="text-danger small"
+          >
+            Title is required
+          </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label for="languageId" class="form-label">
+            Language <span class="text-danger">*</span>
+          </label>
+          <select
+            id="languageId"
+            class="form-select"
+            name="languageId"
+            required
+            [(ngModel)]="selectedLanguageId"
+            (change)="onLanguageChange()"
+            #languageId="ngModel"
+          >
+            <option value="" disabled>Select a Language</option>
+            <option *ngFor="let language of languageList" [value]="language.id">
+              {{ language.name }}
+            </option>
+          </select>
+          <div
+            *ngIf="(languageId.invalid && languageId.touched) || (submitted && languageId.invalid)"
+            class="text-danger small"
+          >
+            Language is required
+          </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label for="imageUpload" class="form-label">Upload Image</label>
+          <input
+            type="file"
+            class="form-control"
+            id="imageUpload"
+            (change)="onImageSelected($event)"
+            accept="image/*"
+          />
+          <div *ngIf="imageUploadError" class="text-danger small">{{ imageUploadError }}</div>
+
+          <div *ngIf="imagePreviewUrl" class="mt-2">
+            <p class="small text-muted">Attached File:</p>
+            <img
+              [src]="imagePreviewUrl"
+              alt="Selected image preview"
+              class="img-thumbnail"
+              style="max-width: 100%; height: auto"
+            />
+          </div>
+        </div>
+
+        <div class="col-md-12 mb-3">
+          <label for="content" class="form-label">
+            Content <span class="text-danger">*</span>
+          </label>
+          <app-text-editor
+            (contentChanged)="updateContentFromEditor($event)"
+            id="content"
+            required
+            name="content"
+            [(ngModel)]="newcontent.content"
+            #contentField="ngModel"
+          ></app-text-editor>
+          <div
+            *ngIf="
+              (contentField.invalid && contentField.touched) || (submitted && contentField.invalid)
+            "
+            class="text-danger small"
+          >
+            Content is required
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-3">
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-success w-100">Submit</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

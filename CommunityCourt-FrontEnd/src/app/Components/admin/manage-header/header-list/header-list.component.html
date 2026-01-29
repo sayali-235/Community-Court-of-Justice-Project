@@ -1,0 +1,24 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+  <div class="card shadow-sm p-4 rounded">
+    <div class="mb-4 d-flex justify-content-between">
+      <h4>Manage Header</h4>
+      <div routerLink="/admin/manage-header/add">
+        <button class="btn btn-success" matTooltip="Add Header">
+          <i class="bi bi-plus-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-4 mb-4">
+      <app-admin-table
+        [tableHeaders]="headers"
+        [tableData]="headerData"
+        editLink="/admin/manage-header/edit"
+        idKey="courtInfoId"
+        [deleteApiUrl]="headerDeleteAPI"
+        [isSearchAPI]="headerSearchAPI"
+      ></app-admin-table>
+    </div>
+  </div>
+</div>

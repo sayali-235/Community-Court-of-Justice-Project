@@ -1,0 +1,217 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+  <div class="card shadow-sm p-4 rounded">
+    <p class="text-muted small ms-1">
+      <span class="text-danger">Note - *</span> <em>(This field is required)</em>
+    </p>
+    <h4 class="mb-4">Add Media</h4>
+
+    <form #addForm="ngForm" (ngSubmit)="addMultimedia(addForm)">
+      <div class="row">
+        <!-- TITLE SEARCH/SELECT INPUT -->
+        <div class="col-md-6">
+          <div class="mb-3 position-relative">
+            <label for="titleSearch" class="form-label">
+              Title <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              id="titleSearch"
+              class="form-control"
+              placeholder="Search or select a title"
+              [(ngModel)]="titleSearchTerm"
+              (input)="filterTitles()"
+              (focus)="showDropdown = true"
+              (blur)="onBlurDropdown()"
+              name="titleSearch"
+              autocomplete="off"
+              required
+              #titleSearchInput="ngModel"
+            />
+            <!-- Dropdown -->
+            <div
+              *ngIf="showDropdown"
+              class="dropdown-menu show"
+              style="width: 100%; max-height: 200px; overflow-y: auto"
+            >
+              <div
+                *ngFor="let title of filteredTitles"
+                (mousedown)="selectTitle(title)"
+                class="dropdown-item"
+                style="cursor: pointer"
+              >
+                {{ title }}
+              </div>
+              <div *ngIf="filteredTitles.length === 0" class="dropdown-item disabled">
+                No results found
+              </div>
+              <div
+                (mousedown)="selectNewTitleOption()"
+                class="dropdown-item text-primary fw-bold"
+                style="cursor: pointer"
+              >
+                + Add new title
+              </div>
+            </div>
+            <!-- Validation -->
+            <div *ngIf="titleErrorMessage" class="text-danger small">
+              {{ titleErrorMessage }}
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW TITLE INPUT -->
+        <!-- NEW TITLE INPUT -->
+        <div class="col-md-6" *ngIf="isAddingNewTitle">
+          <div class="mb-3">
+            <label for="newTitle" class="form-label">
+              Enter New Title <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              id="newTitle"
+              class="form-control"
+              [(ngModel)]="newMultimedia.title"
+              (input)="(titleSearchTerm)"
+              name="title"
+              placeholder="Enter new title"
+              required
+              #titleInput="ngModel"
+            />
+            <div *ngIf="submitted && titleInput.invalid" class="text-danger small">
+              Title is required
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="languageId" class="form-label">
+              Language <span class="text-danger">*</span>
+            </label>
+            <select
+              id="languageId"
+              class="form-select"
+              name="languageId"
+              required
+              [(ngModel)]="newMultimedia.languageId"
+              #languageId="ngModel"
+            >
+              <option value="" disabled>Select a Language</option>
+              <option *ngFor="let language of languageList" [value]="language.id">
+                {{ language.name }}
+              </option>
+            </select>
+            <div
+              *ngIf="
+                (languageId.invalid && languageId.touched) || (submitted && languageId.invalid)
+              "
+              class="text-danger small"
+            >
+              Language is required
+            </div>
+          </div>
+        </div>
+
+        <!-- <div class="row">
+        </div> -->
+        <!-- File Upload Input -->
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="fileUpload" class="form-label">
+              Upload File <span class="text-danger">*</span>
+            </label>
+            <input
+              type="file"
+              id="fileUpload"
+              class="form-control"
+              (change)="onMultipleFilesSelected($event)"
+              accept="image/*,audio/*,video/*"
+              multiple
+            />
+            <div *ngIf="imageUploadError" class="text-danger small mt-2">
+              {{ imageUploadError }}
+            </div>
+            <div
+              *ngIf="!imageUploadError && submitted && selectedFiles.length === 0"
+              class="text-danger small mt-2"
+            >
+              File upload is required
+            </div>
+          </div>
+        </div>
+        <!-- Preview Section -->
+        <div class="row">
+          <ng-container *ngIf="previewFiles.length > 0">
+            <p class="small text-muted">Attached Files:</p>
+            <div class="col-md-4 mb-3" *ngFor="let file of previewFiles">
+              <div class="card p-2 shadow-sm h-100 d-flex flex-column align-items-center">
+                <div *ngIf="file.type === 'image'" class="preview-media w-100">
+                  <img
+                    [src]="file.url"
+                    alt="{{ file.name }}"
+                    class="img-fluid"
+                    style="max-height: 200px; object-fit: contain; width: 100%"
+                  />
+                </div>
+                <div *ngIf="file.type === 'video'" class="preview-media w-100">
+                  <video
+                    [src]="file.url"
+                    controls
+                    style="max-height: 200px; object-fit: contain; width: 100%"
+                  ></video>
+                </div>
+                <div *ngIf="file.type === 'audio'" class="preview-media w-100">
+                  <audio
+                    [src]="file.url"
+                    controls
+                    style="
+                      max-height: 200px;
+                      width: 100%;
+                      object-fit: contain;
+                      justify-items: center;
+                    "
+                  ></audio>
+                </div>
+                <div *ngIf="file.type === 'pdf'" class="preview-media w-100">
+                  <iframe
+                    [src]="file.url"
+                    style="width: 100%; height: 120px"
+                    frameborder="0"
+                  ></iframe>
+                </div>
+                <p class="small mt-2 text-truncate w-100 text-center" title="{{ file.name }}">
+                  {{ file.name }}
+                </p>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+        <!-- <ng-template #noPreview>
+          <div class="text-muted small mt-2">No files selected</div>
+        </ng-template> -->
+
+        <div class="col-md-12" *ngIf="isAddingNewTitle">
+          <div class="mb-3">
+            <label for="description" class="form-label"> Description </label>
+            <app-text-editor
+              (contentChanged)="updateContentFromEditor($event)"
+              id="content"
+              rows="5"
+              #contentField="ngModel"
+              name="content"
+              [(ngModel)]="newMultimedia.description"
+              [htmlContent]="newMultimedia.description || ''"
+            ></app-text-editor>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-3">
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-success w-100">Submit</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

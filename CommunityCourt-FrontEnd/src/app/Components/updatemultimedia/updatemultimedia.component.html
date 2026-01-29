@@ -1,0 +1,162 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+  <div class="card shadow-sm p-4 rounded">
+    <p class="text-muted small ms-1">
+      <span class="text-danger">Note - *</span> <em>(This field is required)</em>
+    </p>
+    <h4 class="mb-4">Update Media</h4>
+
+    <div *ngIf="updateMultimediaContent" class="mt-4">
+      <form #form="ngForm" (ngSubmit)="updateMultimedia(form)" class="row g-4">
+        <div class="row">
+          <!-- 🔹 Title -->
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="title" class="form-label">
+                Title <span class="text-danger">*</span>
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                id="title"
+                name="title"
+                required
+                [(ngModel)]="updateMultimediaContent.title"
+                #titleInput="ngModel"
+                placeholder="Enter Title"
+              />
+              <span
+                *ngIf="titleInput.invalid && (formSubmitted || titleInput.touched)"
+                class="text-danger small"
+              >
+                Title is required
+              </span>
+            </div>
+          </div>
+
+          <!-- 🔹 Language Dropdown -->
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="languageId" class="form-label">
+                Language <span class="text-danger">*</span>
+              </label>
+              <select
+                id="languageId"
+                class="form-select"
+                name="languageId"
+                required
+                [(ngModel)]="updateMultimediaContent.languageId"
+                #languageIdInput="ngModel"
+              >
+                <option value="" disabled>Select a Language</option>
+                <option *ngFor="let lang of languageList" [value]="lang.id">
+                  {{ lang.name }}
+                </option>
+              </select>
+              <div
+                *ngIf="languageIdInput.invalid && (formSubmitted || languageIdInput.touched)"
+                class="text-danger small"
+              >
+                Language is required
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-12">
+            <div class="mb-3">
+              <label for="description" class="form-label"> Description </label>
+              <app-text-editor
+                (contentChanged)="updateContentFromEditor($event)"
+                id="content"
+                rows="5"
+                #contentField="ngModel"
+                name="content"
+                #descInput="ngModel"
+                [(ngModel)]="updateMultimediaContent.description"
+                [htmlContent]="updateMultimediaContent.description || ''"
+              ></app-text-editor>
+            </div>
+          </div>
+
+          <!-- 🔹 Related Files Section -->
+          <div class="col-12 mt-4">
+            <h6 class="mb-3">Associated Files ({{ allRelatedEntries.length }})</h6>
+
+            <div *ngFor="let item of allRelatedEntries" class="card mb-3 p-3 shadow-sm">
+              <div class="row align-items-center">
+                <div class="col-md-3 text-center">
+                  <!-- Conditional file preview (Only display if file exists) -->
+                  <div *ngIf="item.filePath">
+                    <ng-container [ngSwitch]="item.fileType">
+                      <!-- Show Preview Based on File Type -->
+                      <img
+                        *ngSwitchCase="'image'"
+                        [src]="
+                          item.id !== undefined && previewImageMap[item.id]
+                            ? previewImageMap[item.id]
+                            : getImageUrl(item.filePath)
+                        "
+                        class="img-thumbnail"
+                        style="max-height: 150px; object-fit: contain; width: 100%"
+                      />
+                      <video
+                        *ngSwitchCase="'video'"
+                        [src]="
+                          item.id !== undefined && previewImageMap[item.id]
+                            ? previewImageMap[item.id]
+                            : getImageUrl(item.filePath)
+                        "
+                        controls
+                        style="max-height: 150px; width: 100%"
+                      ></video>
+                      <audio
+                        *ngSwitchCase="'audio'"
+                        [src]="
+                          item.id !== undefined && previewImageMap[item.id]
+                            ? previewImageMap[item.id]
+                            : getImageUrl(item.filePath)
+                        "
+                        controls
+                        style="width: 100%"
+                      ></audio>
+                    </ng-container>
+                  </div>
+                </div>
+
+                <!-- File Upload Section if a File is Present -->
+                <div class="col-md-6" *ngIf="item.filePath !== undefined">
+                  <div>
+                    <label class="form-label">Replace File</label>
+                    <input
+                      type="file"
+                      class="form-control"
+                      accept="image/*,video/*,audio/*"
+                      (change)="onFileSelected($event, item)"
+                    />
+                    <div class="text-danger small" *ngIf="fileUploadErrorMap[item.id!]">
+                      {{ fileUploadErrorMap[item.id!] }}
+                    </div>
+                  </div>
+                </div>
+
+                <!-- File Actions -->
+                <!-- <div class="col-md-3 text-end">
+                  <button class="btn btn-danger mt-2" type="button" (click)="removeFile(item)">
+                    Remove File
+                  </button>
+                </div> -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 🔹 Submit Button -->
+        <div class="row mt-3">
+          <div class="col-md-2">
+            <button type="submit" class="btn btn-success w-100">Submit</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

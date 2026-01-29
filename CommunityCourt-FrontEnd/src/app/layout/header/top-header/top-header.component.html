@@ -1,0 +1,231 @@
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container-fluid">
+    <div class="d-flex align-items-center" style="cursor: pointer" routerLink="/">
+      @for (item of header; track $index) {
+        <img
+          src="{{ baseUrl }}/{{ item.logoPath }}"
+          alt="ccj-logo"
+          style="height: 80px; width: 80px"
+          class="me-2"
+        />
+        <span class="navbar-brand fw-semibold fs-5">{{ item.courtInfo }}</span>
+      }
+    </div>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNavDropdown"
+      aria-controls="navbarNavDropdown"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+      (click)="toggleMenu()"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/search-document">
+            <span>{{ "Search Document" | translate }}</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" (click)="showMessagePopup()">
+            <span>{{ "Message Center" | translate }}</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/faqs">
+            <span>{{ "FAQ" | translate }}</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" (click)="showSubscribePopup()">
+            <span>{{ "News Letter" | translate }}</span>
+          </a>
+        </li>
+        @if (!authToken) {
+          <li class="nav-item">
+            <div routerLink="/login" style="cursor: pointer">
+              <a class="nav-link">
+                <span>{{ "E-filing/ ECMS" | translate }}</span>
+              </a>
+            </div>
+          </li>
+        }
+        @if (!authToken) {
+          <li class="nav-item">
+            <select
+              class="form-select form-select-sm ms-2"
+              aria-label="language"
+              [(ngModel)]="language"
+              (ngModelChange)="setLanguage($event)"
+            >
+              <option value="1">English</option>
+              <option value="2">French</option>
+              <option value="3">Protuguese</option>
+            </select>
+          </li>
+        }
+        @if (authToken) {
+          <li class="nav-item">
+            <button (click)="logout()" class="btn btn-danger ms-2">Logout</button>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- <mat-toolbar color="primary" class="top-header-toolbar">
+  <div class="toolbar-content" style="padding-top: 10px">
+    <div class="left-section" routerLink="/" style="cursor: pointer">
+      @for (item of header; track $index) {
+        <img
+          src="{{ baseUrl }}/{{ item.logoPath }}"
+          alt="ccj-logo"
+          style="height: 80px; width: 80px"
+        />
+        <span class="app-name">{{ item.courtInfo }} </span>
+      }
+    </div>
+
+    <button mat-icon-button class="hamburger-button" (click)="toggleMenu()">
+      <mat-icon>menu</mat-icon>
+    </button>
+
+    <div>
+      <mat-toolbar-row style="height: 20px">
+        <div class="right-section">
+          <div class="links" routerLink="/search-document">
+            <span>{{ "Search Document" | translate }}</span>
+          </div>
+          <div class="links">
+            <a (click)="showMessagePopup()">
+              <span>{{ "Message Center" | translate }}</span>
+            </a>
+          </div>
+          <div class="links" routerLink="/faqs">
+            <span>{{ "FAQ" | translate }} </span>
+          </div>
+          <div class="links">
+            <a (click)="showSubscribePopup()">
+              <span>{{ "News Letter" | translate }}</span>
+            </a>
+          </div>
+          <div class="links" routerLink="/login" style="cursor: pointer">
+            <div>
+              <span>{{ "E-filing/ ECMS" | translate }}</span>
+            </div>
+          </div>
+          @if (!authToken) {
+            <select
+              class="form-select form-select-sm"
+              aria-label="language"
+              [(ngModel)]="language"
+              (ngModelChange)="setLanguage($event)"
+            >
+              <option value="1">English</option>
+              <option value="2">French</option>
+              <option value="3">Protuguese</option>
+            </select>
+          }
+          @if (authToken) {
+            <button (click)="logout()" class="btn btn-danger">Logout</button>
+          }
+        </div>
+      </mat-toolbar-row>
+    </div>
+  </div>
+</mat-toolbar> -->
+
+<!-- Sidebar Drawer -->
+<div class="sidebar-drawer" [class.open]="menuOpen && isMobileView">
+  <div class="drawer-header">
+    <button mat-icon-button (click)="toggleMenu()">
+      <mat-icon>close</mat-icon>
+    </button>
+    <span>{{ "Menu" | translate }}</span>
+  </div>
+
+  <div class="drawer-content">
+    <div class="link" (click)="closeMenu()" routerLink="/search-document">
+      {{ "Search Document" | translate }}
+    </div>
+    <div class="link" (click)="showMessagePopup()">{{ "Message Center" | translate }}</div>
+    <div class="link" (click)="closeMenu()" routerLink="/faqs">{{ "FAQ" | translate }}</div>
+    <div class="link" (click)="showSubscribePopup()">{{ "News Letter" | translate }}</div>
+    @if (!authToken) {
+      <div class="link" routerLink="/login" (click)="toggleMenu()">
+        {{ "E-filing/ ECMS" | translate }}
+      </div>
+    }
+
+    @if (!authToken) {
+      <div class="link">
+        <select
+          class="form-select form-select-sm"
+          aria-label="language"
+          [(ngModel)]="language"
+          (ngModelChange)="setLanguage($event)"
+        >
+          <option value="1">English</option>
+          <option value="2">French</option>
+          <option value="3">Portuguese</option>
+        </select>
+      </div>
+    }
+
+    @if (authToken) {
+      <button (click)="logout()" class="btn btn-danger">Logout</button>
+    }
+
+    <!-- @if (!authToken) { -->
+    <nav class="navbar">
+      <ul class="nav-links">
+        <ng-container *ngTemplateOutlet="renderMenu; context: { $implicit: menus }"></ng-container>
+      </ul>
+    </nav>
+    <!-- } -->
+
+    <ng-template #renderMenu let-items>
+      <ng-container *ngFor="let item of items">
+        <li class="menu-item">
+          @if (item.pageUrl?.includes("http")) {
+            <a
+              (click)="closeMenu()"
+              href="{{ item.pageUrl }}"
+              target="_blank"
+              routerLinkActive="active"
+            >
+              <span>{{ item.title }}</span>
+              <span class="arrow" *ngIf="item.children?.length">&#9656;</span>
+            </a>
+          } @else {
+            <a
+              (click)="closeMenu()"
+              [routerLink]="item.pageUrl || '/'"
+              [queryParams]="{ id: item.menuId }"
+              routerLinkActive="active"
+            >
+              <span>{{ item.title }}</span>
+              <span class="arrow" *ngIf="item.children?.length">&#9656;</span>
+            </a>
+          }
+
+          <ul class="submenu" *ngIf="item.children?.length">
+            <ng-container
+              *ngTemplateOutlet="renderMenu; context: { $implicit: item.children }"
+            ></ng-container>
+          </ul>
+        </li>
+      </ng-container>
+    </ng-template>
+  </div>
+</div>
+
+<!-- Backdrop -->
+<div class="backdrop" *ngIf="menuOpen && isMobileView" (click)="toggleMenu()"></div>

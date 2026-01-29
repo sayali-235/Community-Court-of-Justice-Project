@@ -1,0 +1,148 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+  <div class="card shadow-sm p-4 rounded">
+    <p class="text-muted small ms-1">
+      <span class="text-danger">Note - *</span> <em>(This field is required)</em>
+    </p>
+    <h4 class="mb-4">{{ pageTitle }}</h4>
+
+    <form #addForm="ngForm" (ngSubmit)="addMenu(addForm)">
+      <div class="row">
+        <!-- Title -->
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="title" class="form-label">Title <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              id="title"
+              name="title"
+              required
+              [(ngModel)]="newMenu.title"
+              #titleModel="ngModel"
+              placeholder="Enter Title"
+            />
+            <div
+              *ngIf="
+                (titleModel.invalid && titleModel.touched) ||
+                (titleModel.invalid && addForm.submitted)
+              "
+              class="text-danger small"
+            >
+              Title is required
+            </div>
+          </div>
+        </div>
+
+        <!-- Language -->
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="languageSelect" class="form-label">
+              Language <span class="text-danger">*</span>
+            </label>
+
+            <!-- Dropdown if adding parent menu -->
+            <ng-container *ngIf="!parentMenuId">
+              <select
+                id="languageSelect"
+                class="form-select"
+                name="languageId"
+                required
+                [(ngModel)]="newMenu.languageId"
+                #languageModel="ngModel"
+              >
+                <option value="" disabled>Select a Language</option>
+                <option *ngFor="let language of languageList" [value]="language.id">
+                  {{ language.name }}
+                </option>
+              </select>
+
+              <div
+                *ngIf="languageModel.invalid && (languageModel.touched || addForm.submitted)"
+                class="text-danger small"
+              >
+                Language is required
+              </div>
+            </ng-container>
+
+            <!-- Read-only if adding submenu -->
+            <div *ngIf="parentMenuId">
+              <input
+                type="text"
+                class="form-control"
+                [value]="getLanguageNameById(newMenu.languageId ?? '')"
+                readonly
+              />
+              <input type="hidden" name="languageId" [value]="newMenu.languageId ?? ''" ngModel />
+            </div>
+          </div>
+        </div>
+
+        <!-- PageUrl -->
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="pageUrl" class="form-label">PageUrl</label>
+            <input
+              type="text"
+              class="form-control"
+              id="pageUrl"
+              name="pageUrl"
+              [(ngModel)]="newMenu.pageUrl"
+              placeholder="Enter PageUrl"
+            />
+          </div>
+        </div>
+
+        <!-- Admin PageUrl -->
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="adminPageUrl" class="form-label">Admin PageUrl</label>
+            <input
+              type="text"
+              class="form-control"
+              id="adminPageUrl"
+              name="adminPageUrl"
+              [(ngModel)]="newMenu.adminPageUrl"
+              placeholder="Enter Admin PageUrl"
+            />
+          </div>
+        </div>
+
+        <!-- Display Order -->
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="displayOrder" class="form-label"
+              >Display Order <span class="text-danger">*</span></label
+            >
+            <input
+              type="text"
+              class="form-control"
+              id="displayOrder"
+              name="displayOrder"
+              required
+              [(ngModel)]="newMenu.displayOrder"
+              #displayOrderModel="ngModel"
+              placeholder="Enter Display Order"
+            />
+            <div
+              *ngIf="
+                (displayOrderModel.invalid && displayOrderModel.touched) ||
+                (displayOrderModel.invalid && addForm.submitted)
+              "
+              class="text-danger small"
+            >
+              Display Order is required
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="row mt-3">
+          <div class="col-md-2">
+            <button type="submit" class="btn btn-success w-100">Submit</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

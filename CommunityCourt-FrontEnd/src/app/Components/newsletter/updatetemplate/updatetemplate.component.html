@@ -1,0 +1,98 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+
+  <div class="card shadow-sm p-4 rounded">
+    <p class="text-muted small ms-1">
+      <span class="text-danger">Note - *</span> <em>(This field is required)</em>
+    </p>
+
+    <div *ngIf="searchedcontent" class="mt-4">
+      <form #templateForm="ngForm" (ngSubmit)="updateTemplate(templateForm)" class="row g-4">
+        <div class="row justify-content-center">
+          <!-- Title Field -->
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="name" class="form-label">
+                Title <span class="text-danger">*</span>
+              </label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                class="form-control"
+                required
+                [(ngModel)]="searchedcontent.name"
+                #nameInput="ngModel"
+                placeholder="Enter Name"
+              />
+              <span *ngIf="nameInput.invalid && nameInput.touched" class="text-danger small">
+                Name is required
+              </span>
+            </div>
+          </div>
+
+          <!-- Subject Field -->
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="subject" class="form-label">
+                Subject <span class="text-danger">*</span>
+              </label>
+              <input
+                type="text"
+                id="subject"
+                name="subject"
+                class="form-control"
+                required
+                [(ngModel)]="searchedcontent.subject"
+                #subjectInput="ngModel"
+                placeholder="Enter Subject"
+              />
+              <span *ngIf="subjectInput.invalid && subjectInput.touched" class="text-danger small">
+                Subject is required
+              </span>
+            </div>
+          </div>
+
+          <div class="col-md-12">
+            <!-- Changed from col-md-6 -->
+            <div class="mb-3">
+              <label for="body" class="form-label"> Body <span class="text-danger">*</span> </label>
+              <!-- <textarea
+                id="body"
+                name="body"
+                class="form-control"
+                rows="10"
+                required
+                [(ngModel)]="searchedcontent.body"
+                #bodyInput="ngModel"
+                placeholder="Enter Body"
+              ></textarea> -->
+              <app-text-editor
+                (contentChanged)="updateContentFromEditor($event)"
+                id="body"
+                rows="10"
+                required
+                #bodyInput="ngModel"
+                name="body"
+                [(ngModel)]="searchedcontent.body"
+                [htmlContent]="searchedcontent.body || ''"
+              ></app-text-editor>
+              <span
+                *ngIf="templateForm.submitted && !searchedcontent.body"
+                class="text-danger small"
+              >
+                Body is required
+              </span>
+            </div>
+          </div>
+        </div>
+        <!-- Submit Button -->
+        <div class="row mt-3">
+          <div class="col-md-2">
+            <button type="submit" class="btn btn-success w-100">Submit</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

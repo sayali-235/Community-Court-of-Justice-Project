@@ -1,0 +1,71 @@
+<!-- Mission & Vision Title -->
+<div class="container py-4">
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="heading-row d-flex justify-content-between align-items-center mb-3">
+        <h2 class="notice-heading m-0">{{ "Mission & Vision" | translate }}</h2>
+        <button *ngIf="authToken" type="button" class="btn btn-sm">
+          <i class="bi bi-eye me-1"></i> Preview
+        </button>
+      </div>
+      <!-- <div class="d-flex justify-content-end mb-3" *ngIf="authToken">
+        <button type="button" class="btn btn-lg btn-info">
+          <i class="bi bi-eye me-1"></i> Preview
+        </button>
+      </div>
+      <div class="d-flex justify-content-between align-items-center pb-2">
+        <div class="col-12">
+          <h2 class="notice-heading fw-bold mb-0">{{ "Mission & Vision" | translate }}</h2>
+        </div>
+      </div> -->
+    </div>
+  </div>
+</div>
+
+<!-- Mission, Vision, Core Values Section -->
+<div class="container mb-5">
+  <div class="row g-3 text-center text-md-start">
+    <div class="col-md-4" *ngIf="mission">
+      <div class="p-3 border shadow-sm rounded h-100 bg-light">
+        <h6 class="fw-bold mb-3">{{ missiontitle }}⏳</h6>
+        <div class="text-start" [innerHTML]="mission"></div>
+      </div>
+    </div>
+    <div class="col-md-4" *ngIf="vision">
+      <div class="p-3 border shadow-sm rounded h-100 bg-light">
+        <h6 class="fw-bold mb-3">{{ visiontitle }} 💡</h6>
+        <div class="text-start" [innerHTML]="vision"></div>
+      </div>
+    </div>
+    <div class="col-md-4" *ngIf="coreValues.length > 0">
+      <div class="p-3 border shadow-sm rounded h-100 bg-light">
+        <h6 class="fw-bold mb-3">{{ corevaluetitle }} ⭐</h6>
+        <div class="text-start ps-3 mb-0" [innerHTML]="coreValues"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dynamic Section with Side Image -->
+<div class="container mb-5" *ngFor="let section of otherSections">
+  <div class="border-top pt-3">
+    <h6 class="fw-bold brown-underline">{{ section.title }}</h6>
+
+    <div class="row align-items-center">
+      <div class="col-md-4 mb-3 mb-md-0 text-center" *ngIf="section.imageUrl">
+        <img
+          [src]="section.imageUrl"
+          class="img-fluid rounded border shadow-sm"
+          alt="section image"
+        />
+      </div>
+
+      <div class="col-md-8">
+        <p *ngIf="section.type === 'text'" class="text-justify">
+          {{ section.content }}
+        </p>
+        <div *ngIf="section.type === 'html'" [innerHTML]="section.content"></div>
+      </div>
+    </div>
+  </div>
+</div>

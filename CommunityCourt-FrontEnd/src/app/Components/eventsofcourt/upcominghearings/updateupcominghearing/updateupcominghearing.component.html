@@ -1,0 +1,191 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+  <div class="card shadow-sm p-4 rounded">
+    <p class="text-muted small ms-1">
+      <span class="text-danger">Note - *</span> <em>(This field is required)</em>
+    </p>
+    <h4 class="mb-4" *ngIf="sessionData">Update Events</h4>
+
+    <div *ngIf="sessionData" class="mt-4">
+      <form
+        #updateSessionForm="ngForm"
+        (ngSubmit)="updateExternalSession(updateSessionForm)"
+        class="row g-4"
+      >
+        <!-- Title -->
+        <div class="col-md-6">
+          <label for="title" class="form-label">Title <span class="text-danger">*</span></label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            class="form-control"
+            required
+            [(ngModel)]="sessionData.title"
+            #titleInput="ngModel"
+            placeholder="Enter session title"
+          />
+          <span
+            *ngIf="titleInput.invalid && (formSubmitted || titleInput.touched)"
+            class="text-danger small"
+          >
+            Title is required
+          </span>
+        </div>
+
+        <!-- Language  -->
+        <div class="col-md-6">
+          <label for="languageId" class="form-label"
+            >Language <span class="text-danger">*</span></label
+          >
+          <select
+            id="languageId"
+            name="languageId"
+            class="form-select"
+            required
+            [(ngModel)]="sessionData.languageId"
+            (change)="onLanguageChange()"
+            #languageId="ngModel"
+          >
+            <option value="" disabled>Select a language</option>
+            <option *ngFor="let lang of languageList" [value]="lang.id">{{ lang.name }}</option>
+          </select>
+          <div
+            *ngIf="languageId.invalid && (formSubmitted || languageId.touched)"
+            class="text-danger small"
+          >
+            Language is required
+          </div>
+        </div>
+        <!-- Case Title -->
+        <div class="col-md-6">
+          <label for="caseId" class="form-label"
+            >Case Title <span class="text-danger">*</span></label
+          >
+          <select
+            id="caseId"
+            name="caseId"
+            class="form-select"
+            required
+            [(ngModel)]="sessionData.caseId"
+            #caseIdInput="ngModel"
+          >
+            <option value="" disabled>Select a case</option>
+            <option *ngFor="let caseItem of caseList" [value]="caseItem.id">
+              {{ caseItem.title }}
+            </option>
+          </select>
+
+          <div
+            *ngIf="caseIdInput.invalid && (formSubmitted || caseIdInput.touched)"
+            class="text-danger small"
+          >
+            Case title is required
+          </div>
+        </div>
+
+        <!-- Event Type -->
+        <div class="col-md-6">
+          <label for="eventType" class="form-label">
+            Event Type <span class="text-danger">*</span>
+          </label>
+          <select
+            id="eventType"
+            name="eventType"
+            class="form-select"
+            required
+            [(ngModel)]="sessionData.event_Type"
+            #eventTypeInput="ngModel"
+          >
+            <option value="" disabled>Select an event type</option>
+            <option *ngFor="let type of eventTypeList" [value]="type">
+              {{ type }}
+            </option>
+          </select>
+          <div
+            *ngIf="eventTypeInput.invalid && (formSubmitted || eventTypeInput.touched)"
+            class="text-danger small"
+          >
+            Event type is required
+          </div>
+        </div>
+
+        <!-- Event Date -->
+        <div class="col-md-6">
+          <label for="eventDate" class="form-label"
+            >Event Date <span class="text-danger">*</span></label
+          >
+          <input
+            type="date"
+            id="eventDate"
+            name="eventDate"
+            class="form-control"
+            required
+            [(ngModel)]="sessionData.eventDate"
+            #eventDateInput="ngModel"
+          />
+          <div
+            *ngIf="eventDateInput.invalid && (formSubmitted || eventDateInput.touched)"
+            class="text-danger small"
+          >
+            Event date is required
+          </div>
+        </div>
+
+        <!-- Document Upload -->
+        <div class="col-md-6">
+          <label for="document" class="form-label">Document</label>
+          <input
+            type="file"
+            id="document"
+            class="form-control"
+            (change)="onDocumentSelected($event)"
+            accept=".pdf,.doc,.docx"
+          />
+          <div *ngIf="documentUploadError" class="text-danger small">{{ documentUploadError }}</div>
+
+          <div class="text- mb-3">
+            <p class="small text-muted mt-3">Attached File:</p>
+            <ng-container *ngIf="previewNewFileUrl; else oldFilePreview">
+              <iframe
+                [src]="previewNewFileUrl"
+                width="100%"
+                height="300px"
+                style="border: none"
+              ></iframe>
+            </ng-container>
+
+            <!-- Show existing file if no new file is uploaded -->
+            <ng-template #oldFilePreview>
+              <ng-container *ngIf="previewOldFileUrl; else noFile">
+                <iframe
+                  [src]="previewOldFileUrl"
+                  width="100%"
+                  height="250px"
+                  style="border: none"
+                ></iframe>
+              </ng-container>
+              <ng-template #noFile>
+                <p class="text-muted">No file available.</p>
+              </ng-template>
+            </ng-template>
+
+            <!-- Upload error message -->
+            <div *ngIf="uploadError" class="text-danger small mt-2">
+              {{ uploadError }}
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6"></div>
+
+        <!-- Submit Button -->
+        <div class="row mt-3">
+          <div class="col-md-2">
+            <button type="submit" class="btn btn-success w-100">Update</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

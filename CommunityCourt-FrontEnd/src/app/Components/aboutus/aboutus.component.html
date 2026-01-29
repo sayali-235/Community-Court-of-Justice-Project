@@ -1,0 +1,19 @@
+<div class="about-us-container">
+  <h1>
+    <span>{{ "About Us" | translate }} </span>
+  </h1>
+  <div
+    *ngFor="let item of aboutUsData; let i = index"
+    class="section"
+    [ngClass]="{ reverse: i % 2 !== 0 }"
+  >
+    <div class="text">
+      <h2>{{ item.title }}</h2>
+      <p>{{ item.content }}</p>
+    </div>
+    <div class="image" *ngIf="item.imagePath">
+      <!-- <img [src]="item.imagePath" [alt]="item.title" /> -->
+      <img [src]="getImageUrl(item.imagePath)" [alt]="item.title" width="500px" />
+    </div>
+  </div>
+</div>

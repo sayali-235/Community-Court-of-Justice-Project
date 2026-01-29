@@ -1,0 +1,47 @@
+<div class="container py-4">
+  <!-- Heading and Preview Button in one line -->
+  <div class="d-flex justify-content-between align-items-center mb-4 title">
+    <h3 class="fw-bold mb-0">{{ filterType !== "" ? filterType : "Tenders" }}</h3>
+    <button *ngIf="authToken" type="button" class="btn btn-lg btn-info">
+      <i class="bi bi-eye me-1"></i> Preview
+    </button>
+    <div class="btn-group" role="group" aria-label="Basic outlined example">
+      <button type="button" class="btn btn-outline-primary" (click)="tenderFilter('current')">
+        Current Tenders
+      </button>
+      <button type="button" class="btn btn-outline-primary" (click)="tenderFilter('past')">
+        Past Tenders
+      </button>
+    </div>
+  </div>
+
+  <!-- Judge cards -->
+  <div *ngFor="let item of displayTendersData; let i = index" class="card mb-4 shadow-sm">
+    <div class="row g-0">
+      <!-- Image -->
+      @if (item?.imageUrl && item?.imageUrl !== "" && item?.imageUrl !== "/") {
+        <div class="col-md-3 d-flex align-items-center justify-content-center p-2">
+          <img
+            [src]="getImageUrl(item.imageUrl)"
+            class="img-fluid rounded"
+            alt="image"
+            style="max-height: 180px; object-fit: cover"
+          />
+        </div>
+      }
+
+      <!-- Details -->
+      <div class="col-md-9">
+        <div class="card-body">
+          <h5 class="card-title fw-bold">{{ item.title }}</h5>
+          <p class="card-text">{{ item.details }}<span *ngIf="item.details">...</span></p>
+          <div class="text-end">
+            <a class="btn btn-sm btn-link" [routerLink]="['/tenders', item.tenderId]">
+              Read More
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

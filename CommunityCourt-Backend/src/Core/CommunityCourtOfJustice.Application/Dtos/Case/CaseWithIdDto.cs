@@ -1,0 +1,37 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace CommunityCourtOfJustice.Application.Dtos.Case
+{
+    public class CaseWithIdDto
+    {
+        public int Id { get; set; }
+        public string? Title { get; set; }
+        public string? CaseNumber { get; set; }
+        public DateOnly? FiledDate { get; set; }
+        public string? NatureOfCase { get; set; }
+        public string? Status { get; set; }
+        public DateOnly? DecisionDate { get; set; }
+        public int LanguageId { get; set; }
+
+        public string? PartyName { get; set; }
+        public string? LanguageName { get; set; }
+        public string? Country { get; set; }
+        public string? JudgeRapporteur { get; set; }
+        public string? LegalIssues { get; set; }
+        public string? SuitNumber { get; set; }
+        public string? PartiesInvolved { get; set; }
+        public string? DocumentPath { get; set; }
+       
+        public string? JudicialNumber { get; set; }
+
+        public string? Content { get; set; }
+        public string? DecisionNumber { get; set; }
+        public string? TypeofDecision { get; set; }
+
+        public DateOnly? UpdatedAt { get; set; }
+    }
+}

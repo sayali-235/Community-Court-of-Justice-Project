@@ -1,0 +1,41 @@
+@if (
+  !url.includes("login") && !url.includes("forgot-password") && !url.includes("reset-password")
+) {
+  <app-navbar />
+}
+<div class="d-flex">
+  @if (
+    !url.includes("login") &&
+    !url.includes("forgot-password") &&
+    !url.includes("reset-password") &&
+    authToken
+  ) {
+    <app-sidebar></app-sidebar>
+  }
+  <main
+    class="mainContainer"
+    style="width: 100%"
+    [ngClass]="{
+      notLoggedInPage:
+        !url.includes('login') &&
+        !url.includes('forgot-password') &&
+        !url.includes('reset-password'),
+      authUser: authToken,
+      sidebarPadding:
+        !url.includes('login') &&
+        !url.includes('forgot-password') &&
+        !url.includes('reset-password') &&
+        authToken,
+    }"
+  >
+    <router-outlet></router-outlet>
+    @if (
+      !url.includes("login") &&
+      !url.includes("forgot-password") &&
+      !url.includes("reset-password") &&
+      !authToken
+    ) {
+      <app-footer />
+    }
+  </main>
+</div>

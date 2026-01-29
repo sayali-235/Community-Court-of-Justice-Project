@@ -1,0 +1,89 @@
+.overlay-buttons {
+  position: absolute;
+  bottom: 20px; /* Adjust this value to move the buttons up or down */
+  left: 50%;
+  transform: translateX(-50%); /* This centers the buttons horizontally */
+  z-index: 10; /* Ensures buttons stay above the image */
+}
+
+button.btn.on-image.btn.mx-2 {
+  padding: 6px 36px !important;
+  background: transparent;
+  border: 1px solid #fff;
+  font-size: 16px;
+  color: #fff;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.2s ease;
+}
+
+button.btn.on-image.btn.mx-2:hover {
+  background-color: #fff; /* Change this color to your desired fill color */
+  color: #000; /* Text color when hovered (optional) */
+  border-color: #fff; /* Optional: change the border color on hover */
+}
+
+/* Active button: bigger and more prominent */
+.active-tab {
+  background-color: #fff !important;
+  color: #000 !important;
+  border-color: #fff !important;
+  font-size: 1.1rem;
+  padding: 10px 24px;
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+/* Inactive tab (not clicked) */
+.inactive-tab {
+  background: transparent;
+  color: #fff;
+  opacity: 1;
+  font-size: 1rem;
+  padding: 8px 20px;
+}
+
+/* Cards */
+.card-body {
+  border: 1px solid black;
+  border-radius: 8px;
+}
+
+.card-text {
+  color: #008042;
+}
+
+/* .notice-heading {
+  font-size: 28px;
+  font-weight: 700;
+  color: #333;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #ccc;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+} */
+
+.heading-row {
+  border-bottom: 2px solid #ccc; /* Add the border here */
+  padding-bottom: 8px; /* Add padding to separate content */
+  margin-bottom: 24px;
+}
+
+.notice-heading {
+  font-size: 28px;
+  font-weight: 700;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: left;
+  margin: 0; /* Remove extra margin */
+}
+
+.btn-sm {
+  background-color: #945547;
+  font-size: 14px;
+  padding: 6px 12px;
+  color: white;
+}

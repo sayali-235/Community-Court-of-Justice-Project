@@ -1,0 +1,98 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+  <div class="card shadow-sm p-4 rounded">
+    <p class="text-muted small ms-1">
+      <span class="text-danger">Note - *</span> <em>(This field is required)</em>
+    </p>
+    <h4 class="mb-4">Update FAQ</h4>
+    <div *ngIf="searchedFaq" class="mt-4">
+      <form #updateFaqForm="ngForm" (ngSubmit)="updateFaq(updateFaqForm)" class="row g-4">
+        <div class="row justify-content-center">
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="question" class="form-label fw-semibold"
+                >Question <span class="text-danger">*</span></label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="question"
+                name="question"
+                required
+                [(ngModel)]="searchedFaq.question"
+                #questionInput="ngModel"
+                placeholder="Enter the question"
+              />
+              <span
+                *ngIf="questionInput.invalid && questionInput.touched"
+                class="text-danger small"
+              >
+                Question is required
+              </span>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="languageId" class="form-label"
+                >Language <span class="text-danger">*</span></label
+              >
+              <select
+                class="form-select"
+                name="languageId"
+                id="languageId"
+                required
+                [(ngModel)]="searchedFaq.languageId"
+                #languageIdField="ngModel"
+              >
+                <option value="" disabled>Select a language</option>
+                <option
+                  *ngFor="let lang of languageList"
+                  [value]="lang.id"
+                  [selected]="lang.id === searchedFaq.languageId"
+                >
+                  {{ lang.name }}
+                </option>
+              </select>
+
+              <div
+                *ngIf="languageIdField.invalid && languageIdField.touched"
+                class="text-danger small"
+              >
+                Language is required
+              </div>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="mb-3">
+              <label for="answer" class="form-label fw-semibold"
+                >Answer <span class="text-danger">*</span></label
+              >
+              <app-text-editor
+                (contentChanged)="updateContentFromEditor($event)"
+                id="content"
+                rows="5"
+                required
+                #answerInput="ngModel"
+                name="content"
+                [(ngModel)]="searchedFaq.answer"
+                [htmlContent]="searchedFaq.answer || ''"
+              ></app-text-editor>
+              <!-- <div *ngIf="updateFaqForm.submitted && !searchedFaq.answer" class="text-danger small">
+                Answer is required
+              </div> -->
+              <!-- <div *ngIf="judgeForm.submitted && !newContent.biography" class="text-danger small">
+              Biography is required.
+            </div> -->
+            </div>
+          </div>
+        </div>
+        <div class="row mt-3">
+          <div class="col-md-2">
+            <button type="submit" class="btn btn-success w-100">Submit</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

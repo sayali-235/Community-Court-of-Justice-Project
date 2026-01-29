@@ -1,0 +1,69 @@
+.about-us-container {
+  padding: 20px 20px 0px 20px;
+  max-width: 1200px;
+  margin: auto;
+  font-family: "Georgia", serif;
+  color: #2f2f2f;
+}
+
+.about-us-container h1 {
+  font-size: 36px;
+  font-weight: bold;
+  margin-bottom: 40px;
+  text-align: left;
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 10px;
+}
+
+.section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 80px;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 30px;
+}
+
+.section .text,
+.section .image {
+  flex: 1;
+  padding: 20px;
+}
+
+.section .text {
+  order: 1;
+}
+
+.section .image {
+  order: 2;
+}
+
+.section.reverse .text {
+  order: 2;
+}
+
+.section.reverse .image {
+  order: 1;
+}
+
+.section h2 {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #8b5c2e;
+  padding-bottom: 5px;
+  display: inline-block;
+}
+
+.section p {
+  font-size: 16px;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+.section img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}

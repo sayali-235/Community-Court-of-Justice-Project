@@ -1,0 +1,35 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <button class="btn btn-secondary mb-3" (click)="goBack()">← Back</button>
+
+  <div class="card shadow-sm p-4 rounded">
+    <div class="mb-4 d-flex justify-content-between">
+      <h4>{{ parentMenuId ? "Manage Submenus" : "Manage Main Menus" }}</h4>
+      <div class="d-flex gap-2">
+        <div
+          *ngIf="!parentMenuId"
+          [routerLink]="['/admin/manage-menu/add-menu']"
+          matTooltip="Add Main Menu"
+        >
+          <button class="btn btn-success"><i class="bi bi-plus-lg"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4 mb-4">
+      <app-admin-table
+        [tableHeaders]="headers"
+        [tableData]="users"
+        isAddButton="true"
+        addLink="admin/manage-menu/add-menu"
+        editLink="admin/manage-menu/update-menu"
+        [deleteApiUrl]="deleteUrl"
+        [isViewMenu]="true"
+        [idKey]="'menuId'"
+        [viewChildren]="viewChildren"
+        [canDelete]="canDeleteMenu"
+        [isSearchAPI]="searchUrl"
+        [isSearchParam]="searchParam"
+      ></app-admin-table>
+    </div>
+  </div>
+</div>

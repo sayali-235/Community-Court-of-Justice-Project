@@ -1,0 +1,60 @@
+.card-title {
+  font-size: 1rem;
+}
+
+.heading-row {
+  border-bottom: 2px solid #ccc; /* Add the border here */
+  padding-bottom: 8px; /* Add padding to separate content */
+  margin-bottom: 24px;
+}
+
+.notice-heading {
+  font-size: 28px;
+  font-weight: 700;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: left;
+  margin: 0; /* Remove extra margin */
+}
+
+.btn-sm {
+  background-color: #945547;
+  font-size: 14px;
+  padding: 6px 12px;
+  color: white;
+}
+
+.btn-outline-success {
+  font-size: 0.85rem;
+  background-color: rgb(6, 121, 54);
+}
+.custom-pagination .page-link {
+  background: none;
+  border: none;
+  color: #945547;
+  font-size: 16px;
+  padding: 0.1875rem 0.625rem;
+  /* border-radius: 0.25rem; */
+}
+
+.custom-pagination .page-item.active .page-link {
+  background-color: #945547;
+  color: white;
+  font-weight: bold;
+}
+
+.custom-pagination .page-link:hover {
+  text-decoration: none;
+  background-color: #f4f4f4;
+}
+
+.custom-pagination .page-item.disabled .page-link {
+  color: #aaa;
+  pointer-events: none;
+  cursor: default;
+}
+
+.custom-pagination {
+  margin-bottom: 0;
+}

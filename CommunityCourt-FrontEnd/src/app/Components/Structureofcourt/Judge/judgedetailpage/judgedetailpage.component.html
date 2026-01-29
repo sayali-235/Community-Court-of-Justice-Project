@@ -1,0 +1,19 @@
+<div class="container py-4" *ngIf="judgeData">
+  <h4 class="fw-bold">Honorable Juge {{ judgeData.name }}</h4>
+  <p class="text-muted">{{ judgeData.designation }}</p>
+
+  <div class="row g-4 align-items-start mt-3">
+    <div class="col-md-4 text-center">
+      <img
+        [src]="getImageUrl(judgeData.imageUrl)"
+        class="img-fluid rounded shadow-sm"
+        alt="Judge image"
+        style="max-height: 300px; object-fit: cover"
+      />
+    </div>
+
+    <div class="col-md-8">
+      <p class="text-justify justify-content-center">{{ judgeData.biography }}</p>
+    </div>
+  </div>
+</div>

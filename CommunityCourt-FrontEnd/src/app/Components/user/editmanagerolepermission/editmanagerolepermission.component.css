@@ -1,0 +1,23 @@
+table th,
+table td {
+  vertical-align: middle;
+}
+
+thead th {
+  white-space: nowrap;
+}
+
+button[type="submit"] {
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.table-header-custom {
+  background-color: #945547 !important;
+  color: white !important;
+}
+
+.custom-th {
+  background-color: #945547;
+  color: white;
+}

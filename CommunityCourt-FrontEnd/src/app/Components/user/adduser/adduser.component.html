@@ -1,0 +1,105 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+  <div class="card shadow-sm p-4 rounded">
+    <p class="text-muted small ms-1">
+      <span class="text-danger">Note - *</span> <em>(This field is required)</em>
+    </p>
+    <h4 class="mb-4">Add User</h4>
+    <form #userform="ngForm" (ngSubmit)="addUser(userform)">
+      <div class="row justify-content-center">
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="userName" class="form-label"
+              >userName <span class="text-danger">*</span></label
+            >
+            <input
+              type="text"
+              id="userName"
+              name="userName"
+              class="form-control"
+              [(ngModel)]="newuser.userName"
+              required
+              #userName="ngModel"
+              placeholder="Enter UserName"
+            />
+            <div
+              *ngIf="userName.invalid && (userName.touched || userform.submitted)"
+              class="text-danger small"
+            >
+              userName is required
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="email" class="form-label">email <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              id="email"
+              name="email"
+              class="form-control"
+              [(ngModel)]="newuser.email"
+              required
+              #email="ngModel"
+              placeholder="Enter Email"
+            />
+            <div
+              *ngIf="email.invalid && (email.touched || userform.submitted)"
+              class="text-danger small"
+            >
+              email is required
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="password" class="form-label"
+              >password <span class="text-danger">*</span></label
+            >
+            <input
+              type="text"
+              id="password"
+              name="password"
+              class="form-control"
+              [(ngModel)]="newuser.password"
+              required
+              #password="ngModel"
+              placeholder="Enter Password"
+            />
+            <div
+              *ngIf="password.invalid && (password.touched || userform.submitted)"
+              class="text-danger small"
+            >
+              password is required
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Role <span class="text-danger">*</span></label>
+          <select
+            class="form-select"
+            name="roleId"
+            required
+            [(ngModel)]="newuser.roleId"
+            #roleId="ngModel"
+          >
+            <option value="" disabled>Select Role</option>
+            <option *ngFor="let role of roles" [value]="role.roleId">{{ role.roleName }}</option>
+          </select>
+          <div *ngIf="roleId.invalid && roleId.touched" class="text-danger small">
+            roleId is required.
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-3">
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-success w-100">Submit</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

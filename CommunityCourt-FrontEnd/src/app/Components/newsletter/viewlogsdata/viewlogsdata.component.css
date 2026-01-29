@@ -1,0 +1,18 @@
+.custom-width {
+  max-width: 1000px;
+  width: 100%;
+}
+
+.custom-header {
+  background-color: #945547 !important;
+}
+
+.custom-btn {
+  background-color: #945547 !important;
+  border-color: #945547 !important;
+}
+
+.custom-btn:hover {
+  background-color: #7a443a !important;
+  border-color: #7a443a !important;
+}

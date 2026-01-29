@@ -1,0 +1,62 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Extensions\**" />
+    <Compile Remove="LoggingFile\**" />
+    <Compile Remove="LoggingLogic\**" />
+    <Compile Remove="MiddleWare\**" />
+    <Compile Remove="SwaggerHelper\**" />
+    <Compile Remove="Utility\**" />
+    <Content Remove="Extensions\**" />
+    <Content Remove="LoggingFile\**" />
+    <Content Remove="LoggingLogic\**" />
+    <Content Remove="MiddleWare\**" />
+    <Content Remove="SwaggerHelper\**" />
+    <Content Remove="Utility\**" />
+    <EmbeddedResource Remove="Extensions\**" />
+    <EmbeddedResource Remove="LoggingFile\**" />
+    <EmbeddedResource Remove="LoggingLogic\**" />
+    <EmbeddedResource Remove="MiddleWare\**" />
+    <EmbeddedResource Remove="SwaggerHelper\**" />
+    <EmbeddedResource Remove="Utility\**" />
+    <None Remove="Extensions\**" />
+    <None Remove="LoggingFile\**" />
+    <None Remove="LoggingLogic\**" />
+    <None Remove="MiddleWare\**" />
+    <None Remove="SwaggerHelper\**" />
+    <None Remove="Utility\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Http" Version="2.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.4" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.4">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.4" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.4">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="8.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\CommunityCourtOfJustice.Application\CommunityCourtOfJustice.Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\CommunityCourtOfJustice.Identity\CommunityCourtOfJustice.Identity.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\CommunityCourtOfJustice.Infrastructure\CommunityCourtOfJustice.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\CommunityCourtOfJustice.Persistence\CommunityCourtOfJustice.Persistence.csproj" />
+  </ItemGroup>
+
+</Project>

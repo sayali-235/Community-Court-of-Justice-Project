@@ -1,0 +1,65 @@
+<div class="container py-4" style="font-family: &quot;Arial&quot;, sans-serif">
+  <!-- Child Titles List -->
+  <div
+    class="structure-title-list row align-items-center border-bottom mb-4"
+    *ngIf="structureList.length > 0"
+  >
+    <ul class="list-group">
+      <ng-container *ngFor="let item of structureList">
+        <li
+          (click)="selectedStructure = item"
+          class="list-group-item row align-items-center border-bottom mb-4"
+          style="cursor: pointer; font-size: 1rem"
+          data-bs-toggle="tooltip"
+          data-bs-placement="right"
+          title="Click for details"
+        >
+          {{ item.title }}
+        </li>
+
+        <!-- Inline expanded content below the item title -->
+        <li
+          *ngIf="expandedItems[item.id!] && item.content && item.title && item.title.includes('-')"
+          class="list-group-item px-4"
+          style="font-size: 0.95rem; color: #555; border-left: 3px solid #ccc"
+        >
+          <p [innerHTML]="item.content" style="margin: 0"></p>
+        </li>
+      </ng-container>
+    </ul>
+  </div>
+
+  <!-- Full Details of Selected (or Parent Initially) -->
+  <div *ngIf="selectedStructure" class="structure-details mt-3">
+    <div class="row">
+      <div class="col-12">
+        <!-- Title Section -->
+        <h2 class="fw-bold row align-items-center border-bottom mb-2" style="font-size: 2rem">
+          {{ selectedStructure.title }}
+        </h2>
+      </div>
+
+      <div class="col-12 mt-4">
+        <!-- Image Section -->
+        <div *ngIf="selectedStructure.imagePath">
+          <img
+            [src]="getImageUrl(selectedStructure.imagePath)"
+            alt="{{ selectedStructure.title }}"
+            class="img-fluid rounded shadow"
+          />
+        </div>
+      </div>
+
+      <div class="col-12 mt-4">
+        <!-- Content Section -->
+        <div *ngIf="selectedStructure.content">
+          <p
+            [innerHTML]="selectedStructure.content"
+            class="lead"
+            style="font-size: 1.1rem; text-align: justify"
+          ></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

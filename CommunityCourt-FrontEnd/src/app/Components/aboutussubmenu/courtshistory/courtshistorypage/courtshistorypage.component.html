@@ -1,0 +1,33 @@
+<div class="container about-us-container py-4">
+  <!-- Header Section -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="heading-row d-flex justify-content-between align-items-center mb-3">
+        <h2 class="notice-heading m-0">{{ "Court History" | translate }}</h2>
+        <button *ngIf="authToken" type="button" class="btn btn-sm">
+          <i class="bi bi-eye me-1"></i> Preview
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content Section -->
+  <div
+    class="about-section d-flex mb-5 pb-4 border-bottom"
+    *ngFor="let item of contentData; let i = index"
+    [ngClass]="{ reverse: i % 2 !== 0 }"
+  >
+    <!-- Text Content -->
+    <div class="text-section">
+      <h6>{{ item.title }}</h6>
+      <div [innerHTML]="item.content"></div>
+    </div>
+
+    <!-- Image Content -->
+    <ng-container *ngIf="item.imagePath">
+      <div class="image-section">
+        <img [src]="getImageUrl(item.imagePath)" [alt]="item.title" class="img-fluid" />
+      </div>
+    </ng-container>
+  </div>
+</div>

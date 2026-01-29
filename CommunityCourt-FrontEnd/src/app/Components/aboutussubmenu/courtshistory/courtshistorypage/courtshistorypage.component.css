@@ -1,0 +1,99 @@
+.about-us-container {
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.heading-row {
+  border-bottom: 2px solid #ccc; /* Add the border here */
+  padding-bottom: 8px; /* Add padding to separate content */
+  margin-bottom: 24px;
+}
+
+.notice-heading {
+  font-size: 28px;
+  font-weight: 700;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: left;
+  margin: 0; /* Remove extra margin */
+}
+
+.btn-sm {
+  background-color: #945547;
+  font-size: 14px;
+  padding: 6px 12px;
+  color: white;
+}
+
+.about-section {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #ddd;
+}
+
+.about-section.reverse {
+  flex-direction: row-reverse;
+}
+
+.text-section,
+.image-section {
+  flex: 1;
+  padding: 10px;
+}
+
+.image-section img {
+  width: 80%;
+  height: auto;
+  object-fit: contain;
+  background-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.text-section {
+  margin-right: 20px;
+}
+
+.about-section.reverse .text-section {
+  margin-left: 20px;
+  margin-right: 0;
+}
+
+.text-section h6 {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #2a2a2a;
+}
+
+.text-section div {
+  font-size: 16px;
+  line-height: 1.7;
+  text-align: justify;
+  color: #444;
+}
+
+@media (max-width: 768px) {
+  .about-section {
+    flex-direction: column;
+  }
+
+  .text-section,
+  .image-section {
+    padding: 10px 0;
+  }
+
+  .image-section img {
+    width: 100%;
+  }
+
+  .text-section {
+    margin-bottom: 15px;
+    margin-right: 0;
+  }
+}

@@ -1,0 +1,43 @@
+<div class="container py-4" *ngIf="contentData.length > 0">
+  <!-- Page Title -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="heading-row d-flex justify-content-between align-items-center mb-3">
+        <h2 class="notice-heading m-0">{{ "Mandate & Jurisdiction" | translate }}</h2>
+        <button *ngIf="authToken" type="button" class="btn btn-sm">
+          <i class="bi bi-eye me-1"></i> Preview
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Content Loop -->
+  <div *ngFor="let item of contentData; let i = index" class="mb-5 content-section">
+    <!-- Section Title A. B. C. -->
+    <div class="row mb-2">
+      <div class="col-12">
+        <div class="position-relative border-bottom mb-3 pb-2">
+          <h6 class="fw-bold mb-0">{{ getSectionLetter(i) }}. {{ item.title }}</h6>
+          <div class="section-underline"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content and Image Layout -->
+    <div class="row align-items-start">
+      <!-- Text Content -->
+      <div [ngClass]="item.imagePath ? 'col-md-8 col-12' : 'col-12'" class="text-section">
+        <p [innerHTML]="item.content" class="custom-content"></p>
+      </div>
+
+      <!-- Image -->
+      <div *ngIf="item.imagePath" class="col-md-4 col-12 image-section">
+        <img
+          [src]="baseUrl + '/' + item.imagePath"
+          class="img-fluid rounded border shadow-sm"
+          alt="Mandate Image"
+        />
+      </div>
+    </div>
+  </div>
+</div>

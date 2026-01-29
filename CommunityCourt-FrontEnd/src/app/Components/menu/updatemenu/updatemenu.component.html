@@ -1,0 +1,112 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+  <div class="card shadow-sm p-4 rounded">
+    <p class="text-muted small ms-1">
+      <span class="text-danger">Note - *</span> <em>(This field is required)</em>
+    </p>
+    <h4 class="mb-4" *ngIf="searchedMenu">Update {{ searchedMenu.title }}</h4>
+    <div *ngIf="searchedMenu" class="mt-4">
+      <form (ngSubmit)="updateMenu(updateAboutForm)" #updateAboutForm="ngForm" class="row g-4">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="title" class="form-label">
+                Title <span class="text-danger">*</span>
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                id="title"
+                name="title"
+                required
+                [(ngModel)]="searchedMenu.title"
+                #titleInput="ngModel"
+                placeholder="Enter Title"
+              />
+              <span
+                *ngIf="titleInput.invalid && (formSubmitted || titleInput.touched)"
+                class="text-danger small"
+              >
+                Title is required
+              </span>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="languageId" class="form-label"> Language </label>
+
+              <input
+                type="text"
+                class="form-control"
+                [value]="getLanguageNameById(searchedMenu.languageId)"
+                readonly
+              />
+              <input type="hidden" name="languageId" [(ngModel)]="searchedMenu.languageId" />
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="pageUrl" class="form-label"> PageUrl </label>
+              <input
+                type="text"
+                class="form-control"
+                id="pageUrl"
+                name="pageUrl"
+                [(ngModel)]="searchedMenu.pageUrl"
+                #pageUrlInput="ngModel"
+                placeholder="Enter PageUrl"
+              />
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="adminPageUrl" class="form-label"> Admin PageUrl </label>
+              <input
+                type="text"
+                class="form-control"
+                id="adminPageUrl"
+                name="adminPageUrl"
+                [(ngModel)]="searchedMenu.adminPageUrl"
+                #adminPageUrlInput="ngModel"
+                placeholder="Enter Title"
+              />
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="displayOrder" class="form-label">
+                DisplayOrder<span class="text-danger">*</span>
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                id="displayOrder"
+                name="displayOrder"
+                required
+                [(ngModel)]="searchedMenu.displayOrder"
+                #displayOrderInput="ngModel"
+                placeholder="Enter Title"
+              />
+              <span
+                *ngIf="displayOrderInput.invalid && (formSubmitted || displayOrderInput.touched)"
+                class="text-danger small"
+              >
+                DisplayOrder is required
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-3">
+          <div class="col-md-2">
+            <button type="submit" class="btn btn-success w-100">Submit</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

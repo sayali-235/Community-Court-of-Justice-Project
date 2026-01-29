@@ -1,0 +1,92 @@
+<div class="container py-4">
+  <div class="heading-row d-flex justify-content-between align-items-center mb-3">
+    <h2 *ngIf="isarchived" class="notice-heading m-0">{{ "Archived Proceedings" | translate }}</h2>
+    <h2 *ngIf="isarchived === false" class="notice-heading m-0">
+      {{ "International Conferences" | translate }}
+    </h2>
+    <button *ngIf="authToken" type="button" class="btn btn-sm">
+      <i class="bi bi-eye me-1"></i> Preview
+    </button>
+  </div>
+
+  <div class="row g-3">
+    <div class="d-flex justify-content-end mb-3">
+      <div class="btn-group" role="group" aria-label="Proceeding tabs">
+        <button
+          type="button"
+          class="btn btn-outline-brown"
+          [ngClass]="{ active: selectedTab === 'international' }"
+          (click)="selectTab('international')"
+        >
+          International Conferences
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-outline-brown"
+          [ngClass]="{ active: selectedTab === 'archived' }"
+          (click)="selectTab('archived')"
+        >
+          Archived Proceedings
+        </button>
+      </div>
+    </div>
+
+    <!-- <button class="justify-content-end btn btn-primary" (click)="loadArchievedProceedings()">
+      International Conferences
+    </button>
+    <button class="justify-content-end btn btn-primary" (click)="fetchArchivedProceedings()">
+      Archived Proceedings
+    </button> -->
+
+    <div *ngFor="let item of paginatedItems" class="col-12 col-md-6 col-lg-6">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body d-flex flex-column justify-content-between">
+          <h5 class="card-title fw-semibold mb-2">{{ item.title }}</h5>
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <div class="d-flex flex-column">
+              <span class="small text-muted">Introduction</span>
+              <span class="small text-muted">{{ item.eventDate | date: "yyyy" }}</span>
+            </div>
+            <a
+              [href]="getfilepath(item.fileUrl)"
+              target="_blank"
+              download
+              class="btn btn-sm btn-outline-success"
+            >
+              <i class="bi bi-download me-1"></i> Download
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <!-- Pagination -->
+  <nav class="mt-4 d-flex justify-content-end mt-3">
+    <ul class="pagination pagination-sm custom-pagination">
+      <li class="page-item" [class.disabled]="currentPage === 1">
+        <a class="page-link" href="#" (click)="goToPage(currentPage - 1); $event.preventDefault()">
+          &laquo; Previous
+        </a>
+      </li>
+
+      <li
+        class="page-item"
+        *ngFor="let page of [].constructor(totalPages); let i = index"
+        [class.active]="currentPage === i + 1"
+      >
+        <a class="page-link" href="#" (click)="goToPage(i + 1); $event.preventDefault()">{{
+          i + 1
+        }}</a>
+      </li>
+
+      <li class="page-item" [class.disabled]="currentPage === totalPages">
+        <a class="page-link" href="#" (click)="goToPage(currentPage + 1); $event.preventDefault()">
+          Next &raquo;
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>

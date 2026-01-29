@@ -1,0 +1,162 @@
+<div class="sidebar d-none d-lg-block">
+  <ul>
+    <!-- Dynamic Menus -->
+    <li *ngFor="let menu of menus" class="menu-item">
+      <a
+        *ngIf="!menu.children?.length"
+        [routerLink]="[menu.adminPageUrl]"
+        [queryParams]="{ id: menu.menuId }"
+        class="menu-link"
+      >
+        {{ menu.title }}
+      </a>
+      @if (menu?.adminPageUrl) {
+        <a
+          *ngIf="menu.children?.length"
+          [routerLink]="[menu.adminPageUrl]"
+          [queryParams]="{ id: menu.menuId }"
+          (click)="toggleDropdown(menu.menuId!)"
+          class="menu-link"
+        >
+          {{ menu.title }}
+          <mat-icon style="float: right">
+            {{ isDropdownOpen[menu.menuId!] ? "expand_less" : "expand_more" }}
+          </mat-icon>
+        </a>
+      } @else {
+        <a
+          *ngIf="menu.children?.length"
+          href="javascript:void(0)"
+          (click)="toggleDropdown(menu.menuId!)"
+          class="menu-link"
+        >
+          {{ menu.title }}
+          <mat-icon style="float: right">
+            {{ isDropdownOpen[menu.menuId!] ? "expand_less" : "expand_more" }}
+          </mat-icon>
+        </a>
+      }
+
+      <ul class="submenu" *ngIf="isDropdownOpen[menu.menuId!]">
+        <li *ngFor="let child of menu.children">
+          <a
+            *ngIf="!child.children?.length"
+            [routerLink]="[child.adminPageUrl]"
+            [queryParams]="{ id: child.menuId }"
+          >
+            {{ child.title }}
+          </a>
+
+          <a
+            *ngIf="child.children?.length"
+            href="javascript:void(0)"
+            (click)="toggleDropdown(child.menuId!)"
+            [routerLink]="child.adminPageUrl"
+          >
+            {{ child.title }}
+            <mat-icon style="float: right">
+              {{ isDropdownOpen[child.menuId!] ? "expand_less" : "expand_more" }}
+            </mat-icon>
+          </a>
+
+          <ul class="submenu" *ngIf="isDropdownOpen[child.menuId!]">
+            <li *ngFor="let grandchild of child.children">
+              <a [routerLink]="[grandchild.adminPageUrl]" [queryParams]="{ id: grandchild.menuId }">
+                {{ grandchild.title }}
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+
+    <!-- Static Menus -->
+    <li *ngFor="let staticMenu of staticSidebarMenus; index as i" class="menu-item">
+      <a
+        *ngIf="!staticMenu.isDropdown"
+        [routerLink]="
+          staticMenu.param !== '' ? [staticMenu.pageUrl, staticMenu.param] : [staticMenu.pageUrl]
+        "
+        class="menu-link"
+      >
+        {{ staticMenu.title }}
+      </a>
+
+      <a
+        *ngIf="staticMenu.isDropdown"
+        href="javascript:void(0)"
+        (click)="toggleStaticDropdown(i)"
+        class="menu-link"
+      >
+        {{ staticMenu.title }}
+        <mat-icon style="float: right">
+          {{ staticDropdownOpen[i] ? "expand_less" : "expand_more" }}
+        </mat-icon>
+      </a>
+
+      <ul class="submenu" *ngIf="staticMenu.isDropdown && staticDropdownOpen[i]">
+        <li *ngFor="let child of staticMenu.children">
+          <a [routerLink]="[child.pageUrl, child.param]">{{ child.title }}</a>
+        </li>
+      </ul>
+    </li>
+
+    <!-- Additional Static Sections -->
+    <li class="menu-item">
+      <a routerLink="/admin/manage-menu/menudashboard" class="menu-link"> Manage Menus </a>
+    </li>
+
+    <li class="menu-item">
+      <a routerLink="/admin/manage-FAQ/faqsdashboard" class="menu-link"> Manage FAQs </a>
+    </li>
+
+    <li class="menu-item">
+      <a href="javascript:void(0)" (click)="toggleStaticDropdown('staticMenu1')">
+        Manage Newsletter
+        <mat-icon style="float: right">
+          {{ staticDropdownOpen["staticMenu1"] ? "expand_less" : "expand_more" }}
+        </mat-icon>
+      </a>
+
+      <ul class="submenu" *ngIf="staticDropdownOpen['staticMenu1']">
+        <li *ngFor="let item of staticSubmenus['staticMenu1']">
+          <a [routerLink]="item.url">{{ item.title }}</a>
+        </li>
+      </ul>
+    </li>
+
+    <li class="menu-item">
+      <a routerLink="/admin/manage-banner/bannerdashboard" class="menu-link"> Manage Banner </a>
+    </li>
+
+    <li class="menu-item">
+      <a href="javascript:void(0)" (click)="toggleStaticDropdown('staticMenu2')">
+        Manage Message Center
+        <mat-icon style="float: right">
+          {{ staticDropdownOpen["staticMenu2"] ? "expand_less" : "expand_more" }}
+        </mat-icon>
+      </a>
+
+      <ul class="submenu" *ngIf="staticDropdownOpen['staticMenu2']">
+        <li *ngFor="let item of staticSubmenus['staticMenu2']">
+          <a [routerLink]="item.url">{{ item.title }}</a>
+        </li>
+      </ul>
+    </li>
+
+    <li class="menu-item">
+      <a href="javascript:void(0)" (click)="toggleStaticDropdown('staticMenu3')">
+        Manage User
+        <mat-icon style="float: right">
+          {{ staticDropdownOpen["staticMenu3"] ? "expand_less" : "expand_more" }}
+        </mat-icon>
+      </a>
+
+      <ul class="submenu" *ngIf="staticDropdownOpen['staticMenu3']">
+        <li *ngFor="let item of staticSubmenus['staticMenu3']">
+          <a [routerLink]="item.url">{{ item.title }}</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>

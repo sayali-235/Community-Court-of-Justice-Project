@@ -1,0 +1,13 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using CommunityCourtOfJustice.Application.Dtos.FooterDtos;
+using MediatR;
+
+namespace CommunityCourtOfJustice.Application.Features.Footer.QuickLinkss.Query.GetQuickLinkById
+{
+    public record GetQuickLinkByIdQuery(int quickLinkId) : IRequest<QuickLinkDto>;
+
+}

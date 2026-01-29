@@ -1,0 +1,338 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+  <div class="card shadow-sm p-4 rounded">
+    <p class="text-muted small ms-1">
+      <span class="text-danger">Note - *</span> <em>(This field is required)</em>
+    </p>
+    <h4 class="mb-4">Create Case</h4>
+
+    <form #addForm="ngForm" (ngSubmit)="onSubmit(addForm)">
+      <div class="row">
+        <!-- Title -->
+        <div class="col-md-6 mb-3">
+          <label for="title" class="form-label">Title <span class="text-danger">*</span></label>
+          <input
+            type="text"
+            class="form-control"
+            name="title"
+            ngModel
+            required
+            #titleInput="ngModel"
+          />
+          <span
+            *ngIf="titleInput.invalid && (submitted || titleInput.touched)"
+            class="text-danger small"
+          >
+            Title is required
+          </span>
+        </div>
+
+        <!-- Case Number -->
+        <div class="col-md-6 mb-3">
+          <label for="caseNumber" class="form-label"
+            >Case Number <span class="text-danger">*</span></label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="caseNumber"
+            ngModel
+            required
+            #caseNumber="ngModel"
+          />
+          <span
+            *ngIf="caseNumber.invalid && (submitted || caseNumber.touched)"
+            class="text-danger small"
+          >
+            Case Number is required.
+          </span>
+        </div>
+
+        <!-- Suit Number -->
+        <div class="col-md-6 mb-3">
+          <label for="suitNumber" class="form-label"
+            >Suit Number <span class="text-danger">*</span></label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="suitNumber"
+            ngModel
+            required
+            #suitNumber="ngModel"
+          />
+          <span
+            *ngIf="suitNumber.invalid && (submitted || suitNumber.touched)"
+            class="text-danger small"
+          >
+            Suit Number is required.
+          </span>
+        </div>
+
+        <!-- Judicial Number -->
+        <div class="col-md-6 mb-3">
+          <label for="judicialNumber" class="form-label"
+            >Judicial Number <span class="text-danger">*</span></label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="judicialNumber"
+            ngModel
+            required
+            #judicialNumber="ngModel"
+          />
+          <span
+            *ngIf="judicialNumber.invalid && (submitted || judicialNumber.touched)"
+            class="text-danger small"
+          >
+            Judicial Number is required.
+          </span>
+        </div>
+
+        <!-- Filed Date -->
+        <div class="col-md-6">
+          <div class="mb-3 position-relative">
+            <label for="filedDate" class="form-label">
+              Filed Date <span class="text-danger">*</span>
+            </label>
+
+            <div class="input-group">
+              <input
+                class="form-control"
+                name="filedDate"
+                ngModel
+                required
+                [ngModel]="filedDateModel"
+                (ngModelChange)="filedDateModel = $event"
+                ngbDatepicker
+                #filedDate="ngModel"
+                #d1="ngbDatepicker"
+                (click)="d1.open()"
+                placeholder="dd/mm/yyyy"
+              />
+              <button
+                class="btn btn-outline-secondary position-absolute top-50 end-0 translate-middle-y"
+                (click)="d1.toggle()"
+                type="button"
+              >
+                <i class="bi bi-calendar"></i>
+              </button>
+            </div>
+
+            <span
+              *ngIf="filedDate.invalid && (submitted || filedDate.touched)"
+              class="text-danger small"
+            >
+              Filed Date is required.
+            </span>
+          </div>
+        </div>
+        <!-- Decision Number -->
+        <div class="col-md-6 mb-3">
+          <label for="decisionnumber" class="form-label">Decision Number </label>
+          <input
+            type="text"
+            class="form-control"
+            name="decisionNumber"
+            ngModel
+            #decisionNumber="ngModel"
+          />
+        </div>
+        <!-- Type of Decision -->
+        <div class="col-md-6 mb-3">
+          <label for="typeofDecision" class="form-label">
+            Type of Decision <span class="text-danger">*</span>
+          </label>
+
+          <select
+            class="form-select"
+            name="typeofDecision"
+            ngModel
+            required
+            #typeofDecision="ngModel"
+          >
+            <option value="" disabled selected>Select a decision</option>
+            <option value="Judgement">Judgement</option>
+            <option value="Order">Order</option>
+            <option value="Ruling">Ruling</option>
+          </select>
+
+          <span
+            *ngIf="typeofDecision.invalid && (submitted || typeofDecision.touched)"
+            class="text-danger small"
+          >
+            Type of Decision is required.
+          </span>
+        </div>
+        <!-- Decision Date -->
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="decisionDate" class="form-label"> Decision Date </label>
+
+            <div class="input-group">
+              <input
+                class="form-control"
+                id="decisionDate"
+                name="decisionDate"
+                ngbDatepicker
+                [(ngModel)]="decisionDateModel"
+                #decisionDateInput="ngModel"
+                #d2="ngbDatepicker"
+                placeholder="dd/mm/yyyy"
+              />
+              <button class="btn btn-outline-secondary" (click)="d2.toggle()" type="button">
+                <i class="bi bi-calendar"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status -->
+        <div class="col-md-6 mb-3">
+          <label for="status" class="form-label">Status <span class="text-danger">*</span></label>
+          <input
+            type="text"
+            class="form-control"
+            name="status"
+            ngModel
+            required
+            #status="ngModel"
+          />
+          <span *ngIf="status.invalid && (submitted || status.touched)" class="text-danger small">
+            Status is required.
+          </span>
+        </div>
+
+        <!-- Nature of Case -->
+        <div class="col-md-6 mb-3">
+          <label for="natureOfCase" class="form-label"
+            >Nature of Case <span class="text-danger">*</span></label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="natureOfCase"
+            ngModel
+            required
+            #natureOfCase="ngModel"
+          />
+          <span
+            *ngIf="natureOfCase.invalid && (submitted || natureOfCase.touched)"
+            class="text-danger small"
+          >
+            natureOfCases required.
+          </span>
+        </div>
+
+        <!-- Parties Involved -->
+        <div class="col-md-6 mb-3">
+          <label for="partiesInvolved" class="form-label"
+            >Parties Involved <span class="text-danger">*</span></label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="partiesInvolved"
+            ngModel
+            required
+            #partiesInvolved="ngModel"
+          />
+          <span
+            *ngIf="partiesInvolved.invalid && (submitted || partiesInvolved.touched)"
+            class="text-danger small"
+          >
+            Parties Involved is required.
+          </span>
+        </div>
+
+        <!-- Judge Rapporteur -->
+        <div class="col-md-6 mb-3">
+          <label for="judgeRapporteur" class="form-label"
+            >Judge Rapporteur <span class="text-danger">*</span></label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="judgeRapporteur"
+            ngModel
+            required
+            #judgeRapporteur="ngModel"
+          />
+          <span
+            *ngIf="judgeRapporteur.invalid && (submitted || judgeRapporteur.touched)"
+            class="text-danger small"
+          >
+            Judge Rapporteur is required.
+          </span>
+        </div>
+
+        <!-- Legal Issues -->
+        <div class="col-md-6 mb-3">
+          <label for="legalIssues" class="form-label">Legal Issues </label>
+          <input type="text" class="form-control" name="legalIssues" ngModel />
+        </div>
+
+        <!-- Country -->
+        <div class="col-md-6 mb-3">
+          <label for="country" class="form-label">Country </label>
+          <input type="text" class="form-control" name="country" ngModel />
+        </div>
+
+        <!-- Language (Dropdown) -->
+        <div class="col-md-6 mb-3">
+          <label for="languageId" class="form-label"
+            >Language <span class="text-danger">*</span></label
+          >
+          <select name="languageId" class="form-select" ngModel required #languageId="ngModel">
+            <option value="" disabled>Select Language</option>
+            <option *ngFor="let lang of languageList" [value]="lang.id">{{ lang.name }}</option>
+          </select>
+          <span
+            *ngIf="languageId.invalid && (submitted || languageId.touched)"
+            class="text-danger small"
+          >
+            Language is required.
+          </span>
+        </div>
+
+        <!-- Document Upload -->
+        <div class="col-md-6 mb-3">
+          <label for="file" class="form-label">Upload Document</label>
+          <input
+            type="file"
+            class="form-control"
+            (change)="onFileSelected($event)"
+            accept=".pdf,.doc,.docx"
+          />
+        </div>
+
+        <div class="col-md-6">
+          <div class="mb-3"></div>
+        </div>
+
+        <!-- Content using Rich Text Editor -->
+        <div class="col-md-12 mb-3">
+          <label for="content" class="form-label">Content <span class="text-danger">*</span></label>
+          <app-text-editor
+            (contentChanged)="updateContentFromEditor($event)"
+            name="content"
+            [(ngModel)]="newCase.content"
+            [htmlContent]="newCase.content || ''"
+            required
+            #content="ngModel"
+          ></app-text-editor>
+          <span *ngIf="content.invalid && (submitted || content.touched)" class="text-danger small">
+            Content is required.
+          </span>
+        </div>
+      </div>
+
+      <div class="row mt-3">
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-success w-100">Submit</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,456 @@
+/* .custom-content pre {
+  background-color: #f8f9fa;
+  padding: 1rem;
+  border-radius: 5px;
+  border: 1px solid #dee2e6;
+} */
+/* .heading-row {
+  border-bottom: 2px solid #ccc; 
+  padding-bottom: 8px; 
+  margin-bottom: 24px;
+} */
+
+/* .notice-heading {
+  font-size: 28px;
+  font-weight: 700;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: left;
+  margin: 0;  
+} */
+
+.btn-sm {
+  background-color: #945547;
+  font-size: 14px;
+  padding: 6px 12px;
+  color: white;
+}
+
+.welcome-multimedia-news-new {
+  padding: 0 12px;
+}
+.image-wrapper {
+  position: relative;
+  width: 100%; /* Make wrapper take full width */
+}
+
+.image-wrapper img {
+  width: 100%; /* Full width */
+  height: 300px; /* Fixed height */
+}
+
+.preview-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 10;
+  color: white;
+}
+
+/* Mission vision core */
+.mission-vision-core {
+  display: flex;
+  justify-content: space-around;
+  padding: 20px;
+  font-size: 15px;
+  font-family: "Roboto, sans-serif";
+}
+.mission-vision-core h3 {
+  text-align: center;
+  font-weight: bold;
+  font-size: 30px;
+  font-family: "Roboto, sans-serif";
+}
+.block {
+  width: 50%;
+  padding: 10px;
+  background: #dddada;
+  border-right: 1px solid #979292;
+}
+
+/* Latest Decisions */
+
+.latest-decisions {
+  background: #f9f9f9;
+  padding: 20px;
+}
+
+.latest-decisions h3 {
+  font-weight: bold;
+  font-size: 30px;
+  font-family: "Roboto, sans-serif";
+  border-bottom: 1px solid #979292;
+  margin-bottom: 20px;
+}
+
+.latest-decisions .decisions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  text-align: justify;
+  font-size: 15px;
+  font-family: "Roboto, sans-serif";
+}
+
+.latest-decisions .decision {
+  flex: 1 1 calc(33.333% - 16px); /* 3-column layout */
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.multimedia-new {
+  font-size: 15px;
+  font-family: "Roboto, sans-serif";
+}
+
+.decision {
+  font-size: 15px;
+  font-family: "Roboto, sans-serif";
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Bottom Section Adjustments */
+.bottom-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+}
+
+.bottom-section > div {
+  flex: 1 1 300px;
+  min-width: 300px;
+}
+
+.bottom-section h3 {
+  font-weight: bold;
+  font-size: 30px;
+  font-family: "Roboto, sans-serif";
+}
+/* Serach Cases */
+.search-cases {
+  width: 400px;
+  margin: 10px 10px 10px 10px;
+  padding: 15px 15px 15px 15px;
+  border: 1px solid #999;
+  background: linear-gradient(to bottom, #f5f5f5, #dcdcdc);
+  font-family: "Roboto, sans-serif";
+  font-size: 18px;
+  display: flex;
+}
+
+.search-cases h3 {
+  font-size: 20px;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.search-cases form {
+  display: flex;
+  flex-direction: column;
+}
+
+.search-cases label {
+  margin: 5px 0 3px;
+}
+
+.search-cases select,
+.search-cases input[type="text"],
+.search-cases input[type="date"] {
+  margin-bottom: 8px;
+  padding: 4px;
+  font-size: 12px;
+  border: 1px solid #ccc;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.date-fields {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.date-fields input[type="date"] {
+  flex: 1;
+}
+
+.search-cases button {
+  background-color: #eee;
+  border: 1px solid #aaa;
+  font-size: 13px;
+  padding: 4px 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.search-cases button:hover {
+  background-color: #ddd;
+}
+
+/* Browsw Cases */
+.case-form {
+  width: 400px;
+  margin: 10px 10px 10px 10px;
+  padding: 15px;
+  border: 1px solid #999;
+  background: linear-gradient(to bottom, #f5f5f5, #dcdcdc);
+  font-family: "Roboto, sans-serif";
+  font-size: 18px;
+}
+
+.case-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.case-form .row {
+  display: flex;
+  gap: 10px;
+}
+
+.case-form .field {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.case-form label {
+  margin-bottom: 2px;
+}
+
+.case-form select,
+.case-form input[type="text"],
+.case-form input[type="date"] {
+  padding: 4px;
+  font-size: 12px;
+  border: 1px solid #ccc;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.case-form .date-group {
+  display: flex;
+  gap: 5px;
+}
+
+.case-form button {
+  padding: 5px 0;
+  font-size: 13px;
+  border: 1px solid #aaa;
+  background-color: #eee;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.case-form button:hover {
+  background-color: #ddd;
+}
+
+.welcome-multimedia-news > div {
+  /* width: 40%; */
+  /* display: flex; */
+  padding: 10px;
+}
+
+.mult-news-heading {
+  font-size: 30px;
+  font-family: "Roboto, sans-serif";
+  font-weight: bold;
+  height: 44px;
+}
+
+.demo-inline-calendar-card {
+  /* display: flex;
+  align-items: center; */
+  width: 90%;
+  height: 430px;
+  margin: 10px 10px 10px 10px;
+  padding: 15px;
+  /* font-size: 15px; */
+  /* background-color: rgb(228, 228, 222); */
+}
+
+/* Multimedia */
+.multimedia {
+  width: 270px;
+  /* padding: 10px; */
+  font-family: "Roboto, sans-serif";
+  font-size: 13px;
+}
+
+.multimedia .decision {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+}
+
+.multimedia img {
+  width: 100%;
+  /* height: auto; */
+  margin-bottom: 8px;
+  border: 1px solid #aaa;
+}
+
+.multimedia p {
+  margin: 2px 0;
+  /* line-height: 1.4; */
+  text-align: justify;
+}
+
+.multimedia a {
+  margin-top: 4px;
+  font-size: 12px;
+  text-decoration: none;
+  color: #007bff;
+  align-self: flex-end;
+}
+
+.multimedia a:hover {
+  text-decoration: underline;
+}
+
+.welcome-multimedia-news {
+  display: flex;
+  justify-content: space-between;
+  padding: 30px;
+  background-color: white;
+  font-family: "Roboto, sans-serif";
+  font-size: 13px;
+}
+
+.decision img {
+  width: 100%;
+}
+
+.welcome-multimedia-news > div {
+  width: 32%;
+}
+
+.welcome-multimedia-news h3 {
+  font-size: 30px;
+  font-family: "Roboto, sans-serif";
+  font-weight: bold;
+}
+
+/* Responsive Design: Media Queries */
+@media (max-width: 1200px) {
+  .mission-vision-core {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .block {
+    width: 100%;
+    padding: 15px;
+    border-right: none;
+  }
+
+  .decisions {
+    flex-direction: column;
+  }
+
+  .bottom-section {
+    flex-direction: column;
+    padding: 10px;
+  }
+
+  .bottom-section > div {
+    width: 100%;
+    margin-bottom: 15px;
+  }
+
+  .search-cases,
+  .case-form {
+    width: 100%;
+  }
+
+  .multimedia,
+  .welcome {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .latest-decisions .decision {
+    flex: 1 1 100%;
+  }
+  .banner img {
+    height: 200px;
+  }
+
+  .mission-vision-core {
+    font-size: 14px;
+    padding: 15px;
+  }
+
+  .latest-decisions {
+    font-size: 14px;
+    padding: 15px;
+  }
+
+  .search-cases,
+  .case-form {
+    width: 100%;
+  }
+
+  .welcome-multimedia-news {
+    flex-direction: column;
+  }
+
+  .welcome-multimedia-news > div {
+    width: 100%;
+    margin-bottom: 15px;
+  }
+}
+
+@media (max-width: 576px) {
+  .search-cases,
+  .case-form {
+    width: 100%;
+    margin: 0;
+  }
+
+  .banner img {
+    height: 150px;
+  }
+
+  .bottom-section {
+    padding: 20px 0;
+  }
+
+  .bottom-section > div {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .multimedia,
+  .welcome {
+    width: 100%;
+  }
+}
+
+.date-input {
+  width: 180px;
+  padding: 6px 12px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.error-message {
+  color: red;
+  margin-bottom: 10px;
+}
+
+@media (min-width: 768px) and (max-width: 1200px) {
+  .demo-inline-calendar-card {
+    width: 100% !important;
+    height: 93% !important;
+  }
+}

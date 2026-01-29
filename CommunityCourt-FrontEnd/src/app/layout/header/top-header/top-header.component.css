@@ -1,0 +1,238 @@
+.top-header-toolbar {
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+}
+
+.left-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-name {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.right-section {
+  display: flex;
+  /* align-items: center; */
+  gap: 10px;
+  font-size: 14px;
+}
+
+.form-control {
+  font-size: 14px;
+}
+
+.form-select {
+  width: 120px;
+}
+
+.links {
+  cursor: pointer;
+}
+
+/*updated code*/
+
+.toolbar-content {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  align-items: center;
+}
+
+.hamburger-button {
+  display: none;
+  position: absolute;
+  top: 46px;
+  right: 20px;
+  z-index: 1101;
+}
+
+@media (max-width: 991px) {
+  .right-section {
+    display: none;
+  }
+  .hamburger-button {
+    display: inline-flex;
+  }
+}
+
+.navbar {
+  --bs-navbar-padding-y: 0.5rem; /* Adjust vertical padding as needed */
+  background-color: #faf9fd;
+}
+
+.navbar-brand {
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-right: 1rem; /* Adjust spacing between logo and app name */
+}
+
+.nav-link {
+  padding-right: 0.75rem; /* Adjust spacing between links */
+  padding-left: 0.75rem;
+  cursor: pointer;
+  font-size: 14px; /* Match font size */
+}
+
+.navbar-nav .nav-item {
+  display: flex; /* Ensure items are in a row */
+  align-items: center; /* Vertically align items */
+}
+
+.form-select-sm {
+  font-size: 14px; /* Match font size */
+}
+
+.btn-danger {
+  font-size: 14px; /* Match font size */
+}
+
+/* Adjust for smaller screens */
+@media (max-width: 991px) {
+  .navbar-nav {
+    margin-top: 10px; /* Add some space below the toggler button */
+  }
+  .nav-link {
+    padding: 0.5rem 0; /* Adjust padding for vertical links */
+  }
+  .ms-auto {
+    margin-left: 0 !important; /* Remove auto margin to align left */
+  }
+  .ms-2 {
+    margin-left: 0 !important; /* Remove left margin on smaller screens */
+  }
+}
+
+/* Sidebar Drawer */
+.sidebar-drawer {
+  position: fixed;
+  top: 0;
+  left: -260px; /* Hidden by default */
+  width: 250px;
+  height: 100%;
+  background: linear-gradient(180deg, #ead1c8 0%, #ead1c8 100%);
+  background-color: #fff;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.3);
+  transition: left 0.3s ease;
+  z-index: 1100;
+  padding: 10px;
+  overflow-y: auto; /* Allow scrolling if content overflows */
+}
+
+.sidebar-drawer.open {
+  left: 0;
+}
+
+.sidebar-drawer::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-drawer::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.drawer-content {
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+}
+
+.drawer-content .link {
+  padding: 10px 0;
+  cursor: pointer;
+}
+
+.drawer-content .form-control {
+  margin-bottom: 10px;
+}
+
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+}
+
+/* Optional: prevent scrolling when sidebar is open */
+body.no-scroll {
+  overflow: hidden;
+}
+
+/* Optional: hide sidebar on desktop if only needed for mobile */
+@media (min-width: 992px) {
+  .sidebar-drawer,
+  .backdrop {
+    display: none;
+  }
+}
+
+.menu-item {
+  margin-bottom: 10px;
+}
+
+.menu-item-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.menu-item a {
+  text-decoration: none;
+  color: #945547;
+}
+
+.menu-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.menu-link a {
+  text-decoration: none;
+  font-weight: 500;
+  color: #333;
+}
+
+.arrow {
+  cursor: pointer;
+  font-size: 14px;
+  padding-left: 8px;
+}
+
+.submenu {
+  list-style: none;
+  padding-left: 16px;
+  margin-top: 5px;
+}
+
+.submenu li a {
+  text-decoration: none;
+  font-size: 14px;
+  color: #555;
+  padding: 4px 0;
+  display: block;
+}

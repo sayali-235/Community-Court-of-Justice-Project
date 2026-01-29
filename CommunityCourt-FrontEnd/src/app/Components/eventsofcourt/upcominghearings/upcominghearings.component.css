@@ -1,0 +1,106 @@
+.heading-row {
+  border-bottom: 2px solid #ccc; /* Add the border here */
+  padding-bottom: 8px; /* Add padding to separate content */
+  margin-bottom: 24px;
+}
+
+.notice-heading {
+  font-size: 28px;
+  font-weight: 700;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: left;
+  margin: 0; /* Remove extra margin */
+}
+
+.btn-sm {
+  background-color: #945547;
+  font-size: 14px;
+  padding: 6px 12px;
+  color: white;
+}
+:host ::ng-deep .fc {
+  font-size: 0.95rem;
+  background-color: white;
+}
+
+:host ::ng-deep .fc-toolbar-title {
+  font-size: 1.2rem;
+  color: #333;
+}
+
+:host ::ng-deep .fc-button {
+  font-size: 0.85rem;
+  padding: 0.3rem 0.75rem;
+}
+
+:host ::ng-deep .fc-button-primary {
+  background-color: #945547;
+  border-color: white;
+}
+
+:host ::ng-deep .fc-button-primary:not(:disabled):hover {
+  background-color: #8a2d2d;
+  border-color: #6d1212;
+}
+
+:host ::ng-deep .fc-button-primary:not(:disabled):active {
+  background-color: #a94442;
+  border-color: #8a2d2d;
+  box-shadow: none;
+}
+
+:host ::ng-deep .fc-button-primary.fc-button-active {
+  background-color: #660605 !important;
+  border-color: #8a2d2d !important;
+  box-shadow: none !important;
+}
+
+:host ::ng-deep .fc .fc-col-header-cell {
+  background-color: #945547;
+  font-size: 14px;
+  padding: 10px 0;
+}
+
+:host ::ng-deep .fc .fc-col-header-cell a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+:host ::ng-deep .fc .fc-daygrid-day {
+  background-color: #fff;
+  border: 1px solid #eee;
+  color: white;
+}
+
+:host ::ng-deep .fc .fc-daygrid-day-number {
+  color: black;
+  font-weight: 500;
+  padding: 6px;
+  text-decoration: none;
+}
+
+.calendar-wrapper {
+  position: relative;
+}
+
+/* Position the custom controls in the header center */
+.custom-header-center {
+  position: absolute;
+  top: 8px; /* Adjust this value to align vertically */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  background: white;
+  padding: 0 8px;
+  border-radius: 4px;
+}
+/* Word wrap for full calendar event titles */
+:host ::ng-deep .fc .fc-event-title {
+  white-space: normal !important;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  line-height: 1.2;
+}

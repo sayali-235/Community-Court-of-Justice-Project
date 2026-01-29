@@ -1,0 +1,37 @@
+.heading-row {
+  border-bottom: 2px solid #ccc; /* Add the border here */
+  padding-bottom: 8px; /* Add padding to separate content */
+  margin-bottom: 24px;
+}
+
+.notice-heading {
+  font-size: 28px;
+  font-weight: 700;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: left;
+  margin: 0; /* Remove extra margin */
+}
+
+.case-details-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.case-details-container .case-details-date {
+  padding: 10px 25px;
+  border: 1px solid black;
+  border-radius: 4px;
+  background-color: #945649;
+  color: white;
+}
+
+.case-details-container .between {
+  padding: 8px 10px;
+  /* border: 1px solid black; */
+  border-radius: 4px;
+  background-color: #ededed;
+  /* color: white; */
+}

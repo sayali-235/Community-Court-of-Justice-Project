@@ -1,0 +1,71 @@
+<div class="container py-4">
+  <app-back-button></app-back-button>
+
+  <form (ngSubmit)="submitPermissions()">
+    <div class="table-responsive shadow-sm rounded">
+      <table class="table table-bordered table-hover align-middle text-center">
+        <thead class="table-header-custom">
+          <tr>
+            <th class="text-start px-4 custom-th">Module Name</th>
+            <th title="Can view module" class="custom-th">View</th>
+            <th title="Can add records" class="custom-th">Add</th>
+            <th title="Can update records" class="custom-th">Update</th>
+            <th title="Can delete records" class="custom-th">Delete</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let perm of permissions">
+            <td class="text-start px-4 fw-medium">{{ perm.moduleName }}</td>
+            <td>
+              <div class="form-check d-flex justify-content-center">
+                <input
+                  type="checkbox"
+                  class="form-check-input"
+                  [(ngModel)]="perm.isView"
+                  name="view{{ perm.permissionId }}"
+                />
+              </div>
+            </td>
+            <td>
+              <div class="form-check d-flex justify-content-center">
+                <input
+                  type="checkbox"
+                  class="form-check-input"
+                  [(ngModel)]="perm.isAdd"
+                  name="add{{ perm.permissionId }}"
+                />
+              </div>
+            </td>
+            <td>
+              <div class="form-check d-flex justify-content-center">
+                <input
+                  type="checkbox"
+                  class="form-check-input"
+                  [(ngModel)]="perm.isUpdate"
+                  name="update{{ perm.permissionId }}"
+                />
+              </div>
+            </td>
+            <td>
+              <div class="form-check d-flex justify-content-center">
+                <input
+                  type="checkbox"
+                  class="form-check-input"
+                  [(ngModel)]="perm.isDelete"
+                  name="delete{{ perm.permissionId }}"
+                />
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="text mt-4">
+      <button class="btn btn-success px-5 py-2 fw-semibold shadow-sm" type="submit">
+        Save Permissions
+      </button>
+    </div>
+  </form>
+</div>

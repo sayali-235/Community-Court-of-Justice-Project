@@ -1,0 +1,52 @@
+<div class="container mt-4" *ngIf="item">
+  <!-- Page Title -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="d-flex justify-content-between align-items-center border-bottom pb-2">
+        <h3 class="h3 m-0">{{ item.title }}</h3>
+        <button type="button" class="btn btn-lg btn-info" *ngIf="authToken">
+          <i class="bi bi-eye me-1"></i> Preview
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Date -->
+  <div class="row mb-2">
+    <div class="col-12">
+      <p class="text-muted">Published on: {{ item.createdAt | date: "longDate" }}</p>
+    </div>
+  </div>
+
+  <!-- Content and Image Layout -->
+  <div class="row">
+    <!-- Text Content -->
+    <!-- Image -->
+    <div class="row mb-4" *ngIf="item.filePath">
+      <div class="col-12 text-center">
+        <img
+          [src]="getImageUrl(item.filePath)"
+          class="img-fluid rounded border shadow-sm"
+          alt="News Image"
+          style="max-height: 500px; object-fit: contain"
+        />
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="row">
+      <div class="col-12">
+        <p
+          class="custom-content"
+          [innerHTML]="item.content"
+          style="line-height: 1.8; text-align: justify"
+        ></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Fallback -->
+<div class="container mt-5" *ngIf="!item">
+  <div class="alert alert-warning text-center">News item not found.</div>
+</div>

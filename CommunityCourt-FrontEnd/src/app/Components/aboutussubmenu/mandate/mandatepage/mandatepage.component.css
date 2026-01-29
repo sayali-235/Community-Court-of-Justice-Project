@@ -1,0 +1,104 @@
+.text-justify {
+  text-align: justify;
+}
+
+/* h3,
+h5,
+h6,
+p {
+  font-family: "Georgia", serif;
+} */
+
+/* Target image inside dynamic HTML */
+.custom-content img {
+  float: right;
+  margin-left: 20px;
+  margin-bottom: 10px;
+  max-width: 300px;
+  max-height: 250px;
+  object-fit: contain;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Clear float after the image ends */
+.custom-content::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.custom-content {
+  line-height: 1.7;
+  text-align: justify;
+}
+
+.content-section {
+  margin-bottom: 50px;
+}
+
+.image-section {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-left: 40px; /* Added padding to create space between image and text */
+}
+
+.image-section img {
+  width: 100%;
+  max-width: 500px;
+  max-height: 350px;
+  object-fit: contain;
+}
+
+.text-section {
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 10px;
+}
+
+.section-underline {
+  height: 4px;
+  width: 60px;
+  background-color: #8a6d3b;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+.heading-row {
+  border-bottom: 2px solid #ccc; /* Add the border here */
+  padding-bottom: 8px; /* Add padding to separate content */
+  margin-bottom: 24px;
+}
+
+.notice-heading {
+  font-size: 28px;
+  font-weight: 700;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: left;
+  margin: 0; /* Remove extra margin */
+}
+
+.btn-sm {
+  background-color: #945547;
+  font-size: 14px;
+  padding: 6px 12px;
+  color: white;
+}
+
+/* Media Query for Mobile */
+@media (max-width: 768px) {
+  .image-section {
+    padding-left: 0; /* Remove padding for mobile view */
+    padding-bottom: 15px; /* Add bottom padding for separation */
+  }
+
+  .image-section img {
+    max-width: 100%;
+    max-height: 250px;
+  }
+}

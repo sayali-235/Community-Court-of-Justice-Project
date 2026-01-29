@@ -1,0 +1,22 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+  <div class="card shadow-sm p-4 rounded">
+    <div class="mb-4 d-flex justify-content-between">
+      <h4>View Replies</h4>
+    </div>
+
+    <div class="mt-4 mb-4">
+      <app-admin-table
+        [tableHeaders]="headers"
+        [tableData]="messages"
+        idKey="messageId"
+        isViewButton="true"
+        isDeleteButton="false"
+        isEditButton="false"
+        [mannageMessageViewLink]="mannageMessageViewLink"
+        [isSearchAPI]="searchurl"
+      >
+      </app-admin-table>
+    </div>
+  </div>
+</div>

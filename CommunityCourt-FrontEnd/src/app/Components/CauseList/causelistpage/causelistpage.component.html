@@ -1,0 +1,40 @@
+<div class="container py-4">
+  <div *ngFor="let item of causeList; let i = index" class="row align-items-center mb-5">
+    <!-- Text Section -->
+    <div class="col-md-12" [ngClass]="{ 'order-md-2': i % 2 !== 0 }">
+      <!-- Title + Preview Button Row (conditionally show for first entry) -->
+      <div class="heading-row d-flex justify-content-between align-items-center mb-3">
+        <h2 class="notice-heading fw-bold mb-0">{{ item.title }}</h2>
+
+        <!-- Show Preview Button only for first item -->
+        <button *ngIf="i === 0 && authToken" type="button" class="btn btn-sm">
+          <i class="bi bi-eye me-1"></i> Preview
+        </button>
+      </div>
+      <!-- Description -->
+      <p [innerHTML]="item.description" class="mb-3"></p>
+
+      <!-- External Link to PDF -->
+      <!-- PDF Viewer Section using iframe + external link -->
+      <div class="mt-2">
+        <a
+          *ngIf="item.filePath"
+          [href]="getDirectPdfUrl(item.filePath)"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ​ Click Here to open the Cause List
+        </a>
+      </div>
+      <!-- Embedded PDF Viewer -->
+      <div *ngIf="item.filePath">
+        <iframe
+          [src]="getSafePdfUrl(item.filePath)"
+          width="100%"
+          height="500px"
+          style="border: 1px solid #ccc"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</div>

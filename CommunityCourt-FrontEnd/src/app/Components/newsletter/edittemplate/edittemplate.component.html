@@ -1,0 +1,30 @@
+<!-- <app-admin-table
+  [tableHeaders]="headers"
+  [tableData]="emailtemplate"
+  idKey="id"
+  editLink="/update-template"
+  isDeleteButton="false"
+>
+</app-admin-table> -->
+
+<!-- viewLink="/mandatepage" -->
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+  <div class="card shadow-sm p-4 rounded">
+    <div class="mb-4 d-flex justify-content-between">
+      <h4>Manage Template</h4>
+    </div>
+
+    <div class="mt-4 mb-4">
+      <app-admin-table
+        [tableHeaders]="headers"
+        [tableData]="emailtemplate"
+        idKey="id"
+        editLink="/admin/update-template"
+        isDeleteButton="false"
+        [isSearchAPI]="searchurl"
+      >
+      </app-admin-table>
+    </div>
+  </div>
+</div>

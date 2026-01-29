@@ -1,0 +1,44 @@
+<div class="container py-4">
+  <!-- Heading and Button Row -->
+  <div class="heading-row d-flex justify-content-between align-items-center mb-3">
+    <h2 class="notice-heading m-0">{{ "Media" | translate }}</h2>
+    <button *ngIf="authToken" type="button" class="btn btn-sm">
+      <i class="bi bi-eye me-1"></i> Preview
+    </button>
+  </div>
+
+  <div class="map-wrapper">
+    <img
+      src="https://files.axshare.com/gsc/LV3J7O/f4/f9/4c/f4f94c3f0efb44aabeb7a784f4a0e3e0/images/media_landing_page/u183.jpg?pageId=bf00d2e0-f260-4b19-a147-0695833d8a19"
+      alt="ECOWAS Map"
+      class="map-img"
+    />
+
+    <div class="map-overlay">
+      <h2 class="map-heading">{{ "ECOWAS" | translate }}</h2>
+      <p class="map-description">{{ "mediapage description" | translate }}</p>
+    </div>
+  </div>
+
+  <!-- Event list section -->
+  <div class="event-list">
+    <div
+      *ngFor="let event of visibleEvents"
+      class="event-card"
+      (click)="openEvent(event.title || 'Untitled')"
+    >
+      <img
+        *ngIf="event.filePath"
+        [src]="getImageUrl(event.filePath)"
+        [alt]="event.title"
+        class="event-img"
+      />
+      <p class="event-title">{{ event.title }}</p>
+    </div>
+  </div>
+
+  <!-- Load More button -->
+  <div *ngIf="!showAllEvents && Events.length > 2" class="load-more-container">
+    <button (click)="loadMoreEvents()" class="load-more-btn">Load More</button>
+  </div>
+</div>

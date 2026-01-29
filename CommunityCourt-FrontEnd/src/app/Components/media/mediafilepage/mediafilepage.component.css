@@ -1,0 +1,89 @@
+/* .btn-group .btn.active {
+  background-color: #0d6efd;
+  color: white;
+} */
+
+audio::-webkit-media-controls-download-button {
+  display: none;
+}
+
+audio::-webkit-media-controls-enclosure {
+  overflow: hidden;
+}
+
+audio::-webkit-media-controls-panel {
+  width: 100%;
+}
+/* .banner-img {
+  height: 300px;
+  object-fit: cover;
+} */
+
+.overlay-buttons {
+  position: absolute;
+  bottom: 20px; /* Adjust this value to move the buttons up or down */
+  left: 50%;
+  transform: translateX(-50%); /* This centers the buttons horizontally */
+  z-index: 10; /* Ensures buttons stay above the image */
+}
+
+button.btn.on-image.btn.mx-2 {
+  padding: 6px 36px !important;
+  background: transparent;
+  border: 1px solid #fff;
+  font-size: 16px;
+  color: #fff;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.2s ease;
+}
+
+button.btn.on-image.btn.mx-2:hover {
+  background-color: #fff; /* Change this color to your desired fill color */
+  color: #000; /* Text color when hovered (optional) */
+  border-color: #fff; /* Optional: change the border color on hover */
+}
+
+/* Active button: bigger and more prominent */
+.active-tab {
+  background-color: #fff !important;
+  color: #000 !important;
+  border-color: #fff !important;
+  font-size: 1.1rem;
+  padding: 10px 24px;
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+/* Inactive tab (not clicked) */
+.inactive-tab {
+  background: transparent;
+  color: #fff;
+  opacity: 1;
+  font-size: 1rem;
+  padding: 8px 20px;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+img.img-fluid:hover {
+  opacity: 0.85;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.video-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.video-card .ratio {
+  flex-shrink: 0;
+}
+
+.video-card .p-2 {
+  margin-top: auto;
+}

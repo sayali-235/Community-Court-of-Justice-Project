@@ -1,0 +1,154 @@
+/* .about-us-container {
+  padding: 20px;
+  font-family: "Georgia", serif;
+  color: #2f2f2f;
+} */
+
+/* .about-us-container h1 {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 40px;
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 10px;
+} */
+
+/* .about-section {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #ddd;
+}
+
+.about-section.reverse {
+  flex-direction: row-reverse;
+}
+
+.text-section,
+.image-section {
+  flex: 1;
+  padding: 10px;
+}
+
+.image-section img {
+  width: 70%;
+  height: 70%;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.text-section h2 {
+  font-size: 24px;
+  border-bottom: 2px solid #8b5c2e;
+  margin-bottom: 15px;
+  padding-bottom: 5px;
+}
+
+.text-section p {
+  font-size: 16px;
+  line-height: 1.7;
+  text-align: justify;
+}
+
+@media (max-width: 768px) {
+  .about-section,
+  .about-section.reverse {
+    flex-direction: column;
+  }
+
+  .text-section,
+  .image-section {
+    padding: 10px 0;
+  }
+
+  .image-section img {
+    width: 100%;
+    height: 70%;
+  }
+
+  .about-us-container h1 {
+    font-size: 26px;
+  }
+
+  .text-section h2 {
+    font-size: 20px;
+  }
+
+  .text-section p {
+    font-size: 15px;
+  }
+} */
+h2 {
+  font-weight: 700;
+  color: #333;
+}
+
+h5.fw-bold {
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: #2a2a2a;
+}
+
+p {
+  text-align: justify;
+  line-height: 1.7;
+  color: #444;
+  white-space: pre-line; /* Supports \n in content */
+}
+
+img {
+  width: 90%;
+  height: auto; /* Maintain aspect ratio */
+  object-fit: contain; /* Prevent image cutting */
+  background-color: transparent; /* Remove background */
+  border-radius: 0; /* Remove rounded corners */
+  box-shadow: none; /* Remove shadow */
+}
+
+/* Optional: Button Styling (if enabled) */
+.btn-light {
+  background-color: #f8f9fa;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.btn-light:hover {
+  background-color: #e2e6ea;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.heading-row {
+  border-bottom: 2px solid #ccc; /* Add the border here */
+  padding-bottom: 8px; /* Add padding to separate content */
+  margin-bottom: 24px;
+}
+
+.notice-heading {
+  font-size: 28px;
+  font-weight: 700;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: left;
+  margin: 0; /* Remove extra margin */
+}
+
+.btn-sm {
+  background-color: #945547;
+  font-size: 14px;
+  padding: 6px 12px;
+  color: white;
+}
+
+/* For section spacing on small screens */
+@media (max-width: 768px) {
+  .row.align-items-center.mb-5 {
+    text-align: center;
+  }
+
+  .row.align-items-center.mb-5 img {
+    margin-top: 15px;
+  }
+}

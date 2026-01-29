@@ -1,0 +1,146 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+  <div class="card shadow-sm p-4 rounded">
+    <p class="text-muted small ms-1">
+      <span class="text-danger">Note - *</span> <em>(This field is required)</em>
+    </p>
+    <h4 class="mb-4">Add Event</h4>
+
+    <form #addForm="ngForm" (ngSubmit)="onSubmit(addForm)">
+      <div class="row">
+        <!-- Title -->
+        <div class="col-md-6 mb-3">
+          <label for="title" class="form-label">Title <span class="text-danger">*</span></label>
+          <input
+            type="text"
+            class="form-control"
+            name="title"
+            ngModel
+            required
+            #titleInput="ngModel"
+          />
+          <span
+            *ngIf="titleInput.invalid && (submitted || titleInput.touched)"
+            class="text-danger small"
+          >
+            Title is required.
+          </span>
+        </div>
+        <!-- Language -->
+        <div class="col-md-6 mb-3">
+          <label for="languageId" class="form-label"
+            >Language <span class="text-danger">*</span></label
+          >
+          <select
+            name="languageId"
+            class="form-select"
+            [(ngModel)]="selectedLanguageId"
+            required
+            #languageId="ngModel"
+            (change)="onLanguageChange()"
+          >
+            <option value="" disabled>Select Language</option>
+            <option *ngFor="let lang of languageList" [value]="lang.id">{{ lang.name }}</option>
+          </select>
+          <span
+            *ngIf="languageId.invalid && (submitted || languageId.touched)"
+            class="text-danger small"
+          >
+            Language is required.
+          </span>
+        </div>
+        <!-- Case ID -->
+        <div class="col-md-6 mb-3">
+          <label for="caseId" class="form-label">Case <span class="text-danger">*</span></label>
+          <select name="caseId" class="form-select" ngModel required #caseId="ngModel">
+            <option value="" disabled>Select Case</option>
+            <option *ngFor="let caseItem of caseList" [value]="caseItem.id">
+              {{ caseItem.title }}
+            </option>
+          </select>
+          <span *ngIf="caseId.invalid && (submitted || caseId.touched)" class="text-danger small">
+            Case is required.
+          </span>
+        </div>
+
+        <!-- Event Type -->
+        <div class="col-md-6 mb-3">
+          <label for="event_Type" class="form-label"
+            >Event Type <span class="text-danger">*</span></label
+          >
+          <select name="event_Type" class="form-select" ngModel required #eventType="ngModel">
+            <option value="" disabled selected>Select Event Type</option>
+            <option value="Conference">Conference</option>
+            <option value="International Conference">International Conference</option>
+          </select>
+          <span
+            *ngIf="eventType.invalid && (submitted || eventType.touched)"
+            class="text-danger small"
+          >
+            Event type is required.
+          </span>
+        </div>
+
+        <!-- Event Date -->
+        <div class="col-md-6 mb-3">
+          <label for="eventDate" class="form-label"
+            >Event Date <span class="text-danger">*</span></label
+          >
+          <input
+            type="date"
+            class="form-control"
+            name="eventDate"
+            ngModel
+            required
+            #eventDate="ngModel"
+          />
+          <span
+            *ngIf="eventDate.invalid && (submitted || eventDate.touched)"
+            class="text-danger small"
+          >
+            Event date is required.
+          </span>
+        </div>
+
+        <!-- Document Upload -->
+        <div class="col-md-6 mb-3">
+          <label for="document" class="form-label">Upload Document</label>
+          <input
+            type="file"
+            class="form-control"
+            id="document"
+            (change)="onFileSelected($event)"
+            accept=".pdf"
+          />
+          <!-- Preview just below the input -->
+          <div *ngIf="previewImageUrl" class="mt-3">
+            <p class="small text-muted mt-3">Attached File:</p>
+            <!-- Image preview -->
+            <img
+              *ngIf="!previewImageUrl.toString().toLowerCase().endsWith('.pdf')"
+              [src]="previewImageUrl"
+              class="border"
+              alt="Image Preview"
+              style="width: 100%; height: 300px; object-fit: contain"
+            />
+
+            <!-- PDF preview -->
+            <iframe
+              *ngIf="previewUrl"
+              [src]="previewUrl"
+              width="100%"
+              height="300px"
+              style="border: 1px solid #ccc"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-3">
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-success w-100">Submit</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

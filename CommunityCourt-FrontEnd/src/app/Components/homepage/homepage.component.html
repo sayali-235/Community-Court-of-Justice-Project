@@ -1,0 +1,351 @@
+<!-- <div class="text-end" *ngIf="authToken">
+  <button type="button" class="btn btn-lg btn-info"><i class="bi bi-eye me-1"></i> Preview</button>
+</div> -->
+
+<div class="banner" *ngIf="bannerImageUrl">
+  <div class="image-wrapper">
+    <img [src]="bannerImageUrl" alt="Court Banner from API" />
+    <button *ngIf="authToken" type="button" class="btn btn-sm preview-btn">
+      <i class="bi bi-eye me-1"></i> Preview
+    </button>
+    <!-- <div class="heading-row d-flex justify-content-between align-items-center mb-3">
+          <h2 class="notice-heading m-0">{{ "Law Reports" | translate }}</h2>
+          <button *ngIf="authToken" type="button" class="btn btn-sm">
+            <i class="bi bi-eye me-1"></i> Preview
+          </button>
+        </div> -->
+  </div>
+</div>
+
+<section class="mission-vision-core">
+  <div class="block" *ngFor="let item of aboutUsFilteredList">
+    <h3>
+      <ng-container [ngSwitch]="item.title.toLowerCase()">
+        <span *ngSwitchCase="'mission'">Mission ⏳</span>
+        <span *ngSwitchCase="'missão'">Missão ⏳</span>
+
+        <span *ngSwitchCase="'vision'">Vision 💡</span>
+        <span *ngSwitchCase="'visão'">Visão 💡</span>
+
+        <span *ngSwitchCase="'core values'">Core Values ⭐</span>
+        <span *ngSwitchCase="'corevalues'">Core Values ⭐</span>
+        <span *ngSwitchCase="'valeurs fondamentales'">Valeurs fondamentales ⭐</span>
+        <span *ngSwitchCase="'valores fundamentais'">Valores Fundamentais ⭐</span>
+
+        <span *ngSwitchDefault>{{ item.title }}</span>
+        <!-- fallback -->
+      </ng-container>
+    </h3>
+
+    <div class="text-start" [innerHTML]="item.content"></div>
+  </div>
+</section>
+
+<section class="latest-decisions">
+  <h3>{{ "Latest Decisions" | translate }}</h3>
+  <div class="decisions">
+    <div *ngFor="let decision of latestDecisions" class="decision">
+      <p>
+        <strong>{{ formatDate(decision.createdAt) }}</strong>
+      </p>
+      <!-- <p>{{ decision.content | slice: 0 : 200 }}...</p> -->
+      <div [innerHTML]="decision.content | slice: 0 : 200"></div>
+      <a [routerLink]="['/newsandupdatesbyid', decision.id]">Read More</a>
+    </div>
+  </div>
+</section>
+
+<section class="bottom-section">
+  <div class="calendar">
+    <h3>{{ "Judicial Calendar" | translate }}</h3>
+    <!-- Static calendar table -->
+    <!-- <div class="date-fields">
+      <input type="date" />
+    </div> -->
+    <mat-card class="demo-inline-calendar-card">
+      <mat-calendar [(selected)]="selected"></mat-calendar>
+    </mat-card>
+  </div>
+
+  <!-- <div>
+    <h3>Search Cases</h3>
+    <div class="search-cases">
+      <form (ngSubmit)="onSearchCases()">
+        <label>Enter suit number/Party name/Judicial number</label>
+        <select [(ngModel)]="searchType" name="searchType">
+          <option>Select</option>
+          <option>Suit Number</option>
+          <option>Party Name</option>
+          <option>Judicial Number</option>
+        </select>
+
+        <input [(ngModel)]="searchValue" name="searchValue" type="text" placeholder="Search Here" />
+
+        <label>Date of lodgement</label>
+        <div class="date-fields">
+          <input
+            [(ngModel)]="fromDate"
+            name="fromDate"
+            placeholder="dd/mm/yyyy"
+            style="width: 180px; padding: 6px 12px; font-size: 14px"
+          />
+
+          <input [(ngModel)]="toDate" name="toDate" placeholder="dd/mm/yyyy" class="date-input" />
+        </div>
+
+        <button type="submit">Submit</button>
+
+        <div *ngIf="errorMessage" class="error-message" style="color: red; margin-top: 10px">
+          {{ errorMessage }}
+        </div>
+      </form>
+    </div>
+  </div> -->
+
+  <div class="container">
+    <h3 class="mb-3">{{ "Search Cases" | translate }}</h3>
+
+    <!-- Bordered Form Container -->
+    <div class="border rounded p-4 shadow-sm bg-light">
+      <form (ngSubmit)="onSearchCases()">
+        <div class="row g-3">
+          <!-- Search Type -->
+          <div class="col-md-12">
+            <label for="searchType" class="form-label">{{ "Search By" | translate }}</label>
+            <select [(ngModel)]="searchType" name="searchType" id="searchType" class="form-select">
+              <option value="">{{ "Select" | translate }}</option>
+              <option>{{ "Suit Number" | translate }}</option>
+              <option>{{ "Party Name" | translate }}</option>
+              <option>{{ "Judicial Number" | translate }}</option>
+            </select>
+          </div>
+
+          <!-- Search Input -->
+          <div class="col-md-12">
+            <label for="searchValue" class="form-label">{{ "Search Value" | translate }}</label>
+            <input
+              [(ngModel)]="searchValue"
+              name="searchValue"
+              id="searchValue"
+              type="text"
+              class="form-control"
+              placeholder="Search Here"
+            />
+          </div>
+
+          <!-- Date Range -->
+          <div class="col-md-12">
+            <label for="fromDate" class="form-label">{{ "From Date" | translate }}</label>
+            <input
+              [(ngModel)]="fromDate"
+              name="fromDate"
+              id="fromDate"
+              type="text"
+              placeholder="dd/mm/yyyy"
+              class="form-control"
+            />
+          </div>
+
+          <div class="col-md-12">
+            <label for="toDate" class="form-label">{{ "To Date" | translate }}</label>
+            <input
+              [(ngModel)]="toDate"
+              name="toDate"
+              id="toDate"
+              type="text"
+              placeholder="dd/mm/yyyy"
+              class="form-control"
+            />
+          </div>
+
+          <!-- Submit Button -->
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary">{{ "Submit" | translate }}</button>
+          </div>
+
+          <!-- Error Message -->
+          <div class="col-12" *ngIf="errorMessage">
+            <div class="alert alert-danger mt-2">
+              {{ errorMessage }}
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="container">
+    <h3 class="">{{ "Browse Cases" | translate }}</h3>
+
+    <!-- Bordered and Styled Form -->
+    <div class="border rounded p-4 shadow-sm bg-light">
+      <form (ngSubmit)="onSubmit()">
+        <div class="row g-3">
+          <!-- Country -->
+          <div class="col-md-6">
+            <label for="country" class="form-label">{{ "Country" | translate }}</label>
+            <select [(ngModel)]="selectedCountry" name="country" id="country" class="form-select">
+              <option value="">{{ "Select Country" | translate }}</option>
+              <option *ngFor="let country of countries" [value]="country">{{ country }}</option>
+            </select>
+          </div>
+
+          <!-- Language -->
+          <div class="col-md-6">
+            <label for="language" class="form-label">{{ "Language" | translate }}</label>
+            <select
+              [(ngModel)]="selectedLanguageId"
+              name="language"
+              id="language"
+              class="form-select"
+            >
+              <option value="">{{ "Select Language" | translate }}</option>
+              <option *ngFor="let language of languages" [value]="language.id">
+                {{ language.name }}
+              </option>
+            </select>
+          </div>
+
+          <!-- Nature of Cases -->
+          <div class="col-md-6">
+            <label for="natureOfCase" class="form-label">{{ "Nature of Cases" | translate }}</label>
+            <select
+              [(ngModel)]="selectedNatureOfCase"
+              name="natureOfCase"
+              id="natureOfCase"
+              class="form-select"
+            >
+              <option value="">{{ "Select Nature of the Case" | translate }}</option>
+              <option *ngFor="let nature of natureOfCases" [value]="nature">{{ nature }}</option>
+            </select>
+          </div>
+
+          <!-- Judge Rapporteur -->
+          <div class="col-md-6">
+            <label for="judgeRapporteur" class="form-label">{{
+              "Judge Rapporteur" | translate
+            }}</label>
+            <select
+              [(ngModel)]="selectedJudgeRapporteur"
+              name="judgeRapporteur"
+              id="judgeRapporteur"
+              class="form-select"
+            >
+              <option value="">{{ "Select Judge Rapporteur" | translate }}</option>
+              <option *ngFor="let judge of judgeRapporteurs" [value]="judge">{{ judge }}</option>
+            </select>
+          </div>
+          <!-- Date Range -->
+          <div class="col-12">
+            <label class="form-label">{{ "Date of Lodgement" | translate }}</label>
+            <div class="row">
+              <div class="col-md-6">
+                <input
+                  [(ngModel)]="browseFromDate"
+                  name="browseFromDate"
+                  class="form-control"
+                  placeholder="From (dd/mm/yyyy)"
+                  type="text"
+                />
+              </div>
+              <div class="col-md-6">
+                <input
+                  [(ngModel)]="browseToDate"
+                  name="browseToDate"
+                  class="form-control"
+                  placeholder="To (dd/mm/yyyy)"
+                  type="text"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Keyword Search -->
+          <div class="col-md-12">
+            <label for="searchKeyword" class="form-label">{{ "Keyword" | translate }}</label>
+            <input
+              [(ngModel)]="searchQuery"
+              name="searchKeyword"
+              id="searchKeyword"
+              type="text"
+              class="form-control"
+              placeholder="Search By Legal Issues / Parties Involved"
+            />
+          </div>
+
+          <!-- Submit Button -->
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary">{{ "Submit" | translate }}</button>
+          </div>
+
+          <!-- Error Message -->
+          <div class="col-12" *ngIf="formError">
+            <div class="alert alert-danger mt-2">
+              Please enter at least one field before submitting.
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="bottom-section">
+  <div class="row align-items-start">
+    <!-- Multimedia Section -->
+    <div class="col-md-4">
+      <h3 class="mult-news-heading">{{ "Multimedia" | translate }}</h3>
+      <div *ngIf="multimediaItems.length > 0">
+        <h5>{{ multimediaItems[0].title }}</h5>
+
+        <p
+          *ngIf="multimediaItems[0]?.description?.trim()"
+          [innerHTML]="
+            showFullDescription
+              ? multimediaItems[0].description
+              : (multimediaItems[0].description | slice: 0 : 180) + '...'
+          "
+        ></p>
+
+        <a
+          *ngIf="
+            multimediaItems.length > 0 &&
+            multimediaItems[0] &&
+            multimediaItems[0].description &&
+            multimediaItems[0].description.length > 30
+          "
+          [routerLink]="['/media']"
+          class="text-primary"
+          style="cursor: pointer"
+        >
+          Read more
+        </a>
+
+        <div class="text-center">
+          <img
+            *ngIf="multimediaItems.length > 0 && multimediaItems[0]?.filePath"
+            [src]="getImageUrl(multimediaItems[0].filePath)"
+            alt="Media"
+            class="img-fluid rounded shadow-sm mb-3"
+            style="max-width: 100%; height: auto"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Latest News Section -->
+    <div class="col-md-8">
+      <h3 class="mult-news-heading">{{ "Latest News" | translate }}</h3>
+      <div class="latest-news row">
+        <div *ngFor="let news of latestNews" class="decision col-md-6 p-3 mb-4">
+          <p>
+            <strong>{{ news.createdAt | date: "dd MMM yyyy" }}</strong>
+          </p>
+          <!-- <p>{{ news.content | slice: 0 : 200 }}...</p> -->
+          <div [innerHTML]="news.content | slice: 0 : 200"></div>
+          <a [routerLink]="['/newsandupdatesbyid', news.id]">Read More</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

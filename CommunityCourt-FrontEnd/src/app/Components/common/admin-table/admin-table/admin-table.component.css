@@ -1,0 +1,88 @@
+table {
+  width: 100%;
+}
+
+th.mat-header-cell {
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+td.mat-cell {
+  font-size: 0.95rem;
+  padding: 8px;
+}
+
+.normalActionButtons {
+  width: 100px;
+  text-align: right;
+}
+
+.deleteActionButton {
+  width: 98px;
+  text-align: center;
+}
+.editActionButton {
+  width: 81px;
+  text-align: center;
+}
+
+td.mat-mdc-cell.mdc-data-table__cell.cdk-cell.align-middle.cdk-column-actions.mat-column-actions.oneActionButton {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+/* Ensure the mat-sort-header-container uses flexbox and space-between */
+.mat-sort-header-container {
+  /* display: flex; */
+  justify-content: space-between; /* Pushes the arrow to the right */
+  align-items: center; /* Vertically centers content and arrow */
+  height: 100%; /* Ensure it takes full height of the header cell */
+  padding: 0 8px; /* Adjust padding as needed */
+}
+
+/* .mat-sort-header-content {
+  text-align: start !important;
+  display: block;
+  align-items: center;
+  width: 100% !important;
+} */
+/* text-align: center; */
+/* display: flex
+; */
+/* align-items: center; */
+/* Make the content wrapper take up remaining space and stack its children */
+/* .mat-sort-header-content-wrapper { */
+/* display: flex; */
+/* flex-direction: column;  */
+/* Stacks label and input vertically */
+/* align-items: flex-start;  */
+/* Aligns content to the start (left) */
+/* flex-grow: 1;  */
+/* Allows content to take up available space */
+/* } */
+
+/* Adjust the arrow position if it's too high or low */
+.mat-sort-header-arrow {
+  margin-left: 8px; /* Add some space between content and arrow */
+  /* You might need to adjust its `transform` property if it's still off-center vertically */
+  /* For example, if it's floating too high, you might reset its transform: */
+  /* transform: none !important; */
+  /* And instead, rely on the parent's align-items: center */
+}
+
+/* Optional: Adjust input field width if it's too narrow */
+.form-control.form-control-sm {
+  width: 100%; /* Ensure inputs fill the available width within their container */
+}
+
+/* Optional: Override default Material padding if needed */
+.mat-mdc-header-cell {
+  padding: 0; /* Remove default padding if it's causing issues with your internal layout */
+}
+
+/* Ensure the header cell itself allows content to stretch */
+/* .mat-mdc-table .mat-mdc-header-cell { */
+/* display: flex;
+  align-items: center;
+  justify-content: space-between; */
+/* } */

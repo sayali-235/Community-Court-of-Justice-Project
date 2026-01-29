@@ -1,0 +1,11 @@
+<h2>Upload File</h2>
+<input type="file" (change)="onFileSelected($event)" />
+<button (click)="upload()">Upload</button>
+
+<h3 *ngIf="uploadedFileName">Uploaded: {{ uploadedFileName }}</h3>
+
+<hr />
+
+<!-- <h2>Download File</h2>
+<input type="text" placeholder="Enter file name" [(ngModel)]="downloadFileName" />
+<button (click)="download()">Download</button> -->

@@ -1,0 +1,172 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+  <div class="card shadow-sm p-4 rounded">
+    <p class="text-muted small ms-1">
+      <span class="text-danger">Note - *</span> <em>(This field is required)</em>
+    </p>
+    <h4 class="mb-4">Add Maintenance Alert</h4>
+
+    <form #addForm="ngForm" (ngSubmit)="onSubmit(addForm)">
+      <div class="row">
+        <!-- Title -->
+        <div class="col-md-6 mb-3">
+          <label for="title" class="form-label">Title <span class="text-danger">*</span></label>
+          <input
+            type="text"
+            class="form-control"
+            name="title"
+            ngModel
+            required
+            #titleInput="ngModel"
+          />
+          <span
+            *ngIf="titleInput.invalid && (submitted || titleInput.touched)"
+            class="text-danger small"
+          >
+            Title is required.
+          </span>
+        </div>
+
+        <!-- Language -->
+        <div class="col-md-6 mb-3">
+          <label for="languageId" class="form-label"
+            >Language <span class="text-danger">*</span></label
+          >
+          <select name="languageId" class="form-select" ngModel required #languageId="ngModel">
+            <option value="" disabled>Select Language</option>
+            <option *ngFor="let lang of languageList" [value]="lang.id">{{ lang.name }}</option>
+          </select>
+          <span
+            *ngIf="languageId.invalid && (submitted || languageId.touched)"
+            class="text-danger small"
+          >
+            Language is required.
+          </span>
+        </div>
+
+        <!-- Filetype -->
+        <!-- <div class="col-md-6 mb-3">
+          <label for="fileType" class="form-label">Filetype </label>
+          <input type="text" class="form-control" name="fileType" ngModel #fileType="ngModel" />
+        </div> -->
+
+        <!-- Image Upload -->
+        <!-- <div class="col-md-6 mb-3">
+          <label for="imageUpload" class="form-label">Upload Image</label>
+          <input
+            type="file"
+            class="form-control"
+            id="imageUpload"
+            (change)="onImageSelected($event)"
+            accept="image/*"
+          />
+          <div *ngIf="imageUploadError" class="text-danger small">{{ imageUploadError }}</div>
+        </div> -->
+
+        <div class="col-md-6 mb-3">
+          <label for="maintenanceAlertStartDate" class="form-label">
+            Maintenance Alert Start Date <span class="text-danger">*</span>
+          </label>
+          <div class="input-group">
+            <input
+              type="text"
+              class="form-control"
+              name="maintenanceAlertStartDate"
+              placeholder="dd/mm/yyyy"
+              ngbDatepicker
+              #startDateDp="ngbDatepicker"
+              [(ngModel)]="maintenanceAlertStartDateModel"
+              #startDate="ngModel"
+              required
+            />
+            <span
+              class="input-group-text calendar-icon"
+              (click)="startDateDp.toggle()"
+              style="cursor: pointer"
+            >
+              <i class="bi bi-calendar-event"></i>
+            </span>
+            <div
+              *ngIf="startDate.invalid && (submitted || startDate.touched)"
+              class="text-danger small"
+            >
+              Maintenance Start Date is required.
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label for="maintenanceAlertEndDate" class="form-label">
+            Maintenance End Date <span class="text-danger">*</span>
+          </label>
+          <div class="input-group">
+            <input
+              type="text"
+              class="form-control"
+              name="maintenanceAlertEndDate"
+              placeholder="dd/mm/yyyy"
+              ngbDatepicker
+              #endDateDp="ngbDatepicker"
+              [(ngModel)]="maintenanceAlertEndDateModel"
+              #endDate="ngModel"
+              required
+            />
+            <span
+              class="input-group-text calendar-icon"
+              (click)="endDateDp.toggle()"
+              style="cursor: pointer"
+            >
+              <i class="bi bi-calendar-event"></i>
+            </span>
+            <div
+              *ngIf="startDate.invalid && (submitted || startDate.touched)"
+              class="text-danger small"
+            >
+              Maintenance End Date is required.
+            </div>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <!-- <div class="col-md-12 mb-3">
+          <label for="content" class="form-label">Content <span class="text-danger">*</span></label>
+          <textarea
+            class="form-control"
+            name="content"
+            rows="4"
+            ngModel
+            required
+            #contentInput="ngModel"
+          ></textarea>
+          <span
+            *ngIf="contentInput.invalid && (submitted || contentInput.touched)"
+            class="text-danger small"
+          >
+            Content is required.
+          </span>
+        </div> -->
+        <!-- Content using Rich Text Editor -->
+        <div class="col-md-12 mb-3">
+          <label for="content" class="form-label">Content <span class="text-danger">*</span></label>
+          <app-text-editor
+            (contentChanged)="updateContentFromEditor($event)"
+            name="content"
+            [(ngModel)]="newCase.content"
+            [htmlContent]="newCase.content || ''"
+            required
+            #content="ngModel"
+          ></app-text-editor>
+          <span *ngIf="content.invalid && (submitted || content.touched)" class="text-danger small">
+            Content is required.
+          </span>
+        </div>
+      </div>
+
+      <div class="row mt-3">
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-success w-100">Submit</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

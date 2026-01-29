@@ -1,0 +1,34 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+  <div class="card shadow-sm p-4 rounded">
+    <div class="mb-4 d-flex justify-content-between">
+      <h4>Manage {{ footerType.replaceAll("-", " ") | titlecase }}</h4>
+      <div [routerLink]="['/admin/manage-footer/add/', footerType]">
+        <button class="btn btn-success" matTooltip="Add Header">
+          <i class="bi bi-plus-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-4 mb-4">
+      <app-admin-table
+        [tableHeaders]="headers"
+        [tableData]="footerData"
+        [idKey]="idKey"
+        [editLink]="editLink"
+        [deleteApiUrl]="footerDeleteAPI"
+        [isSearchAPI]="footerSearchAPI"
+      ></app-admin-table>
+      <!-- @if (footerType === "contact-information") {
+      } @else {
+        <app-admin-table
+          [tableHeaders]="headers"
+          [tableData]="footerData"
+          [idKey]="idKey"
+          [editLink]="editLink"
+          [deleteApiUrl]="footerDeleteAPI"
+        ></app-admin-table>
+      } -->
+    </div>
+  </div>
+</div>

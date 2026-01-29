@@ -1,0 +1,59 @@
+/* Brown underline for section title */
+.brown-underline {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.brown-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 45px;
+  height: 4px;
+  background-color: #8b4513; /* Brown color */
+}
+
+.heading-row {
+  border-bottom: 2px solid #ccc; /* Add the border here */
+  padding-bottom: 8px; /* Add padding to separate content */
+  margin-bottom: 24px;
+}
+
+.notice-heading {
+  font-size: 28px;
+  font-weight: 700;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: left;
+  margin: 0; /* Remove extra margin */
+}
+
+.btn-sm {
+  background-color: #945547;
+  font-size: 14px;
+  padding: 6px 12px;
+  color: white;
+}
+
+/* Mobile center alignment */
+@media (max-width: 767.98px) {
+  .text-md-start {
+    text-align: center !important;
+  }
+
+  .row.align-items-center {
+    flex-direction: column;
+  }
+
+  .col-md-4,
+  .col-md-8 {
+    width: 100%;
+  }
+
+  img.img-fluid {
+    margin-bottom: 1rem;
+  }
+}

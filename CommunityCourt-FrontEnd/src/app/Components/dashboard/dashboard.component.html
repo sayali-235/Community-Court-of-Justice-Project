@@ -1,0 +1,11 @@
+<div class="dashboard-container" *ngIf="adminEmail && adminName && adminRole">
+  <h1>Welcome, {{ adminName }}</h1>
+  <p><strong>Email:</strong> {{ adminEmail }}</p>
+  <p><strong>Role:</strong> {{ adminRole }}</p>
+
+  <button (click)="logout()">Logout</button>
+</div>
+
+<div *ngIf="!adminEmail">
+  <p>Unable to load admin info. Please log in again.</p>
+</div>

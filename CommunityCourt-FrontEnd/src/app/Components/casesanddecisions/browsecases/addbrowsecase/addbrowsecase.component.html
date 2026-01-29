@@ -1,0 +1,117 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <!-- Back Button -->
+  <app-back-button></app-back-button>
+
+  <div class="card shadow-sm p-4 rounded mt-3">
+    <p class="text-muted small ms-1">
+      <span class="text-danger">Note - *</span> <em>(This field is required)</em>
+    </p>
+    <h4 class="mb-4">Add Browse Case</h4>
+
+    <form #addForm="ngForm" (ngSubmit)="onSubmit(addForm)">
+      <div class="row">
+        <!-- Country -->
+        <div class="col-md-6 mb-3">
+          <label for="country" class="form-label">Country <span class="text-danger">*</span></label>
+          <input
+            type="text"
+            class="form-control"
+            id="country"
+            name="country"
+            [(ngModel)]="browseCase.country"
+            required
+            #country="ngModel"
+          />
+          <span *ngIf="country.invalid && (submitted || country.touched)" class="text-danger small">
+            Country is required.
+          </span>
+        </div>
+
+        <!-- Language -->
+        <div class="col-md-6 mb-3">
+          <label for="languageId" class="form-label"
+            >Language <span class="text-danger">*</span></label
+          >
+          <select
+            id="languageId"
+            name="LanguageId"
+            class="form-select"
+            [(ngModel)]="browseCase.LanguageId"
+            required
+            #languageId="ngModel"
+          >
+            <option value="" disabled>Select Language</option>
+            <option *ngFor="let lang of languageList" [value]="lang.id">{{ lang.name }}</option>
+          </select>
+          <span
+            *ngIf="languageId.invalid && (submitted || languageId.touched)"
+            class="text-danger small"
+          >
+            Language is required.
+          </span>
+        </div>
+
+        <!-- Judge Rapporteur -->
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="judgeRapporteur" class="form-label"
+              >Judge Rapporteur <span class="text-danger">*</span></label
+            >
+            <input
+              type="text"
+              class="form-control"
+              id="judgeRapporteur"
+              name="judgeRapporteur"
+              [(ngModel)]="browseCase.judgeRapporteur"
+              required
+              #judgeRapporteur="ngModel"
+            />
+            <span
+              *ngIf="judgeRapporteur.invalid && (submitted || judgeRapporteur.touched)"
+              class="text-danger small"
+            >
+              Judge Rapporteur is required.
+            </span>
+          </div>
+
+          <!-- Nature Of Case -->
+          <div class="col-md-6 mb-3">
+            <label for="NatureOfCase" class="form-label">
+              Nature of Case <span class="text-danger">*</span>
+            </label>
+            <!-- <textarea
+              class="form-control"
+              id="NatureOfCase"
+              name="NatureOfCase"
+              [(ngModel)]="browseCase.NatureOfCase"
+              rows="5"
+              required
+              #NatureOfCase="ngModel"
+            ></textarea> -->
+            <input
+              type="text"
+              class="form-control"
+              id="NatureOfCase"
+              name="NatureOfCase"
+              [(ngModel)]="browseCase.NatureOfCase"
+              required
+              #NatureOfCase="ngModel"
+            />
+            <span
+              *ngIf="NatureOfCase.invalid && (submitted || NatureOfCase.touched)"
+              class="text-danger small"
+            >
+              Nature of Case is required.
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-3">
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-success w-100">Submit</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

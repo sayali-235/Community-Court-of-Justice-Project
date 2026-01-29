@@ -1,0 +1,36 @@
+<div class="container py-4">
+  <!-- Title and breadcrumb -->
+  <div class="col-12">
+    <h2 class="notice-heading fw-bold mb-0">{{ "Precedent Database" | translate }}</h2>
+  </div>
+
+  <!-- Loop through legal resources -->
+  <div *ngFor="let resource of legalResources" class="mb-4">
+    <!-- Show image if file is an image -->
+    <div *ngIf="isImage(resource.fileUrl)" class="text-center">
+      <img
+        [src]="getImageUrl(resource.fileUrl)"
+        alt="Legal Precedents Image"
+        class="img-fluid rounded shadow-sm mb-3 mt-5"
+        style="max-width: 100%; height: 500px; object-fit: cover"
+      />
+    </div>
+
+    <!-- Show content -->
+    <div *ngIf="resource.content">
+      <p [innerHTML]="resource.content"></p>
+    </div>
+
+    <!-- Show PDF link if file is a PDF -->
+    <div *ngIf="isPdf(resource.fileUrl)" class="text-center mt-3">
+      <a
+        class="btn btn-light text-dark border"
+        [href]="getImageUrl(resource.fileUrl)"
+        target="_blank"
+      >
+        <i class="bi bi-file-earmark-pdf me-2"></i>
+        {{ getFileName(resource.fileUrl) }}
+      </a>
+    </div>
+  </div>
+</div>

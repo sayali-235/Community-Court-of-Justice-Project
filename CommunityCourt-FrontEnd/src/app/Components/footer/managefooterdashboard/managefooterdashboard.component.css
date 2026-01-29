@@ -1,0 +1,74 @@
+/* Page background */
+.page-bg {
+  padding: 2rem;
+  min-height: 100vh;
+  background-color: whitesmoke; /* Soft beige */
+}
+
+/* Header Section */
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+/* Page title */
+.page-title {
+  font-size: 1.875rem; /* text-3xl */
+  font-weight: 700; /* bold */
+  color: #4b2e2e; /* Dark brown */
+}
+
+/* Add button */
+.add-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px; /* fully rounded */
+  background-color: #00753b; /* ECOWAS green */
+  color: white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+.add-button:hover {
+  background-color: #005f2a; /* Darker green on hover */
+}
+
+/* Card section */
+.section-card {
+  padding: 1.5rem;
+  border-radius: 1rem; /* rounded-xl */
+  background-color: white; /* Light off-white */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Edit/Delete button group */
+.button-group {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Icon buttons */
+.icon-button {
+  background-color: #f5ece7;
+  padding: 0.5rem;
+  border-radius: 9999px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease;
+}
+
+.icon-button:hover {
+  background-color: #e0d0c1;
+}
+
+/* Text inside card */
+.description-text {
+  color: #4b2e2e;
+  font-size: 1rem;
+}

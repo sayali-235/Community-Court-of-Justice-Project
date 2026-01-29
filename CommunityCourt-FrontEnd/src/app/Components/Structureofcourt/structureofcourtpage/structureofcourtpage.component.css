@@ -1,0 +1,71 @@
+h2 {
+  font-weight: 700;
+  font-size: 28px;
+  color: #333;
+}
+
+h5.fw-bold {
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: #2a2a2a;
+}
+
+p {
+  text-align: justify;
+  line-height: 1.7;
+  color: #444;
+  white-space: pre-line; /* Supports \n in content */
+}
+
+img {
+  height: 250px;
+  width: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  /* box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); */
+}
+
+.heading-row {
+  border-bottom: 2px solid #ccc; /* Add the border here */
+  padding-bottom: 8px; /* Add padding to separate content */
+  margin-bottom: 24px;
+}
+
+.notice-heading {
+  font-size: 28px;
+  font-weight: 700;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: left;
+  margin: 0; /* Remove extra margin */
+}
+
+.btn-sm {
+  background-color: #945547;
+  font-size: 14px;
+  padding: 6px 12px;
+  color: white;
+}
+/* Optional: Button Styling (if enabled) */
+.btn-light {
+  background-color: #f8f9fa;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.btn-light:hover {
+  background-color: #e2e6ea;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* For section spacing on small screens */
+@media (max-width: 768px) {
+  .row.align-items-center.mb-5 {
+    text-align: center;
+  }
+
+  .row.align-items-center.mb-5 img {
+    margin-top: 15px;
+  }
+}

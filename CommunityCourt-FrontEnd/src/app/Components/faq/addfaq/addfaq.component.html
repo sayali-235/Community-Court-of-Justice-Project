@@ -1,0 +1,88 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+  <div class="card shadow-sm p-4 rounded">
+    <p class="text-muted small ms-1">
+      <span class="text-danger">Note - *</span> <em>(This field is required)</em>
+    </p>
+    <h4 class="mb-4">Add FAQ</h4>
+    <form #faqForm="ngForm" (ngSubmit)="addFAQ(faqForm)">
+      <div class="row justify-content-center">
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="question" class="form-label"
+              >Question <span class="text-danger">*</span></label
+            >
+            <input
+              type="text"
+              id="question"
+              name="question"
+              class="form-control"
+              [(ngModel)]="newFaq.question"
+              required
+              #questionField="ngModel"
+              placeholder="Enter FAQ Question"
+            />
+            <div
+              *ngIf="questionField.invalid && (questionField.touched || faqForm.submitted)"
+              class="text-danger small"
+            >
+              Question is required
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="languageId" class="form-label"
+              >Language <span class="text-danger">*</span></label
+            >
+            <select
+              id="languageId"
+              name="languageId"
+              class="form-select"
+              required
+              [(ngModel)]="newFaq.languageId"
+              #languageIdField="ngModel"
+            >
+              <option value="" disabled selected>Select a language</option>
+              <option *ngFor="let language of languageList" [value]="language.id">
+                {{ language.name }}
+              </option>
+            </select>
+            <div
+              *ngIf="languageIdField.invalid && (languageIdField.touched || faqForm.submitted)"
+              class="text-danger small"
+            >
+              Language is required
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-12">
+          <div class="mb-3">
+            <label for="answer" class="form-label">Answer <span class="text-danger">*</span></label>
+            <app-text-editor
+              (contentChanged)="updateContentFromEditor($event)"
+              id="content"
+              rows="5"
+              required
+              #answerField="ngModel"
+              name="content"
+              [(ngModel)]="newFaq.answer"
+              [htmlContent]="newFaq.answer || ''"
+            ></app-text-editor>
+            <div *ngIf="faqForm.submitted && !newFaq.answer" class="text-danger small">
+              Answer is required
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-3">
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-success w-100">Submit</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

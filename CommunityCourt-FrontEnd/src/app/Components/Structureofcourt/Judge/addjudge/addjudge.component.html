@@ -1,0 +1,141 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+  <div class="card shadow-sm p-4 rounded">
+    <p class="text-muted small ms-1">
+      <span class="text-danger">Note - *</span> <em>(This field is required)</em>
+    </p>
+    <h4 class="mb-4">Add Judge</h4>
+
+    <form #judgeForm="ngForm" (ngSubmit)="addJudges(judgeForm)">
+      <div class="row justify-content-center">
+        <!-- Name -->
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="name" class="form-label">Name <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              class="form-control"
+              [(ngModel)]="newContent.name"
+              required
+              #nameField="ngModel"
+              placeholder="Enter Judge Name"
+            />
+            <div *ngIf="judgeForm.submitted && !newContent.name" class="text-danger small">
+              Name is required.
+            </div>
+          </div>
+        </div>
+
+        <!-- Designation -->
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="designation" class="form-label"
+              >Designation <span class="text-danger">*</span></label
+            >
+            <input
+              type="text"
+              id="designation"
+              name="designation"
+              class="form-control"
+              [(ngModel)]="newContent.designation"
+              required
+              #designationField="ngModel"
+              placeholder="Enter Designation"
+            />
+            <div *ngIf="judgeForm.submitted && !newContent.designation" class="text-danger small">
+              Designation is required.
+            </div>
+          </div>
+        </div>
+
+        <!-- Language -->
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="languageId" class="form-label"
+              >Language <span class="text-danger">*</span></label
+            >
+            <select
+              id="languageId"
+              name="languageId"
+              class="form-select"
+              required
+              [(ngModel)]="newContent.languageId"
+              #languageIdField="ngModel"
+            >
+              <option value="" disabled>Select a language</option>
+              <option *ngFor="let language of languageList" [value]="language.id">
+                {{ language.name }}
+              </option>
+            </select>
+            <div *ngIf="judgeForm.submitted && !newContent.languageId" class="text-danger small">
+              Language is required.
+            </div>
+          </div>
+        </div>
+
+        <!-- Image Upload -->
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="judgeImage" class="form-label"
+              >Upload Image<span class="text-danger">*</span></label
+            >
+            <input
+              type="file"
+              id="judgeImage"
+              (change)="onFileSelected($event)"
+              class="form-control"
+            />
+            <div *ngIf="imageError" class="text-danger small">
+              {{ imageError }}
+            </div>
+            <div *ngIf="previewImageUrl">
+              <p class="small text-muted mt-3">Attached File:</p>
+              <img
+                [src]="previewImageUrl"
+                alt="Preview"
+                class="img-thumbnail"
+                style="max-height: 250px; object-fit: contain; width: 100%"
+              />
+            </div>
+            <div
+              *ngIf="judgeForm.submitted && !newContent.imageUrl && !imageError"
+              class="text-danger small"
+            >
+              Image is required.
+            </div>
+          </div>
+        </div>
+
+        <!-- Biography -->
+        <div class="col-md-12">
+          <div class="mb-3">
+            <label for="content" class="form-label">
+              Biography <span class="text-danger">*</span>
+            </label>
+            <app-text-editor
+              (contentChanged)="updateContentFromEditor($event)"
+              id="content"
+              rows="5"
+              required
+              name="content"
+              #contentField="ngModel"
+              [(ngModel)]="newContent.biography"
+            ></app-text-editor>
+            <div *ngIf="judgeForm.submitted && !newContent.biography" class="text-danger small">
+              Biography is required.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="row mt-3">
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-success w-100">Submit</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

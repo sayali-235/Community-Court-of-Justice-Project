@@ -1,0 +1,190 @@
+<div class="container my-4">
+  <!-- <div class="d-flex justify-content-end mb-3" *ngIf="authToken">
+    <button type="button" class="btn btn-lg btn-info">
+      <i class="bi bi-eye me-1"></i> Preview
+    </button>
+  </div>
+  <div class="col-12">
+    <h2 class="notice-heading">{{ "Browse Cases" | translate }}</h2>
+  </div> -->
+  <div class="heading-row d-flex justify-content-between align-items-center mb-3">
+    <h2 class="notice-heading m-0">{{ "Browse Cases" | translate }}</h2>
+    <button *ngIf="authToken" type="button" class="btn btn-sm" (click)="onPreview()">
+      <i class="bi bi-eye me-1"></i> Preview
+    </button>
+  </div>
+
+  <div class="case-form border rounded p-4 shadow-sm bg-light">
+    <form (ngSubmit)="onSubmit()" class="row g-3">
+      <!-- Country and Language side by side -->
+      <div class="col-md-6">
+        <label for="country" class="form-label">{{ "Country" | translate }}</label>
+        <select [(ngModel)]="selectedCountry" name="country" id="country" class="form-select">
+          <option value="">{{ "Select Country" | translate }}</option>
+          <option *ngFor="let country of countries" [value]="country">{{ country }}</option>
+        </select>
+      </div>
+
+      <div class="col-md-6">
+        <label for="language" class="form-label">{{ "Language" | translate }}</label>
+        <select [(ngModel)]="selectedLanguageId" name="language" id="language" class="form-select">
+          <option value="">Select Language</option>
+          <option *ngFor="let language of languages" [value]="language.id">
+            {{ language.name }}
+          </option>
+        </select>
+      </div>
+
+      <div class="row g-3">
+        <!-- Nature of cases full width -->
+        <div class="col-md-6">
+          <label for="natureOfCase" class="form-label">{{ "Nature of cases" | translate }}</label>
+          <select
+            [(ngModel)]="selectedNatureOfCase"
+            name="natureOfCase"
+            id="natureOfCase"
+            class="form-select"
+          >
+            <option value="">{{ "Select Nature of the case" | translate }}</option>
+            <option *ngFor="let nature of natureOfCases" [value]="nature">{{ nature }}</option>
+          </select>
+        </div>
+        <!-- Judge Rapporteur -->
+        <div class="col-md-6">
+          <label for="judgeRapporteur" class="form-label">{{
+            "Judge Rapporteur" | translate
+          }}</label>
+          <select
+            [(ngModel)]="selectedJudgeRapporteur"
+            name="judgeRapporteur"
+            id="judgeRapporteur"
+            class="form-select"
+          >
+            <option value="">{{ "Select Judge Rapporteur" | translate }}</option>
+            <option *ngFor="let judge of judgeRapporteurs" [value]="judge">{{ judge }}</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Date of lodgement (from & to side by side) -->
+      <div class="col-12">
+        <label class="form-label">{{ "Date of lodgement" | translate }}</label>
+      </div>
+
+      <div class="col-md-6">
+        <input
+          [(ngModel)]="browseFromDate"
+          name="browseFromDate"
+          id="browseFromDate"
+          placeholder="dd/mm/yyyy"
+          type="text"
+          class="form-control"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="col-md-6">
+        <input
+          [(ngModel)]="browseToDate"
+          name="browseToDate"
+          id="browseToDate"
+          placeholder="dd/mm/yyyy"
+          type="text"
+          class="form-control"
+          autocomplete="off"
+        />
+      </div>
+
+      <!-- Search keyword input -->
+      <div class="col-12">
+        <input
+          [(ngModel)]="searchQuery"
+          name="searchKeyword"
+          type="text"
+          placeholder="Search By Legal Issues/ Parties Involved"
+          class="form-control"
+        />
+      </div>
+
+      <!-- Submit button -->
+      <div class="col-12">
+        <button type="submit" class="btn btn-primary">{{ "Submit" | translate }}</button>
+      </div>
+
+      <!-- Error message -->
+      <div class="col-12">
+        <div *ngIf="formError" class="text-danger mt-2">
+          Please enter at least one field before submitting.
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div *ngIf="filteredCases.length > 0" class="mt-4">
+    <h5>{{ "Search Results" | translate }}</h5>
+
+    <div class="notice-documents mt-3">
+      <table class="table table-bordered text-center w-100">
+        <thead class="table-head">
+          <tr>
+            <th scope="col" class="custom-th">{{ "SR. No" | translate }}</th>
+            <th scope="col" class="custom-th">{{ "Title" | translate }}</th>
+            <!-- <th scope="col" class="custom-th">Suit Number</th> -->
+            <!-- <th scope="col" class="custom-th">Judicial Number</th> -->
+            <!-- <th scope="col" class="custom-th">Decision Date</th> -->
+            <th scope="col" class="custom-th">{{ "Country" | translate }}</th>
+
+            <th scope="col" class="custom-th">{{ "Judge Rapporteur" | translate }}</th>
+            <th scope="col" class="custom-th">{{ "View" | translate }}</th>
+            <th scope="col" class="custom-th">{{ "Download" | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            *ngFor="
+              let caseItem of filteredCases
+                | paginate: { id: 'caseItem', itemsPerPage: itemsPerPage, currentPage: page };
+              let i = index
+            "
+          >
+            <!-- <td>{{ i + 1 }}</td> -->
+            <td>{{ (page - 1) * itemsPerPage + i + 1 }}</td>
+            <td>{{ caseItem.title }}</td>
+            <!-- <td>{{ caseItem.suitNumber }}</td> -->
+            <!-- <td>{{ caseItem.judicialNumber }}</td> -->
+            <!-- <td>{{ caseItem.decisionDate }}</td> -->
+            <td>{{ caseItem.country }}</td>
+            <td>{{ caseItem.judgeRapporteur }}</td>
+            <td>
+              <a
+                *ngIf="caseItem.documentPath"
+                [href]="getDocumentUrl(caseItem.documentPath)"
+                target="_blank"
+                class="text-info"
+              >
+                <i class="bi bi-eye fs-5"></i>
+              </a>
+            </td>
+            <td>
+              <a
+                *ngIf="caseItem.documentPath"
+                href="#"
+                class="text-info"
+                (click)="download(caseItem.documentPath); $event.preventDefault()"
+              >
+                <i class="bi bi-download fs-5"></i>
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="d-flex justify-content-end mt-3">
+        <pagination-controls id="caseItem" (pageChange)="page = $event"></pagination-controls>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="filteredCases.length === 0 && submitted" class="alert alert-warning mt-3">
+    {{ "No cases found for the given filters." | translate }}
+  </div>
+</div>

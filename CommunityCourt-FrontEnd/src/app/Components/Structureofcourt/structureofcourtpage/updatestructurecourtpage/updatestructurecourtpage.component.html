@@ -1,0 +1,151 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+  <div class="card shadow-sm p-4 rounded">
+    <p class="text-muted small ms-1">
+      <span class="text-danger">Note - *</span> <em>(This field is required)</em>
+    </p>
+    <h4 class="mb-4">Update Structure of Court</h4>
+
+    <form #updateForm="ngForm" (ngSubmit)="updateStructureContents(updateForm)">
+      <div class="row">
+        <!-- Title Field -->
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="title" class="form-label">Title <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              id="title"
+              name="title"
+              class="form-control"
+              [(ngModel)]="updateContent.title"
+              required
+            />
+            <div *ngIf="formSubmitted && !updateContent.title" class="text-danger small">
+              Title is required.
+            </div>
+          </div>
+        </div>
+
+        <!-- Language Dropdown -->
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="language" class="form-label"
+              >Language <span class="text-danger">*</span></label
+            >
+            <select
+              id="language"
+              name="languageId"
+              class="form-select"
+              [(ngModel)]="updateContent.languageId"
+              required
+            >
+              <option value="" disabled selected>Select language</option>
+              <option *ngFor="let lang of languageList" [value]="lang.id">{{ lang.name }}</option>
+            </select>
+            <div *ngIf="formSubmitted && !updateContent.languageId" class="text-danger small">
+              Language is required.
+            </div>
+          </div>
+        </div>
+        <!-- Image Upload -->
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label class="form-label">Upload Image</label>
+            <input
+              type="file"
+              id="imagePath"
+              (change)="onImageSelected($event)"
+              class="form-control"
+              [class]="uploadError || (updateForm.submitted && !updateContent.imagePath)"
+            />
+            <p class="small text-muted mt-3">Attached File:</p>
+            <img
+              *ngIf="previewImageUrl"
+              [src]="previewImageUrl"
+              class="img-thumbnail mb-2"
+              style="max-height: 200px; object-fit: contain"
+              alt="Preview"
+            />
+            <div *ngIf="formSubmitted && uploadError" class="text-danger small">
+              {{ uploadError }}
+            </div>
+          </div>
+        </div>
+        <!-- Optional Additional Content Toggle -->
+        <div class="col-md-12 mb-3">
+          <label class="form-label">Optional Additional Content:</label>
+
+          <div class="form-check form-check-inline">
+            <input
+              type="checkbox"
+              id="togglePlanning"
+              class="form-check-input"
+              [(ngModel)]="showPlanning"
+              name="togglePlanning"
+            />
+            <label class="form-check-label" for="togglePlanning">
+              Planning, Monitoring and Information
+            </label>
+          </div>
+
+          <div class="form-check form-check-inline">
+            <input
+              type="checkbox"
+              id="toggleCommunication"
+              class="form-check-input"
+              [(ngModel)]="showCommunication"
+              name="toggleCommunication"
+            />
+            <label class="form-check-label" for="toggleCommunication">
+              Communication and Information
+            </label>
+          </div>
+        </div>
+        <!-- Default Content -->
+        <div class="mb-3">
+          <label class="form-label">Content<span class="text-danger">*</span></label>
+          <app-text-editor
+            id="content"
+            [(ngModel)]="updateContent!.content"
+            [htmlContent]="updateContent!.content || ''"
+            (contentChanged)="updateContent.content = $event"
+            name="content"
+            required
+          ></app-text-editor>
+          <div *ngIf="updateForm.submitted && !updateContent.content" class="text-danger small">
+            Content is required.
+          </div>
+        </div>
+
+        <!-- Planning Editor -->
+        <div class="mb-3" *ngIf="showPlanning">
+          <label class="form-label">Planning, Monitoring and Information</label>
+          <app-text-editor
+            [(ngModel)]="updateContent!.planningMonitoringAndInformation"
+            [htmlContent]="updateContent!.planningMonitoringAndInformation || ''"
+            (contentChanged)="updateContent.planningMonitoringAndInformation = $event"
+            name="planningMonitoringAndInformation"
+          ></app-text-editor>
+        </div>
+
+        <!-- Communication Editor -->
+        <div class="mb-3" *ngIf="showCommunication">
+          <label class="form-label">Communication and Information</label>
+          <app-text-editor
+            [(ngModel)]="updateContent!.communicationAndInformation"
+            [htmlContent]="updateContent!.communicationAndInformation || ''"
+            (contentChanged)="updateContent.communicationAndInformation = $event"
+            name="communicationAndInformation"
+          ></app-text-editor>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="row mt-3">
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-success w-100">Submit</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

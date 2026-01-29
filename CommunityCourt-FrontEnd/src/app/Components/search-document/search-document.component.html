@@ -1,0 +1,190 @@
+<!-- <div class="container-fluid mt-4 search-document-page">
+  <div class="search-document">
+    <div class="heading-text bottom-border position-relative pb-2 mb-4 fw-bold">
+      Search Documents
+    </div>
+    <form [formGroup]="searchForm" (ngSubmit)="onSubmit()" class="row g-3 align-items-end">
+      <div class="col-md-4">
+        <label for="documentName" class="form-label">Enter Document Name</label>
+        <input type="text" id="documentName" class="form-control" formControlName="documentName" />
+        <div
+          *ngIf="searchForm.get('documentName')?.touched && searchForm.get('documentName')?.invalid"
+          class="text-danger"
+        >
+          Document name is required.
+        </div>
+      </div>
+      <div class="col-md-3">
+        <label for="fromDate" class="form-label">From Date</label>
+        <input type="date" id="fromDate" class="form-control" formControlName="fromDate" />
+      </div>
+      <div class="col-md-3">
+        <label for="toDate" class="form-label">To Date</label>
+        <input type="date" id="toDate" class="form-control" formControlName="toDate" />
+      </div>
+      <div class="col-md-2 d-grid">
+        <button type="submit" class="btn search-btn">Search</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="result-section">
+    <div class="heading-text bottom-border position-relative pb-2 mb-4 fw-bold">Result</div>
+    <app-admin-table [tableHeaders]="headers" isActionsButton="false"></app-admin-table>
+  </div>
+</div> -->
+
+<div class="notice-wrapper container py-4">
+  <!-- <div class="d-flex justify-content-end mb-3" *ngIf="authToken">
+    <button type="button" class="btn btn-lg btn-info">
+      <i class="bi bi-eye me-1"></i> Preview
+    </button>
+  </div> -->
+  <div class="row">
+    <div class="col-12">
+      <div>
+        <div class="d-flex justify-content-between align-items-center pb-2">
+          <h2 class="notice-heading mb-0">Search Documents</h2>
+        </div>
+        <hr class="w-100 border-bottom border-2" />
+        <!-- <p class="mt-2 text-muted" ></p> -->
+      </div>
+    </div>
+
+    <!-- <div class="d-flex justify-content-end mb-3">
+      <div class="d-flex">
+        <input
+          type="text"
+          class="form-control me-2 shadow-sm"
+          placeholder="Search Document"
+          [(ngModel)]="searchText"
+          (input)="checkInput()"
+          style="width: 400px"
+        />
+        <button
+          class="btn btn-sm text-white"
+          style="background-color: #a56108"
+          (click)="onSearch()"
+        >
+          Search
+        </button>
+      </div>
+    </div> -->
+
+    <form [formGroup]="searchForm" (ngSubmit)="onSubmit()" class="row g-3 align-items-end">
+      <div class="col-md-4">
+        <label for="documentName" class="form-label">Enter Document Name</label>
+        <input type="text" id="documentName" class="form-control" formControlName="documentName" />
+      </div>
+
+      <div class="col-md-3">
+        <label for="fromDate" class="form-label">From Date</label>
+        <input
+          type="date"
+          id="fromDate"
+          class="form-control"
+          formControlName="fromDate"
+          [attr.max]="todayString"
+        />
+        <!-- <input
+          type="date"
+          id="fromDate"
+          class="form-control"
+          formControlName="fromDate"
+          [max]="todayString"
+        /> -->
+        <!-- (change)="onFromDateChange()" -->
+      </div>
+
+      <div class="col-md-3">
+        <label for="toDate" class="form-label">To Date</label>
+        <!-- <input
+          type="date"
+          id="toDate"
+          class="form-control"
+          formControlName="toDate"
+          [attr.min]="searchForm.value.fromDate"
+          [attr.max]="todayString"
+          [disabled]="!searchForm.get('toDate')?.enabled"
+          (keydown)="!searchForm.get('toDate')?.enabled && $event.preventDefault()"
+        /> -->
+
+        <input
+          type="date"
+          id="toDate"
+          class="form-control"
+          formControlName="toDate"
+          [attr.min]="minToDate"
+          [attr.max]="todayString"
+        />
+      </div>
+
+      <div class="col-md-2 d-grid">
+        <button type="submit" class="btn search-btn">Search</button>
+      </div>
+    </form>
+
+    <!-- Full-width column for table -->
+    <div class="col-12 notice-content">
+      <ng-container *ngFor="let data of publicationdata">
+        <div *ngIf="data.description && data.languageId === language">
+          <div class="notice-documents mt-4">
+            <table class="table table-bordered text-center w-100">
+              <thead>
+                <tr>
+                  <th scope="col" class="custom-th">SR. No</th>
+                  <th scope="col" class="custom-th">Document Name</th>
+                  <th scope="col" class="custom-th">Publication Date</th>
+                  <th scope="col" class="custom-th">View</th>
+                  <th scope="col" class="custom-th">Download</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <!-- <tr *ngFor="let doc of filteredDocuments; let i = index"> -->
+                <tr
+                  *ngFor="
+                    let doc of filteredDocuments
+                      | paginate: { id: 'caseItem', itemsPerPage: itemsPerPage, currentPage: page };
+                    let i = index
+                  "
+                >
+                  <!-- <td>{{ i + 1 }}</td> -->
+                  <td>{{ (page - 1) * itemsPerPage + i + 1 }}</td>
+                  <!-- Auto-increment serial number -->
+                  <td>{{ doc.title }}</td>
+                  <td>{{ formatDate(doc.publicationDate) || "-" }}</td>
+                  <td>
+                    <a
+                      *ngIf="doc.filePath"
+                      [href]="getImageUrl(doc.filePath)"
+                      target="_blank"
+                      class="text-info"
+                    >
+                      <i class="bi bi-eye fs-5"></i>
+                    </a>
+                  </td>
+                  <td>
+                    <a
+                      class="text-info"
+                      *ngIf="doc.filePath"
+                      href="#"
+                      (click)="
+                        download(doc.filePath); $event.preventDefault(); $event.stopPropagation()
+                      "
+                    >
+                      <i class="bi bi-download fs-5"></i>
+                    </a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="d-flex justify-content-end mt-3">
+              <pagination-controls id="caseItem" (pageChange)="page = $event"></pagination-controls>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,127 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+  <div class="card shadow-sm p-4 rounded">
+    <p class="text-muted small ms-1">
+      <span class="text-danger">Note - *</span> <em>(This field is required)</em>
+    </p>
+    <h4 class="mb-4">Add Ratification Status</h4>
+
+    <form #structureForm="ngForm" (ngSubmit)="addRactification(structureForm)">
+      <div class="row">
+        <!-- Title -->
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="title" class="form-label"> Title <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              id="title"
+              name="title"
+              required
+              [(ngModel)]="newContent.title"
+              #title="ngModel"
+              placeholder="Enter title"
+            />
+            <div
+              *ngIf="(title.invalid && title.touched) || (structureForm.submitted && title.invalid)"
+              class="text-danger small"
+            >
+              Title is required.
+            </div>
+          </div>
+        </div>
+
+        <!-- Language -->
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="languageId" class="form-label"
+              >Language <span class="text-danger">*</span></label
+            >
+            <select
+              id="languageId"
+              class="form-select"
+              name="languageId"
+              required
+              [(ngModel)]="newContent.languageId"
+              #languageId="ngModel"
+            >
+              <option value="" disabled>Select a Language</option>
+              <option *ngFor="let lang of languageList" [value]="lang.id">{{ lang.name }}</option>
+            </select>
+            <div
+              *ngIf="
+                (languageId.invalid && languageId.touched) ||
+                (structureForm.submitted && languageId.invalid)
+              "
+              class="text-danger small"
+            >
+              Language is required.
+            </div>
+          </div>
+        </div>
+        <!-- image -->
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="judgeImage" class="form-label"
+              >Upload Image<span class="text-danger">*</span></label
+            >
+            <input
+              type="file"
+              id="judgeImage"
+              required
+              (change)="onFileSelected($event)"
+              class="form-control"
+              [class.is-invalid]="structureForm.submitted && !newContent.fileUrl"
+            />
+            <div *ngIf="imageError" class="text-danger small">
+              {{ imageError }}
+            </div>
+
+            <div *ngIf="previewImageUrl">
+              <p class="small text-muted mt-3">Attached File:</p>
+              <img
+                [src]="previewImageUrl"
+                alt="Preview"
+                class="img-thumbnail"
+                style="max-height: 250px; object-fit: contain; width: 100%"
+              />
+            </div>
+          </div>
+        </div>
+        <!-- Content -->
+        <div class="col-md-12">
+          <div class="mb-3">
+            <label for="content" class="form-label"
+              >Content <span class="text-danger">*</span></label
+            >
+            <app-text-editor
+              (contentChanged)="updateContentFromEditor($event)"
+              id="content"
+              rows="5"
+              required
+              name="content"
+              #contentField="ngModel"
+              [(ngModel)]="newContent.content"
+            ></app-text-editor>
+            <div
+              *ngIf="
+                (contentField.invalid && contentField.touched) ||
+                (structureForm.submitted && contentField.invalid)
+              "
+              class="text-danger small"
+            >
+              Content is required.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="row mt-3">
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-success w-100">Submit</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

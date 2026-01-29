@@ -1,0 +1,149 @@
+<footer class="footer-container text-white">
+  <div class="container py-4">
+    <div class="row text-center text-md-start">
+      <div class="col-md-3 mb-3">
+        <div>
+          <h5>Contact Information</h5>
+        </div>
+        <div *ngFor="let contact of contactInfoData" class="d-flex gap-3 mb-4 align-items-start">
+          <div>
+            <img
+              [src]="contact.address ? '/assets/Images/location.svg' : '/assets/Images/mail.svg'"
+              alt="icon"
+              style="width: 24px; height: 24px"
+            />
+          </div>
+
+          <div>
+            <div class="footerMidiumText">{{ contact.title }}</div>
+
+            <!-- If Address exists -->
+            <div *ngIf="contact.address" class="footerSmallText">
+              <ng-container *ngIf="contact.websiteLink; else plainAddress">
+                <a
+                  [href]="contact.websiteLink"
+                  target="_blank"
+                  style="text-decoration: none; color: inherit"
+                >
+                  {{ contact.address }}
+                </a>
+              </ng-container>
+              <ng-template #plainAddress>
+                {{ contact.address }}
+              </ng-template>
+            </div>
+
+            <div *ngIf="contact.email" class="footerSmallText">
+              <ng-container *ngIf="contact.websiteLink; else plainEmail">
+                <a
+                  [href]="contact.websiteLink"
+                  target="_blank"
+                  style="text-decoration: none; color: inherit"
+                >
+                  {{ contact.email }}
+                </a>
+              </ng-container>
+              <ng-template #plainEmail>
+                {{ contact.email }}
+              </ng-template>
+            </div>
+
+            <!-- If Website Link exists separately -->
+            <div
+              *ngIf="contact.websiteLink && !contact.address && !contact.email"
+              class="footerSmallText"
+            >
+              <a
+                [href]="contact.websiteLink"
+                target="_blank"
+                style="text-decoration: none; color: inherit"
+              >
+                {{ contact.websiteLink }}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- <div>
+          <div class="d-flex gap-3">
+            <div>
+              <img src="/assets/Images/location.svg" alt="location.svg" />
+            </div>
+            <div>
+              <div class="footerMidiumText">
+                The Community Court of Justice, ECOWAS is located at:
+              </div>
+              <div class="footerSmallText">
+                Plot 1164, Joseph Gomwalk Street, Gudu District Abuja, Nigeria.
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex gap-3">
+            <div>
+              <img src="/assets/Images/mail.svg" alt="mail.svg" />
+            </div>
+            <div>
+              <div class="footerMidiumText">Information about a case</div>
+              <div class="footerSmallText">registry&#64;courtecowas.</div>
+            </div>
+          </div>
+
+          <div class="d-flex gap-3">
+            <div>
+              <img src="/assets/Images/mail.svg" alt="mail.svg" />
+            </div>
+            <div>
+              <div class="footerMidiumText">General information</div>
+              <div class="footerSmallText">info&#64;courtecowas.org</div>
+            </div>
+          </div>
+
+          <div class="d-flex gap-3">
+            <div>
+              <img src="/assets/Images/mail.svg" alt="mail.svg" />
+            </div>
+            <div>
+              <div class="footerMidiumText">Hon. President’s Office</div>
+              <div class="footerSmallText">president&#64;courtecowas.org</div>
+            </div>
+          </div>
+        </div>-->
+      </div>
+      <div class="col-md-3 mb-3">
+        <h5>Opportunities</h5>
+        <ul class="list-unstyled">
+          <li class="footerMidiumText"><a href="/vacancies" class="footer-link">Vacancies</a></li>
+          <li class="footerMidiumText">
+            <a href="/tenders" class="footer-link">Invitations to Tenders</a>
+          </li>
+        </ul>
+      </div>
+      <div class="col-md-3 mb-3">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled" *ngFor="let quickLink of quickLinkData">
+          <li class="footerMidiumText">
+            <a href="{{ quickLink.url }}" class="footer-link">{{ quickLink.title }} </a>
+          </li>
+          <!-- <li class="footerMidiumText"><a href="#" class="footer-link">ECOWAS Commission</a></li> -->
+          <!-- <li class="footerMidiumText"><a href="#" class="footer-link">ECOWAS Parliament</a></li>
+          <li class="footerMidiumText">
+            <a href="#" class="footer-link">ECOWAS Bank for Investment and Development (EBID)</a>
+          </li> -->
+        </ul>
+      </div>
+      <div class="col-md-3 mb-3">
+        <h5>Legal</h5>
+        <ul class="list-unstyled">
+          <li class="footerMidiumText" *ngFor="let legalDataItem of legalData">
+            <a href="{{ legalDataItem.url }}" class="footer-link">{{ legalDataItem.title }} </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="white-line my-3" />
+
+    <div class="text-center small py-2">©2025 NeoSoft CCJ- All rights reserved</div>
+  </div>
+</footer>

@@ -1,0 +1,195 @@
+<div class="table-responsive" style="overflow-x: auto">
+  <table
+    mat-table
+    [dataSource]="dataSource"
+    multiTemplateDataRows
+    class="mat-elevation-z8 table table-hover align-middle"
+    style="width: 100%; table-layout: auto; min-width: unset"
+    matSort
+    [matSortActive]="sortActiveColumn"
+    [matSortDirection]="sortDirection"
+    (matSortChange)="onSortChange($event)"
+  >
+    <!-- Dynamic Columns -->
+    <ng-container *ngFor="let header of tableHeaders" [matColumnDef]="header.key">
+      <!-- Header Cell with Label and Filter Input -->
+      <!-- mat-sort-header -->
+      <th
+        mat-header-cell
+        *matHeaderCellDef
+        class="text-white text-start align-middle"
+        style="background-color: #945547"
+        [mat-sort-header]="header.key"
+        [disabled]="header.label.toLowerCase() === 'language' ? true : header.disableSort"
+      >
+        <!-- [mat-sort-header]="header.key"
+        [disabled]="header.disableSort" -->
+        <!-- Header Label -->
+        <div>
+          <div class="mat-sort-header-content-wrapper">{{ header.label }}</div>
+
+          <!-- Filter Input below label -->
+          <div (click)="$event.stopPropagation()">
+            @if (header.label.toLowerCase() === "language") {
+              <select
+                class="form-select form-select-sm mt-1"
+                [(ngModel)]="searchTerms['languageId']"
+                (ngModelChange)="onSearchChanged('languageId')"
+              >
+                <option value="" selected>Select a language</option>
+                <option *ngFor="let lang of languageList" [value]="lang.id">{{ lang.name }}</option>
+              </select>
+            } @else if (header.label.toLowerCase() === "status") {
+              <select
+                class="form-select form-select-sm mt-1"
+                [(ngModel)]="searchTerms['isActive']"
+                (ngModelChange)="onSearchChanged('isActive')"
+              >
+                <option value="" selected>Select status</option>
+                <option [value]="true">Request</option>
+                <option [value]="false">Replied</option>
+              </select>
+            } @else if (header.label.toLowerCase() === "event type") {
+              <select
+                class="form-select form-select-sm mt-1"
+                [(ngModel)]="searchTerms['EventType']"
+                (ngModelChange)="onSearchChanged('EventType')"
+              >
+                <option value="" selected>Select Event Type</option>
+                <option value="Conference">Conference</option>
+                <option value="International Conference">International Conference</option>
+              </select>
+            } @else {
+              <input
+                type="text"
+                class="form-control form-control-sm mt-1"
+                [placeholder]="'Search ' + header.label"
+                [(ngModel)]="searchTerms[header.key]"
+                (ngModelChange)="onSearchChanged(header.key)"
+              />
+            }
+          </div>
+        </div>
+      </th>
+
+      <!-- Data Cell -->
+      <td mat-cell *matCellDef="let element" class="align-middle text-end">
+        <div class="text-start w-100">
+          {{ dataValue(header, element) }}
+        </div>
+      </td>
+    </ng-container>
+
+    <!-- Actions Column -->
+    <ng-container matColumnDef="actions" *ngIf="isActionsButton === ''">
+      <th
+        mat-header-cell
+        *matHeaderCellDef
+        class="text-white align-middle"
+        [ngClass]="{
+          normalActionButtons:
+            (isDeleteButton === '' && isEditButton === '') || isViewButton !== '',
+          deleteActionButton: isDeleteButton === '' && isEditButton !== '' && isViewButton === '',
+          editActionButton: isDeleteButton !== '' && isEditButton === '',
+        }"
+        style="background-color: #945547; text-align: start"
+      >
+        <div>Actions</div>
+        <div style="height: 38px"></div>
+        <!-- Placeholder for layout consistency -->
+      </th>
+      <td
+        mat-cell
+        *matCellDef="let element"
+        class="align-middle"
+        [ngClass]="{
+          normalActionButtons: isActionsButton !== '' && isEditButton !== '',
+          oneActionButton: isActionsButton === '' || isEditButton === '',
+        }"
+      >
+        <div class="d-inline-flex gap-2">
+          <button
+            type="button"
+            class="btn btn-sm btn-success"
+            *ngIf="isAddButton !== '' && permissionFlags?.isAdd"
+            (click)="onAdd(element[idKey])"
+            matTooltip="Add Sub-Menu"
+          >
+            <i class="bi bi-plus-lg"></i>
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm btn-primary"
+            *ngIf="isEditButton === '' && permissionFlags?.isUpdate"
+            (click)="onEdit(element[idKey])"
+            matTooltip="Edit"
+          >
+            <i class="bi bi-pencil"></i>
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm btn-outline-info"
+            *ngIf="isViewButton !== ''"
+            (click)="onMannageMessageView(element[idKey])"
+            matTooltip="View"
+          >
+            <i class="bi bi-eye"></i>
+          </button>
+          <!-- <button
+            type="button"
+            *ngIf="isDeleteButton === ''"
+            class="btn btn-sm btn-danger"
+            (click)="onDelete(element[idKey])"
+            matTooltip="Delete"
+          >
+            <i class="bi bi-trash"></i>
+          </button> -->
+          <!-- delete button for menus -->
+          <button
+            type="button"
+            *ngIf="
+              (!canDelete || canDelete(element)) &&
+              isDeleteButton === '' &&
+              permissionFlags?.isDelete
+            "
+            class="btn btn-sm btn-danger"
+            (click)="onDelete(element[idKey])"
+            matTooltip="Delete"
+          >
+            <i class="bi bi-trash"></i>
+          </button>
+          <button
+            type="button"
+            *ngIf="element.hasSubmenu"
+            class="btn btn-sm btn-outline-info"
+            (click)="viewChildren?.(element[idKey])"
+            matTooltip="View Sub-Menus"
+          >
+            <i class="bi bi-eye"></i>
+          </button>
+        </div>
+      </td>
+    </ng-container>
+
+    <!-- Table Rows -->
+    <!-- <tr mat-header-row *matHeaderRowDef="displayedColumns" style="height: auto"></tr> -->
+    <!-- <tr mat-row *matRowDef="let row; columns: displayedColumns" style="height: auto"></tr> -->
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns" style="height: auto"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns" style="height: auto"></tr>
+
+    <!-- No Data Message -->
+    <tr class="mat-row" *matNoDataRow style="height: auto">
+      <td class="mat-cell text-center text-muted py-3" [attr.colspan]="displayedColumns.length">
+        No Results Found.
+      </td>
+    </tr>
+  </table>
+
+  <!-- Pagination -->
+  <mat-paginator
+    [pageSizeOptions]="[5, 10, 20]"
+    showFirstLastButtons
+    style="background-color: white"
+  ></mat-paginator>
+</div>

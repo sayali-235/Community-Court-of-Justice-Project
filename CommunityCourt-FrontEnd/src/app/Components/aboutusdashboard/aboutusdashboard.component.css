@@ -1,0 +1,12 @@
+.dashboard-container {
+  padding: 24px 40px;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.dashboard-container .page-heading {
+  font-size: 28px;
+  margin-bottom: 24px;
+  font-weight: 600;
+  color: #222;
+}

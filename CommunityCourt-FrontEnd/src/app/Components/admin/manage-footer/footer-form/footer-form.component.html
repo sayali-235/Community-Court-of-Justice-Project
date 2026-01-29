@@ -1,0 +1,324 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+  <div class="card shadow-sm p-4 rounded">
+    <p class="text-muted small ms-1">
+      <span class="text-danger">Note - *</span> <em>(This field is required)</em>
+    </p>
+    <h4 class="mb-4">
+      {{ isEdit ? "Edit" : "Add" }} {{ footerType.replaceAll("-", " ") | titlecase }}
+    </h4>
+    <form [formGroup]="footerForm" (ngSubmit)="onSubmit()">
+      <div class="row justify-content-center">
+        <!-- Title Field -->
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="title" class="form-label"> Title <span class="text-danger">*</span> </label>
+            <input
+              type="text"
+              id="title"
+              class="form-control"
+              formControlName="title"
+              placeholder="Enter title"
+            />
+            <div
+              class="text-danger"
+              *ngIf="
+                (formSubmitted || footerForm.get('title')?.touched) &&
+                footerForm.get('title')?.invalid
+              "
+            >
+              <span *ngIf="footerForm.get('title')?.errors?.['required']">Title is required.</span>
+              <span *ngIf="footerForm.get('title')?.errors?.['invalidTitle']">
+                Title must not start with a space or number.
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="language" class="form-label">
+              Language <span class="text-danger">*</span>
+            </label>
+            <select id="language" class="form-select" formControlName="language">
+              <option value="" disabled selected>Select a language</option>
+              <option *ngFor="let lang of languages" [value]="lang.id">
+                {{ lang.name }}
+              </option>
+            </select>
+            <div
+              class="text-danger"
+              *ngIf="
+                (formSubmitted || footerForm.get('language')?.touched) &&
+                footerForm.get('language')?.invalid
+              "
+            >
+              Language is required.
+            </div>
+          </div>
+        </div>
+        @if (footerType !== "vacancies" && footerType !== "invitations-to-tenders") {
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="email" class="form-label">Email </label>
+              <input
+                type="text"
+                id="email"
+                class="form-control"
+                formControlName="email"
+                placeholder="Enter email"
+              />
+              <div
+                class="text-danger"
+                *ngIf="
+                  (formSubmitted || footerForm.get('email')?.touched) &&
+                  footerForm.get('email')?.invalid
+                "
+              >
+                <span *ngIf="footerForm.get('email')?.errors?.['invalidEmail']">
+                  Please enter a valid email address.
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            @if (this.footerType === "contact-information") {
+              <div class="mb-3">
+                <label for="url" class="form-label"> Website Link </label>
+                <input
+                  type="text"
+                  id="websiteLink"
+                  class="form-control"
+                  formControlName="websiteLink"
+                  placeholder="Enter website link"
+                />
+                <div
+                  class="text-danger"
+                  *ngIf="
+                    (formSubmitted || footerForm.get('websiteLink')?.touched) &&
+                    footerForm.get('websiteLink')?.invalid
+                  "
+                >
+                  <span *ngIf="footerForm.get('websiteLink')?.errors?.['invalidUrl']">
+                    Please enter a valid website link.
+                  </span>
+                </div>
+              </div>
+            } @else if (this.footerType === "quick-links" || this.footerType === "legal") {
+              <div class="mb-3">
+                <label for="url" class="form-label"> URL </label>
+                <input
+                  type="text"
+                  id="url"
+                  class="form-control"
+                  formControlName="url"
+                  placeholder="Enter url"
+                />
+                <div
+                  class="text-danger"
+                  *ngIf="
+                    (formSubmitted || footerForm.get('url')?.touched) &&
+                    footerForm.get('url')?.invalid
+                  "
+                >
+                  <span *ngIf="footerForm.get('url')?.errors?.['invalidUrl']">
+                    Please enter a valid URL.
+                  </span>
+                </div>
+              </div>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="address" class="form-label">Address </label>
+              <textarea
+                id="address"
+                class="form-control"
+                formControlName="address"
+                placeholder="Enter address"
+              ></textarea>
+              <div
+                class="text-danger"
+                *ngIf="
+                  (formSubmitted || footerForm.get('address')?.touched) &&
+                  footerForm.get('address')?.invalid
+                "
+              >
+                Address is required.
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6"></div>
+        } @else if (footerType === "vacancies") {
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="image" class="form-label">Image </label>
+              <input
+                type="file"
+                id="image"
+                class="form-control"
+                (change)="onLogoChange($event)"
+                accept="image/*"
+              />
+              <!-- formControlName="image" -->
+              <div
+                class="text-danger"
+                *ngIf="
+                  (formSubmitted || footerForm.get('image')?.touched) &&
+                  footerForm.get('image')?.invalid
+                "
+              >
+                <span *ngIf="footerForm.get('image')?.errors?.['invalidFileType']"
+                  >Only image files are allowed.</span
+                >
+              </div>
+
+              <div class="mt-2" *ngIf="logoPreview">
+                <p>Preview:</p>
+                <img
+                  [src]="logoPreview"
+                  alt="Image Preview"
+                  class="img-thumbnail"
+                  style="max-width: 200px"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="details" class="form-label">Details </label>
+              <textarea
+                id="details"
+                class="form-control"
+                formControlName="details"
+                placeholder="Enter details"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="col-md-12">
+            <div class="mb-3">
+              <label for="content" class="form-label">Content </label>
+              <app-text-editor
+                (contentChanged)="updateContentFromEditor($event)"
+                id="content"
+                rows="5"
+                required
+                name="content"
+                [htmlContent]="footerForm.value.content"
+              ></app-text-editor>
+              <!-- #contentInput="ngModel"
+                [(ngModel)]="searchedcontent.content"
+                [htmlContent]="searchedcontent.content || ''" -->
+            </div>
+          </div>
+        } @else if (footerType === "invitations-to-tenders") {
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="image" class="form-label">Image </label>
+              <input
+                type="file"
+                id="image"
+                class="form-control"
+                (change)="onLogoChange($event)"
+                accept="image/*"
+              />
+              <!-- formControlName="image" -->
+              <div
+                class="text-danger"
+                *ngIf="
+                  (formSubmitted || footerForm.get('image')?.touched) &&
+                  footerForm.get('image')?.invalid
+                "
+              >
+                <span *ngIf="footerForm.get('image')?.errors?.['invalidFileType']"
+                  >Only image files are allowed.</span
+                >
+              </div>
+
+              <div class="mt-2" *ngIf="logoPreview">
+                <p>Preview:</p>
+                <img
+                  [src]="logoPreview"
+                  alt="Image Preview"
+                  class="img-thumbnail"
+                  style="max-width: 200px"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- 🔹 File Upload with Preview -->
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="pdf" class="form-label">Upload PDF</label>
+
+              <div class="text-center mb-3">
+                <input
+                  id="pdf"
+                  type="file"
+                  (change)="onFileSelected($event)"
+                  class="form-control"
+                  accept="application/pdf"
+                />
+                <div class="mt-2">
+                  <ng-container *ngIf="previewFileUrl">
+                    <!-- Generic preview using iframe -->
+                    <iframe
+                      *ngIf="previewFileUrl"
+                      [src]="previewFileUrl"
+                      width="100%"
+                      height="300px"
+                    ></iframe>
+                  </ng-container>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="details" class="form-label">Details </label>
+              <textarea
+                id="details"
+                class="form-control"
+                formControlName="details"
+                placeholder="Enter details"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="col-md-6"></div>
+
+          <div class="col-md-12">
+            <div class="mb-3">
+              <label for="content" class="form-label">Content </label>
+              <app-text-editor
+                (contentChanged)="updateContentFromEditor($event)"
+                id="content"
+                rows="5"
+                required
+                name="content"
+                [htmlContent]="footerForm.value.content"
+              ></app-text-editor>
+              <!-- #contentInput="ngModel"
+                [(ngModel)]="searchedcontent.content"
+                [htmlContent]="searchedcontent.content || ''" -->
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Submit Button -->
+      <div class="row mt-3">
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-success" style="width: 100%">Submit</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

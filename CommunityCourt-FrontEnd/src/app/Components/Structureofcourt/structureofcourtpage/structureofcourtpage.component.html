@@ -1,0 +1,88 @@
+<div class="container py-4">
+  <div class="heading-row d-flex justify-content-between align-items-center mb-3">
+    <h2 class="notice-heading m-0">{{ "Structure of the Court" | translate }}</h2>
+    <button *ngIf="authToken" type="button" class="btn btn-sm">
+      <i class="bi bi-eye me-1"></i> Preview
+    </button>
+  </div>
+  <div *ngFor="let item of structureContentList; let i = index" class="row align-items-start mb-5">
+    <div class="col-md-7" [ngClass]="{ 'order-md-2': i % 2 !== 0 }">
+      <h5 class="fw-bold">{{ item.title }}</h5>
+
+      <div *ngIf="item.content">
+        <p [innerHTML]="item.content"></p>
+      </div>
+
+      <!-- Column buttons -->
+      <div>
+        <button
+          *ngIf="item.planningMonitoringAndInformation"
+          class="btn btn-sm btn-secondary me-2"
+          (click)="toggleVisibility(item.id!, 'planningMonitoringAndInformation')"
+        >
+          {{ "Planning Monitoring And Information" | translate }}
+          <i
+            class="bi"
+            [ngClass]="{
+              'bi-chevron-down':
+                !toggleVisibilityMap[item.id! + '_planningMonitoringAndInformation'],
+              'bi-chevron-up': toggleVisibilityMap[item.id! + '_planningMonitoringAndInformation'],
+            }"
+          ></i>
+        </button>
+        <button
+          *ngIf="item.communicationAndInformation"
+          class="btn btn-sm btn-secondary"
+          (click)="toggleVisibility(item.id!, 'communicationAndInformation')"
+        >
+          {{ "Communication And Information" | translate }}
+          <i
+            class="bi"
+            [ngClass]="{
+              'bi-chevron-down': !toggleVisibilityMap[item.id! + '_communicationAndInformation'],
+              'bi-chevron-up': toggleVisibilityMap[item.id! + '_communicationAndInformation'],
+            }"
+          ></i>
+        </button>
+      </div>
+
+      <!-- Toggled content -->
+      <div *ngIf="toggleVisibilityMap[item.id! + '_planningMonitoringAndInformation']" class="mt-2">
+        <p [innerHTML]="item.planningMonitoringAndInformation"></p>
+      </div>
+
+      <div *ngIf="toggleVisibilityMap[item.id! + '_communicationAndInformation']" class="mt-2">
+        <p [innerHTML]="item.communicationAndInformation"></p>
+      </div>
+
+      <!-- Children list -->
+      <div *ngIf="childrenMap[item.id!] && childrenMap[item.id!].length > 0">
+        <ul class="list-group list-group-flush mt-2">
+          <li
+            *ngFor="let child of childrenMap[item.id!]; let last = last"
+            class="list-group-item px-0 py-2"
+            [ngClass]="{ 'border-bottom': !last, 'border-0': last }"
+            (click)="goToDetailPage(child.id)"
+            style="cursor: pointer"
+          >
+            <a class="text-decoration-none text-dark">{{ child.title }}</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col-md-5" [ngClass]="{ 'order-md-1': i % 2 !== 0 }">
+      <div
+        class="image-container"
+        style="position: relative; width: 100%; min-height: 300px; overflow: hidden"
+      >
+        <img
+          *ngIf="item.imagePath"
+          [src]="getImageUrl(item.imagePath)"
+          class="img-fluid"
+          alt="{{ item.title }}"
+        />
+      </div>
+    </div>
+  </div>
+</div>

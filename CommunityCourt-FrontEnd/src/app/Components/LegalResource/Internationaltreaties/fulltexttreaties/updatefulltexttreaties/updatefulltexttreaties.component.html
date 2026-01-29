@@ -1,0 +1,122 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <app-back-button></app-back-button>
+  <div class="card shadow-sm p-4 rounded">
+    <h4 class="mb-4">Update Full Text Treaties</h4>
+
+    <div *ngIf="updateContent" class="mt-4">
+      <form
+        #updateBannerForm="ngForm"
+        (ngSubmit)="updateFullText(updateBannerForm)"
+        class="row g-4"
+      >
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="title" class="form-label">
+                Title <span class="text-danger">*</span>
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                id="title"
+                name="title"
+                required
+                [(ngModel)]="updateContent.title"
+                #titleInput="ngModel"
+                placeholder="Enter Treaty Title"
+              />
+              <span
+                *ngIf="titleInput.invalid && (formSubmitted || titleInput.touched)"
+                class="text-danger small"
+              >
+                Title is required
+              </span>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="language" class="form-label">
+                Language <span class="text-danger">*</span>
+              </label>
+              <select
+                id="language"
+                name="languageId"
+                class="form-select"
+                [(ngModel)]="updateContent.languageId"
+                required
+              >
+                <option value="" disabled selected>Select language</option>
+                <option *ngFor="let lang of languageList" [value]="lang.id">{{ lang.name }}</option>
+              </select>
+              <div *ngIf="formSubmitted && !updateContent.languageId" class="text-danger small">
+                Language is required.
+              </div>
+            </div>
+          </div>
+          <!-- 🔹 File Upload with Preview -->
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label">Upload File<span class="text-danger">*</span></label>
+              <!-- Input field to upload file -->
+              <input type="file" (change)="onFileSelected($event)" class="form-control" required />
+              <div class="text- mb-3">
+                <!-- Show newly uploaded file if available -->
+                <p class="small text-muted mt-3">Attached File:</p>
+                <ng-container *ngIf="previewNewFileUrl; else oldFilePreview">
+                  <iframe
+                    [src]="previewNewFileUrl"
+                    width="100%"
+                    height="300px"
+                    style="border: none"
+                  ></iframe>
+                </ng-container>
+
+                <!-- Show existing file if no new file is uploaded -->
+                <ng-template #oldFilePreview>
+                  <ng-container *ngIf="previewOldFileUrl; else noFile">
+                    <iframe
+                      [src]="previewOldFileUrl"
+                      width="100%"
+                      height="250px"
+                      style="border: none"
+                    ></iframe>
+                  </ng-container>
+                  <ng-template #noFile>
+                    <p class="text-muted">No file available.</p>
+                  </ng-template>
+                </ng-template>
+
+                <!-- Upload error message -->
+                <div *ngIf="uploadError" class="text-danger small mt-2">
+                  {{ uploadError }}
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Content -->
+          <div class="col-md-12">
+            <div class="mb-3">
+              <label for="content" class="form-label"> Content </label>
+              <app-text-editor
+                id="content"
+                name="content"
+                [(ngModel)]="updateContent!.content"
+                [htmlContent]="updateContent!.content || ''"
+                (contentChanged)="updateContent!.content = $event"
+                #contentInput="ngModel"
+              ></app-text-editor>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="row mt-3">
+          <div class="col-md-2">
+            <button type="submit" class="btn btn-success w-100">Submit</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

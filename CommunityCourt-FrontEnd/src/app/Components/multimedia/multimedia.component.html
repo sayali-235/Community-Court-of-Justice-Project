@@ -1,0 +1,8 @@
+<div>
+    <button (click)="showMedia('audio', 'assets/Audios/sample-6s.mp3')">Play Audio</button>
+    <button (click)="showMedia('video', 'assets/Videos/demovideo.mp4')">Play Video</button>
+    <button (click)="showMedia('image', 'assets/Images/nature.jpg')">Show Image</button>
+  </div>
+  
+  <div [innerHTML]="mediaHtml"></div>
+  

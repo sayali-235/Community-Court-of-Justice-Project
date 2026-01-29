@@ -1,0 +1,58 @@
+<div class="container py-4">
+  <div class="col-12">
+    <h2 class="notice-heading fw-bold mb-0">{{ "Decision of the Court" | translate }}</h2>
+  </div>
+  <div class="filter-container mt-3">
+    <label for="typeFilter">{{ "Type of Decision" | translate }}</label>
+    <select id="typeFilter" [(ngModel)]="selectedType" (change)="filterByType()">
+      <option value="">--Select--</option>
+      <option value="Judgement|Jugement|Julgamento">{{ "Judgement" | translate }}</option>
+      <option value="Order|Commande|Ordem">{{ "Order" | translate }}</option>
+      <option value="Ruling|Décision|Decisão">{{ "Ruling" | translate }}</option>
+    </select>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>{{ "SR. No" | translate }}</th>
+        <th>{{ "Case Title" | translate }}</th>
+        <th>{{ "Decision Number" | translate }}</th>
+        <th>{{ "Year Filed" | translate }}</th>
+        <th>{{ "Nature of cases" | translate }}</th>
+        <th>{{ "Type of Decision" | translate }}</th>
+        <th>{{ "Date of Decision" | translate }}</th>
+        <th>{{ "Download" | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr
+        *ngFor="
+          let caseItem of filteredCases
+            | paginate: { id: 'caseItem', itemsPerPage: itemsPerPage, currentPage: page };
+          let i = index
+        "
+      >
+        <td>{{ (page - 1) * itemsPerPage + i + 1 }}</td>
+        <td>{{ caseItem.title }}</td>
+        <td>{{ caseItem.decisionNumber }}</td>
+        <td>{{ caseItem.filedDate | date: "yyyy" }}</td>
+        <td>{{ caseItem.natureOfCase }}</td>
+        <td>{{ caseItem.typeofDecision }}</td>
+        <td>{{ caseItem.decisionDate | date: "dd/MM/yyyy" }}</td>
+        <td class="align-middle text-center">
+          <button
+            class="btn btn-outline-secondary btn-sm rounded shadow-sm px-2 py-0"
+            (click)="download(caseItem)"
+            title="Download"
+          >
+            <i class="bi bi-download fs-5"></i>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="d-flex justify-content-end mt-3">
+    <pagination-controls id="caseItem" (pageChange)="page = $event"></pagination-controls>
+  </div>
+</div>

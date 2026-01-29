@@ -1,0 +1,86 @@
+<div class="container pt-4 pb-4 page-container mb-4">
+  <div class="card shadow-sm p-4 rounded">
+    <app-back-button></app-back-button>
+    <div class="mt-4 mb-4">
+      <div class="container py-4">
+        <div class="row justify-content-center">
+          <div class="col-12">
+            <div class="custom-width mx-auto">
+              <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-header custom-header text-white fw-bold">
+                  <i class="bi bi-envelope me-2"></i> Message Details
+                </div>
+                <div class="card-body p-4">
+                  <!-- Loading State -->
+                  <div *ngIf="isLoading" class="text-center text-muted mb-3">
+                    <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+                    Loading content...
+                  </div>
+
+                  <!-- Display Content -->
+                  <div *ngIf="!isLoading && searchedcontent">
+                    <!-- Name, Email, Date in One Row -->
+                    <div class="row mb-3">
+                      <div class="col-md-4">
+                        <label class="fw-semibold text-secondary">Name:</label>
+                        <p class="form-control bg-light border-0">{{ searchedcontent.name }}</p>
+                      </div>
+                      <div class="col-md-4">
+                        <label class="fw-semibold text-secondary">Email:</label>
+                        <p class="form-control bg-light border-0">{{ searchedcontent.email }}</p>
+                      </div>
+                      <div class="col-md-4">
+                        <label class="fw-semibold text-secondary">Date:</label>
+                        <div class="form-control bg-light border-0" style="white-space: pre-wrap">
+                          {{ searchedcontent.createdAt | date: "medium" }}
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Question -->
+                    <div class="mb-3">
+                      <label class="fw-semibold text-secondary">Question:</label>
+                      <div class="p-3 bg-light border rounded-2" style="white-space: pre-wrap">
+                        {{ searchedcontent.messageContent }}
+                      </div>
+                    </div>
+
+                    <!-- Replies -->
+                    <div *ngFor="let message of messages">
+                      <div *ngIf="message.parentMessageId === searchedcontent.messageId">
+                        <label class="fw-semibold text-secondary">Reply:</label>
+                        <div
+                          class="p-3 bg-light border rounded-2 mb-3"
+                          style="white-space: pre-wrap"
+                        >
+                          {{ message.messageContent }}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div
+                      class="alert alert-warning d-flex align-items-center justify-content-between mt-3"
+                      *ngIf="searchedcontent.parentMessageId == null && searchedcontent.isActive"
+                      role="alert"
+                    >
+                      <div class="d-flex align-items-center">
+                        <i class="bi bi-info-circle-fill me-2 fs-5"></i>
+                        <span class="fw-semibold">This message has not been replied to yet.</span>
+                      </div>
+                    </div>
+
+                    <!-- Not Found -->
+                    <div *ngIf="!isLoading && isNotFound" class="text-danger text-center mt-3">
+                      <i class="bi bi-exclamation-circle me-2"></i> Message not found.
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- custom-width -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
